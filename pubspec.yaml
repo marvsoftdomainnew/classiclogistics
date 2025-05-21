@@ -53,6 +53,7 @@ dependencies:
   url_launcher: ^6.3.1
   fl_country_code_picker: ^0.1.9+1
   smooth_page_indicator: ^1.2.0+3
+  get: ^4.7.2
 
 
 

@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:logisticdriverapplication/menupage/HRMSmodule.dart';
 import 'package:logisticdriverapplication/menupage/driverassetspage.dart';
 import 'package:logisticdriverapplication/menupage/m-parivahan.dart';
-
-import '../screens/DriverRegistration.dart';
-import '../authorization/Loginpage.dart';
+import '../views/auth/driver_login_screen.dart';
+import '../views/DriverRegistration.dart';
 import 'advancepayment.dart';
 import 'vehicleonboarding.dart';
 
@@ -119,7 +118,7 @@ class _MenupageState extends State<Menupage> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => PhoneNumberScreen()),
+                MaterialPageRoute(builder: (context) => DriverLoginScreen()),
               );
             },
           ),

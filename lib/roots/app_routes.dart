@@ -1,0 +1,39 @@
+import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:logisticdriverapplication/views/driver_dashboard/driver_dashboard_screen.dart';
+import 'package:logisticdriverapplication/views/auth/driver_login_screen.dart';
+import 'package:logisticdriverapplication/views/driver_dashboard/driver_home_screen.dart';
+import 'package:logisticdriverapplication/views/splashscreen.dart';
+
+class AppRoutes {
+  static const driverLogin = '/driverLogin';
+  static const otpVerification = '/otpVerification';
+  static const splash = '/splash';
+  static const driverDashboard = '/driverDashboard';
+  static const driverHome = '/driverHome';
+
+
+  static const _defaultTransition = Transition.cupertino;
+  static const _transitionDuration = Duration(milliseconds: 500);
+
+  static GetPage _buildPage({
+    required String name,
+    required GetPageBuilder page,
+  }) {
+    return GetPage(
+      name: name,
+      page: page,
+      transition: _defaultTransition,
+      transitionDuration: _transitionDuration,
+    );
+  }
+
+  static List<GetPage> getRoutes() {
+    return [
+      _buildPage(name: driverLogin, page: () => DriverLoginScreen()),
+      _buildPage(name: splash, page: () => SplashScreen()),
+      _buildPage(name: driverHome, page: () => DriverHomeScreen()),
+      _buildPage(name: driverDashboard, page: () => DriverDashboardScreen()),
+    ];
+  }
+}
