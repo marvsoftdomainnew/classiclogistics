@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/menupage/attendence.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import 'attendence.dart';
 
 class HrmsModuleScreen extends StatelessWidget {
   const HrmsModuleScreen({Key? key}) : super(key: key);

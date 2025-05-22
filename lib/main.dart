@@ -1,6 +1,6 @@
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:logisticdriverapplication/roots/app_routes.dart';
 import 'constants/app_colors.dart';
 import 'constants/app_strings.dart';
 import 'views/splashscreen.dart';
@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
       //   ),
       // ),
       // themeMode: currentTheme,
-      initialRoute: AppRoutes.splash,
+      initialRoute: AppRoutes.onboarding,
       getPages: AppRoutes.getRoutes(),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/widget/appbarcutom.dart';
+
+import '../widget/appbarcutom.dart';
 
 class AppVersionPage extends StatefulWidget {
   @override

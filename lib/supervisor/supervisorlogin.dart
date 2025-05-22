@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/supervisor/vechileservicepage.dart';
+import 'package:classic_logistics/supervisor/vechileservicepage.dart';
 
 import 'superdashboard.dart';
 

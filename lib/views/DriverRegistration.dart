@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:logisticdriverapplication/views/driver_dashboard/driver_dashboard_screen.dart';
+import 'package:classic_logistics/views/driver_dashboard/driver_dashboard_screen.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class DriverRegistrationPage extends StatefulWidget {

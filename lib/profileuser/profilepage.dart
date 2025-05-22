@@ -1,12 +1,12 @@
+import 'package:classic_logistics/profileuser/settingpage.dart';
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/views/auth/driver_login_screen.dart';
-import 'package:logisticdriverapplication/profileuser/appversion.dart';
-import 'package:logisticdriverapplication/profileuser/editprofilepage.dart';
-import 'package:logisticdriverapplication/profileuser/feedbackpage.dart';
-import 'package:logisticdriverapplication/profileuser/settingpage.dart';
 
+import '../views/auth/driver_login_screen.dart';
 import '../widget/appbarcutom.dart';
 import 'Help&support.dart';
+import 'appversion.dart';
+import 'editprofilepage.dart';
+import 'feedbackpage.dart';
 
 class ProfilePage extends StatelessWidget {
   @override

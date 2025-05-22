@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/supervisor/emergency.dart';
-import 'package:logisticdriverapplication/supervisor/managesetting.dart';
-import 'package:logisticdriverapplication/supervisor/vehicleregister.dart';
-import 'package:logisticdriverapplication/supervisor/vendorlist.dart';
+import 'package:classic_logistics/supervisor/emergency.dart';
+import 'package:classic_logistics/supervisor/managesetting.dart';
+import 'package:classic_logistics/supervisor/vehicleregister.dart';
+import 'package:classic_logistics/supervisor/vendorlist.dart';
 import 'vechileservicepage.dart';
 
 class DashboardScreen extends StatelessWidget {

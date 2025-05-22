@@ -1,9 +1,10 @@
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
-import 'package:logisticdriverapplication/views/driver_dashboard/driver_dashboard_screen.dart';
-import 'package:logisticdriverapplication/views/auth/driver_login_screen.dart';
-import 'package:logisticdriverapplication/views/driver_dashboard/driver_home_screen.dart';
-import 'package:logisticdriverapplication/views/splashscreen.dart';
+import 'package:classic_logistics/views/auth/driver_login_screen.dart';
+import 'package:classic_logistics/views/driver_dashboard/driver_home_screen.dart';
+import 'package:classic_logistics/views/driver_dashboard/driver_dashboard_screen.dart';
+import 'package:classic_logistics/views/onboarding/onboarding_screen.dart';
+import 'package:classic_logistics/views/splashscreen.dart';
 
 class AppRoutes {
   static const driverLogin = '/driverLogin';
@@ -11,6 +12,7 @@ class AppRoutes {
   static const splash = '/splash';
   static const driverDashboard = '/driverDashboard';
   static const driverHome = '/driverHome';
+  static const onboarding = '/onboarding';
 
 
   static const _defaultTransition = Transition.cupertino;
@@ -34,6 +36,7 @@ class AppRoutes {
       _buildPage(name: splash, page: () => SplashScreen()),
       _buildPage(name: driverHome, page: () => DriverHomeScreen()),
       _buildPage(name: driverDashboard, page: () => DriverDashboardScreen()),
+      _buildPage(name: onboarding, page: () => OnboardingScreen()),
     ];
   }
 }

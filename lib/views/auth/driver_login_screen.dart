@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../supervisor/supervisorlogin.dart';
-import 'package:logisticdriverapplication/vendorpannel/vendorlogin.dart';
+import '../../vendorpannel/vendorlogin.dart';
 import 'otp_verification_screen.dart';
 
 class DriverLoginScreen extends StatefulWidget {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
-import 'package:logisticdriverapplication/constants/app_colors.dart';
-import 'package:logisticdriverapplication/profileuser/profilepage.dart';
+import 'package:classic_logistics/constants/app_colors.dart';
+import 'package:classic_logistics/profileuser/profilepage.dart';
 import 'driver_home_screen.dart';
 import '../DriverRegistration.dart';
 import '../driverbonouspage.dart';

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/menupage/HRMSmodule.dart';
-import 'package:logisticdriverapplication/menupage/driverassetspage.dart';
-import 'package:logisticdriverapplication/menupage/m-parivahan.dart';
 import '../views/auth/driver_login_screen.dart';
 import '../views/DriverRegistration.dart';
+import 'HRMSmodule.dart';
 import 'advancepayment.dart';
+import 'driverassetspage.dart';
+import 'm-parivahan.dart';
 import 'vehicleonboarding.dart';
 
 class Menupage extends StatefulWidget {

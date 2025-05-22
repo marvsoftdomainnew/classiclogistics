@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/views/auth/driver_login_screen.dart';
-import 'package:logisticdriverapplication/profileuser/editprofilepage.dart';
-import 'package:logisticdriverapplication/profileuser/feedbackpage.dart';
-import 'package:logisticdriverapplication/vendorpannel/accountvendor.dart';
+import 'package:classic_logistics/views/auth/driver_login_screen.dart';
+import 'package:classic_logistics/profileuser/editprofilepage.dart';
+import 'package:classic_logistics/profileuser/feedbackpage.dart';
+import 'package:classic_logistics/vendorpannel/accountvendor.dart';
 
 import '../profileuser/Help&support.dart';
 

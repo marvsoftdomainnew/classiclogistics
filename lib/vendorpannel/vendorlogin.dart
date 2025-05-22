@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/vendorpannel/Dashboardscreen.dart';
+import 'package:classic_logistics/vendorpannel/Dashboardscreen.dart';
 import 'createaccountpage.dart';
 
 

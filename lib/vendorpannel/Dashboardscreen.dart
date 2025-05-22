@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/vendorpannel/profilevendor.dart';
-import 'package:logisticdriverapplication/vendorpannel/vendorvehicle.dart';
+import 'package:classic_logistics/vendorpannel/profilevendor.dart';
+import 'package:classic_logistics/vendorpannel/vendorvehicle.dart';
 
 import 'Historoyvendorlist.dart';
 

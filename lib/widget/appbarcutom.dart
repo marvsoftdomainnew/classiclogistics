@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:classic_logistics/widget/text.dart';
 import 'package:flutter/material.dart';
-import 'package:logisticdriverapplication/widget/text.dart';
+import 'package:classic_logistics/widget/text.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
