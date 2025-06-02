@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
-import '../../supervisor/supervisorlogin.dart';
+import '../../supervisor/supervisor_login_screen.dart';
 import '../../vendorpannel/vendorlogin.dart';
 import 'otp_verification_screen.dart';
 
@@ -156,17 +156,17 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           child: _buildLoginCard(
             icon: Icons.person_outline,
             label: 'Supervisor',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Supervisorlogin())),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SupervisorLoginScreen())),
           ),
         ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: _buildLoginCard(
-            icon: Icons.store_mall_directory,
-            label: 'Vendor',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LoginScreenVendor())),
-          ),
-        ),
+        // const SizedBox(width: 16),
+        // Expanded(
+        //   child: _buildLoginCard(
+        //     icon: Icons.store_mall_directory,
+        //     label: 'Vendor',
+        //     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LoginScreenVendor())),
+        //   ),
+        // ),
       ],
     );
   }

@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/supervisor/vechileservicepage.dart';
 
-import 'superdashboard.dart';
-
+import 'supervisor_dashboard.dart';
 
 
 
-class Supervisorlogin extends StatefulWidget {
+
+class SupervisorLoginScreen extends StatefulWidget {
   @override
-  _SupervisorloginState createState() => _SupervisorloginState();
+  _SupervisorLoginScreenState createState() => _SupervisorLoginScreenState();
 }
 
 
-class _SupervisorloginState extends State<Supervisorlogin> {
+class _SupervisorLoginScreenState extends State<SupervisorLoginScreen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -56,7 +55,7 @@ class _SupervisorloginState extends State<Supervisorlogin> {
           children:[
             _buildBackgroundGradient(),
             Center(
-            child: _isLoggedIn ? DashboardScreen() : _buildLoginForm(),
+            child: _isLoggedIn ? SupervisorDashboard() : _buildLoginForm(),
           ),
        ] ),
       ),
