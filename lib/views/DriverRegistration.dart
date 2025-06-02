@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:classic_logistics/views/driver_dashboard/driver_dashboard_screen.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
+import '../constants/app_colors.dart';
+
 class DriverRegistrationPage extends StatefulWidget {
   @override
   _DriverRegistrationPageState createState() => _DriverRegistrationPageState();
@@ -172,8 +174,9 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Driver Registration', style: TextStyle(color: Colors.white)),
+        title: Text('Driver Registration', style: TextStyle(color: AppColors.white)),
         backgroundColor: Colors.blue,
+        iconTheme: IconThemeData(color: AppColors.white),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -223,25 +226,27 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
   }
 
   Widget _buildInputFieldWithMic(String label, TextEditingController controller, {bool isPhone = false, bool isLicense = false}) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
-      decoration: InputDecoration(
-        labelText: label,
-        border: OutlineInputBorder(),
-        suffixIcon: IconButton(
-          icon: Icon(_isListening ? Icons.mic : Icons.mic_none),
-          onPressed: () => _isListening ? _stopListening() : _startListening(controller),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: TextFormField(
+        controller: controller,
+        keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
+        decoration: InputDecoration(
+          labelText: label,
+          border: OutlineInputBorder(),
+          suffixIcon: IconButton(
+            icon: Icon(_isListening ? Icons.mic : Icons.mic_none),
+            onPressed: () => _isListening ? _stopListening() : _startListening(controller),
+          ),
         ),
+        validator: (value) => value!.isEmpty ? 'Please enter $label' : null,
       ),
-      validator: (value) => value!.isEmpty ? 'Please enter $label' : null,
     );
   }
 
   Widget _buildPhotoWidget(String label, String type, XFile? photo) {
     return Column(
       children: [
-        Text(label),
         GestureDetector(
           onTap: () => _pickImage(ImageSource.camera, type),
           child: CircleAvatar(
@@ -250,16 +255,21 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
             child: photo == null ? Icon(Icons.camera_alt, size: 30) : null,
           ),
         ),
+        SizedBox(height: 10),
+        Text(label),
       ],
     );
   }
   Widget _buildDateField(String label, TextEditingController controller) {
-    return TextFormField(
-      controller: controller,
-      readOnly: true,
-      decoration: InputDecoration(labelText: label, border: OutlineInputBorder()),
-      onTap: _selectDate,
-      validator: (value) => value!.isEmpty ? 'Please select a date' : null,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: TextFormField(
+        controller: controller,
+        readOnly: true,
+        decoration: InputDecoration(labelText: label, border: OutlineInputBorder()),
+        onTap: _selectDate,
+        validator: (value) => value!.isEmpty ? 'Please select a date' : null,
+      ),
     );
   }
 }

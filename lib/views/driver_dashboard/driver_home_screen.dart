@@ -1,26 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:classic_logistics/menupage/menupage.dart';
 
+import '../../widget/appbarcutom.dart';
+
 class DriverHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: Menupage(),
-      appBar: AppBar(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomRight: Radius.circular(30),
-              bottomLeft:Radius.circular(30)
-          )
-        ),
-        iconTheme: IconThemeData(color: Colors.white),
-        backgroundColor: Color.fromRGBO(45, 60, 99, 1),
-        title: Center(
-          child: const Text(
-            'Logistics Dashboard \n (लॉजिस्टिक्स डैशबोर्ड)',
-            style: TextStyle(color: Colors.white),
-          ),
-        ),
+      appBar: CustomAppBar(
+        title: 'Logistics Dashboard \n (लॉजिस्टिक्स डैशबोर्ड)',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
