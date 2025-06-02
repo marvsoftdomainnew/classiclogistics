@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,7 +73,8 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
     );
     if (picked != null) {
       setState(() {
-        date_of_birthController.text = "${picked.year}-${picked.month}-${picked.day}";
+        date_of_birthController.text =
+            "${picked.year}-${picked.month}-${picked.day}";
       });
     }
   }
@@ -96,9 +98,17 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
 
   Future<void> _registerDriver() async {
     if (!_formKey.currentState!.validate() || !_termsAccepted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Please fill all fields and accept terms')),
+      Fluttertoast.showToast(
+        msg: 'Please fill all fields and accept terms',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: AppColors.white,
+        textColor: AppColors.black,
+        fontSize: 14.0,
       );
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   SnackBar(content: Text()),
+      // );
       return;
     }
 
@@ -122,13 +132,16 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
       ..fields['date_of_birth'] = date_of_birthController.text;
 
     if (_driverPhoto != null) {
-      request.files.add(await http.MultipartFile.fromPath('driver_photo', _driverPhoto!.path));
+      request.files.add(await http.MultipartFile.fromPath(
+          'driver_photo', _driverPhoto!.path));
     }
     if (_licensePhoto != null) {
-      request.files.add(await http.MultipartFile.fromPath('license_photo', _licensePhoto!.path));
+      request.files.add(await http.MultipartFile.fromPath(
+          'license_photo', _licensePhoto!.path));
     }
     if (_aadharPhoto != null) {
-      request.files.add(await http.MultipartFile.fromPath('adhar_photo', _aadharPhoto!.path));
+      request.files.add(
+          await http.MultipartFile.fromPath('adhar_photo', _aadharPhoto!.path));
     }
 
     print("Request Data: ${request.fields}");
@@ -146,19 +159,25 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
           print('Decoded JSON Response: $jsonResponse');
 
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(jsonResponse["message"] ?? 'Driver registered successfully!')),
+            SnackBar(
+                content: Text(jsonResponse["message"] ??
+                    'Driver registered successfully!')),
           );
-          Navigator.push(context, MaterialPageRoute(builder: (context) => DriverDashboardScreen()));
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => DriverDashboardScreen()));
         } catch (e) {
           print('JSON Decode Error: $e');
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Success, but response is not JSON formatted')),
+            SnackBar(
+                content: Text('Success, but response is not JSON formatted')),
           );
         }
       } else {
         print('Error: ${response.statusCode}');
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to register driver. Status Code: ${response.statusCode}')),
+          SnackBar(
+              content: Text(
+                  'Failed to register driver. Status Code: ${response.statusCode}')),
         );
       }
     } catch (e) {
@@ -169,12 +188,12 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Driver Registration', style: TextStyle(color: AppColors.white)),
+        title: Text('Driver Registration',
+            style: TextStyle(color: AppColors.white)),
         backgroundColor: Colors.blue,
         iconTheme: IconThemeData(color: AppColors.white),
       ),
@@ -183,41 +202,52 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
         child: SingleChildScrollView(
           child: Form(
             key: _formKey,
-            child: Column(
-              children: [
-                _buildInputFieldWithMic('Driver Name', nameController),
-                _buildInputFieldWithMic('License Number', license_numberController),
-                _buildInputFieldWithMic('Phone Number', phone_numberController, isPhone: true),
-                _buildInputFieldWithMic('Alternative Number', alternative_numberController, isPhone: true),
-                _buildInputFieldWithMic('Address', addressController),
-                _buildInputFieldWithMic('Working Experience', working_experienceController),
-                _buildDateField('Date of Birth', date_of_birthController),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _buildPhotoWidget('Driver Photo', 'driver', _driverPhoto),
-                    _buildPhotoWidget('License Photo', 'license', _licensePhoto),
-                    _buildPhotoWidget('Aadhaar Photo', 'aadhar', _aadharPhoto),
-                  ],
-                ),
-
-                Row(
-                  children: [
-                    Checkbox(
-                      value: _termsAccepted,
-                      onChanged: (value) => setState(() => _termsAccepted = value ?? false),
-                    ),
-                    Text('Accept Terms & Conditions'),
-                  ],
-                ),
-
-                ElevatedButton(
-                  onPressed: _registerDriver,
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
-                  child: Text('Register Driver', style: TextStyle(color: Colors.white)),
-                ),
-              ],
+            child: Padding(
+              padding: EdgeInsets.only(top: 8.0),
+              child: Column(
+                children: [
+                  _buildInputFieldWithMic('Driver Name', nameController),
+                  _buildInputFieldWithMic(
+                      'License Number', license_numberController),
+                  _buildInputFieldWithMic(
+                      'Phone Number', phone_numberController,
+                      isPhone: true),
+                  _buildInputFieldWithMic(
+                      'Alternative Number', alternative_numberController,
+                      isPhone: true),
+                  _buildInputFieldWithMic('Address', addressController),
+                  _buildInputFieldWithMic(
+                      'Working Experience', working_experienceController),
+                  _buildDateField('Date of Birth', date_of_birthController),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _buildPhotoWidget('Driver Photo', 'driver', _driverPhoto),
+                      _buildPhotoWidget(
+                          'License Photo', 'license', _licensePhoto),
+                      _buildPhotoWidget(
+                          'Aadhaar Photo', 'aadhar', _aadharPhoto),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Checkbox(
+                        value: _termsAccepted,
+                        onChanged: (value) =>
+                            setState(() => _termsAccepted = value ?? false),
+                      ),
+                      Text('Accept Terms & Conditions'),
+                    ],
+                  ),
+                  ElevatedButton(
+                    onPressed: _registerDriver,
+                    style:
+                        ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                    child: Text('Register Driver',
+                        style: TextStyle(color: Colors.white)),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -225,9 +255,10 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
     );
   }
 
-  Widget _buildInputFieldWithMic(String label, TextEditingController controller, {bool isPhone = false, bool isLicense = false}) {
+  Widget _buildInputFieldWithMic(String label, TextEditingController controller,
+      {bool isPhone = false}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
+      padding: const EdgeInsets.only(bottom: 10.0),
       child: TextFormField(
         controller: controller,
         keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
@@ -236,7 +267,8 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
           border: OutlineInputBorder(),
           suffixIcon: IconButton(
             icon: Icon(_isListening ? Icons.mic : Icons.mic_none),
-            onPressed: () => _isListening ? _stopListening() : _startListening(controller),
+            onPressed: () =>
+                _isListening ? _stopListening() : _startListening(controller),
           ),
         ),
         validator: (value) => value!.isEmpty ? 'Please enter $label' : null,
@@ -260,13 +292,15 @@ class _DriverRegistrationPageState extends State<DriverRegistrationPage> {
       ],
     );
   }
+
   Widget _buildDateField(String label, TextEditingController controller) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: TextFormField(
         controller: controller,
         readOnly: true,
-        decoration: InputDecoration(labelText: label, border: OutlineInputBorder()),
+        decoration:
+            InputDecoration(labelText: label, border: OutlineInputBorder()),
         onTap: _selectDate,
         validator: (value) => value!.isEmpty ? 'Please select a date' : null,
       ),

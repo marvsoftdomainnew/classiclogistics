@@ -12,11 +12,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:CustomAppBar(
-        title:'Profile',
-        leading: Icon(Icons.arrow_back)),
-
-
+      appBar: CustomAppBar(title: 'Profile', leading: Icon(Icons.arrow_back)),
 
       // AppBar(
       //
@@ -40,7 +36,10 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 50,
-                    child: Icon(Icons.person,size: 40,),
+                    child: Icon(
+                      Icons.person,
+                      size: 40,
+                    ),
                     // backgroundColor: Colors.transparent,
                     // backgroundImage: AssetImage('assets/classic.png'),
                   ),
@@ -80,7 +79,8 @@ class ProfilePage extends StatelessWidget {
               subtitle: 'Change your name, email, or phone number',
               onTap: () {
                 // Navigator.pushNamed(context, '/profilepage');
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>EditProfilePage()));
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => EditProfilePage()));
               },
             ),
             _buildProfileOption(
@@ -89,8 +89,8 @@ class ProfilePage extends StatelessWidget {
               subtitle: 'Tell us about your experience',
               onTap: () {
                 // Navigator.pushNamed(context, '/feedback');
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>FeedbackPage()));
-
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => FeedbackPage()));
               },
             ),
             _buildProfileOption(
@@ -99,8 +99,8 @@ class ProfilePage extends StatelessWidget {
               subtitle: 'Manage notifications and preferences',
               onTap: () {
                 // Navigator.pushNamed(context, '/settings');
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>SettingsPage()));
-
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => SettingsPage()));
               },
             ),
             _buildProfileOption(
@@ -109,17 +109,18 @@ class ProfilePage extends StatelessWidget {
               subtitle: 'Manage notifications and preferences',
               onTap: () {
                 // Navigator.pushNamed(context, '/settings');
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>SettingsPage()));
-
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => SettingsPage()));
               },
-            ),_buildProfileOption(
+            ),
+            _buildProfileOption(
               icon: Icons.mobile_friendly,
               title: 'App Version',
               subtitle: 'Manage notifications and preferences',
               onTap: () {
                 // Navigator.pushNamed(context, '/settings');
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>AppVersionPage()));
-
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => AppVersionPage()));
               },
             ),
             _buildProfileOption(
@@ -127,7 +128,10 @@ class ProfilePage extends StatelessWidget {
               title: 'Help Center (सहायता केंद्र)',
               subtitle: 'Get support or view our privacy policy',
               onTap: () {
-                Navigator.push(context,MaterialPageRoute(builder:(context)=> HelpAndSupportPage() ));
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => HelpAndSupportPage()));
                 // Navigator.pushNamed(context, '/help-center');
               },
             ),
@@ -148,9 +152,15 @@ class ProfilePage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.logout,color: Colors.white,),
+                    Icon(
+                      Icons.logout,
+                      color: Colors.white,
+                    ),
                     SizedBox(width: 10),
-                    Text('Logout',style: TextStyle(color: Colors.white),),
+                    Text(
+                      'Logout',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ],
                 ),
               ),
@@ -171,7 +181,10 @@ class ProfilePage extends StatelessWidget {
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: Colors.blueAccent.withOpacity(0.2),
-        child: Icon(icon, color: Color.fromRGBO(45, 60, 99,2),),
+        child: Icon(
+          icon,
+          color: Color.fromRGBO(45, 60, 99, 2),
+        ),
       ),
       title: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
       subtitle: Text(subtitle),
@@ -190,19 +203,30 @@ class ProfilePage extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () {
-                // Navigator.pop(context);
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>DriverLoginScreen()));
+                Navigator.pop(context);
+                // Navigator.push(
+                //     context,
+                //     MaterialPageRoute(
+                //         builder: (context) => DriverLoginScreen()));
               },
               child: Text('Cancel'),
             ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(context);
-                Navigator.pushNamedAndRemoveUntil(
-                    context, '/', (route) => false); // Go to WelcomePage
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => DriverLoginScreen()),
+                  (route) => false,
+                );
+                // Go to WelcomePage
               },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
-              child: Text('Logout',style: TextStyle(color: Colors.white),),
+              style:
+                  ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
+              child: Text(
+                'Logout',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
         );

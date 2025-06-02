@@ -1,11 +1,9 @@
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../auth/driver_login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   @override

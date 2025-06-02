@@ -1,4 +1,6 @@
+import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class EditProfilePage extends StatefulWidget {
@@ -15,7 +17,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   // Example data fields
   String name = "adarsh";
   String email = "adarsh12@gmail.com";
-  String phone = "+91 9876543210";
+  String phone = "+91 9876543216";
 
   @override
   void initState() {
@@ -71,7 +73,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   suffixIcon: IconButton(
                     icon: Icon(Icons.mic),
                     onPressed: () {
-                      _isListening ? _stopListening() : _startListening(TextEditingController(text: name));
+                      _isListening
+                          ? _stopListening()
+                          : _startListening(TextEditingController(text: name));
                     },
                   ),
                 ),
@@ -97,7 +101,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   suffixIcon: IconButton(
                     icon: Icon(Icons.mic),
                     onPressed: () {
-                      _isListening ? _stopListening() : _startListening(TextEditingController(text: email));
+                      _isListening
+                          ? _stopListening()
+                          : _startListening(TextEditingController(text: email));
                     },
                   ),
                 ),
@@ -123,13 +129,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   suffixIcon: IconButton(
                     icon: Icon(Icons.mic),
                     onPressed: () {
-                      _isListening ? _stopListening() : _startListening(TextEditingController(text: phone));
+                      _isListening
+                          ? _stopListening()
+                          : _startListening(TextEditingController(text: phone));
                     },
                   ),
                 ),
                 keyboardType: TextInputType.phone,
                 validator: (value) {
-                  if (value == null || value.length != 10) {
+                  if (value == null ||
+                      !RegExp(r'^(?:\+91)?\s?[6-9]\d{9}$').hasMatch(value)) {
                     return "Enter a valid phone number";
                   }
                   return null;
@@ -145,9 +154,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     // Save logic here (e.g., API call or local database update)
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Profile updated successfully")),
+                    Fluttertoast.showToast(
+                      msg: "Profile updated successfully",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      backgroundColor: AppColors.white,
+                      textColor: AppColors.black,
+                      fontSize: 14.0,
                     );
+                    // ScaffoldMessenger.of(context).showSnackBar(
+                    //   SnackBar(content: Text("Profile updated successfully")),
+                    // );
                     Navigator.pop(context); // Go back to the previous screen
                   }
                 },

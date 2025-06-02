@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:classic_logistics/views/driver_dashboard/driver_dashboard_screen.dart';
 import 'package:pinput/pinput.dart';
 
@@ -23,8 +19,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   @override
   void initState() {
     super.initState();
-
-  }
+    }
 
   void _showReceivedOtp() {
     WidgetsBinding.instance.addPostFrameCallback((_) {

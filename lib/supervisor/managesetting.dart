@@ -9,9 +9,9 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
   bool notificationsEnabled = true;
   String selectedLanguage = "English";
 
-  final TextEditingController nameController = TextEditingController(text: "John Doe");
-  final TextEditingController emailController = TextEditingController(text: "johndoe@example.com");
-  final TextEditingController phoneController = TextEditingController(text: "+1234567890");
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
   void _saveSettings() {
@@ -24,9 +24,7 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(
-          color: Colors.white
-        ),
+        iconTheme: IconThemeData(color: Colors.white),
         title: Text("Manage Settings", style: TextStyle(color: Colors.white)),
         backgroundColor: Colors.blue,
       ),
@@ -36,12 +34,23 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildSectionTitle("Profile Settings"),
-            _buildTextField("Full Name", Icons.person, nameController),
-            _buildTextField("Email Address", Icons.email, emailController),
-            _buildTextField("Phone Number", Icons.phone, phoneController, isPhone: true),
+            _buildTextField(
+              "Name",
+              Icons.person,
+              nameController,
+              hint: "John Doe",
+            ),
+            _buildTextField(
+                "Email Address",
+                hint: "johndoe@gmail.com",
+                Icons.email,
+                emailController),
+            _buildTextField("Phone Number", Icons.phone, phoneController,
+                hint: "+91 1234567890", isPhone: true),
 
             _buildSectionTitle("Security"),
-            _buildPasswordField("Change Password", Icons.lock, passwordController),
+            _buildPasswordField(
+                "Change Password", Icons.lock, passwordController),
 
             // _buildSectionTitle("Preferences"),
             // _buildSwitchTile("Enable Notifications", Icons.notifications, notificationsEnabled, (value) {
@@ -63,7 +72,8 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
                   padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
                   backgroundColor: Colors.blue,
                 ),
-                child: Text("Save Settings", style: TextStyle(fontSize: 16, color: Colors.white)),
+                child: Text("Save Settings",
+                    style: TextStyle(fontSize: 16, color: Colors.white)),
               ),
             ),
           ],
@@ -78,13 +88,23 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Text(
         title,
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+        style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Colors.blueAccent),
       ),
     );
   }
 
   /// Generic TextField Widget
-  Widget _buildTextField(String label, IconData icon, TextEditingController controller, {bool isPhone = false}) {
+  Widget _buildTextField(
+    String label,
+    IconData icon,
+    // TextEditingController controller, {bool isPhone = false}
+    TextEditingController controller, {
+    bool isPhone = false,
+    String? hint,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: TextField(
@@ -92,6 +112,8 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
         keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
         decoration: InputDecoration(
           labelText: label,
+          hintText: hint,
+          floatingLabelBehavior: FloatingLabelBehavior.always,
           border: OutlineInputBorder(),
           prefixIcon: Icon(icon, color: Colors.blue),
         ),
@@ -100,7 +122,8 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
   }
 
   /// Password Field with Visibility Toggle
-  Widget _buildPasswordField(String label, IconData icon, TextEditingController controller) {
+  Widget _buildPasswordField(
+      String label, IconData icon, TextEditingController controller) {
     bool _isPasswordVisible = false;
     return StatefulBuilder(
       builder: (context, setState) {
@@ -132,7 +155,8 @@ class _ManageSettingsPageState extends State<ManageSettingsPage> {
   }
 
   /// Switch Tile for Toggles
-  Widget _buildSwitchTile(String title, IconData icon, bool value, Function(bool) onChanged) {
+  Widget _buildSwitchTile(
+      String title, IconData icon, bool value, Function(bool) onChanged) {
     return ListTile(
       leading: Icon(icon, color: Colors.blue),
       title: Text(title),

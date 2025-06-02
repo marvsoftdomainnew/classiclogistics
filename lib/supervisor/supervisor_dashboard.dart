@@ -201,124 +201,192 @@
 //     );
 //   }
 // }
+import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:classic_logistics/supervisor/emergency.dart';
 import 'package:classic_logistics/supervisor/managesetting.dart';
 import 'package:classic_logistics/supervisor/vehicleregister.dart';
 import 'package:classic_logistics/supervisor/vendorlist.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'vechileservicepage.dart';
 
-class SupervisorDashboard extends StatelessWidget {
+class SupervisorDashboard extends StatefulWidget {
+  @override
+  State<SupervisorDashboard> createState() => _SupervisorDashboardState();
+}
+
+class _SupervisorDashboardState extends State<SupervisorDashboard> {
+  int _selectedIndex = 0;
+  DateTime? _lastBackPressed;
+
   final int totalVehicles = 5;
   final int totalVendors = 3;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF2D3C63),
-        automaticallyImplyLeading: false,
-        title: const Text("Supervisor Dashboard", style: TextStyle(color: Colors.white)),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout, color: Colors.white),
-            onPressed: () => _showLogoutDialog(context),
-          ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _buildStatisticsCards(),
-            const SizedBox(height: 20),
-            Expanded(
-              child: GridView.count(
-                crossAxisCount: 2,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                children: [
-                  _buildDashboardCard(
-                    context,
-                    icon: Icons.car_repair,
-                    title: "Service Vehicle",
-                    subtitle: "Book service appointments.",
-                    onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => VehicleServicePage()));
-                    },
-                  ),
-                  _buildDashboardCard(
-                    context,
-                    icon: Icons.history,
-                    title: "Service History",
-                    subtitle: "View past services.",
-                    onTap: () {
-                      // Navigate to service history screen
-                    },
-                  ),
-                  _buildDashboardCard(
-                    context,
-                    icon: Icons.local_shipping,
-                    title: "Vehicle Onboarding",
-                    subtitle: "Registered vehicles list.",
-                    onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => VehicleOnboardingsupervisor()));
-                    },
-                  ),
-                  _buildDashboardCard(
-                    context,
-                    icon: Icons.business,
-                    title: "Vendor List",
-                    subtitle: "Available service vendors.",
-                    onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => VendorListPage()));
-                    },
-                  ),
-                  _buildDashboardCard(
-                    context,
-                    icon: Icons.settings,
-                    title: "Manage Settings",
-                    subtitle: "Change preferences.",
-                    onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => ManageSettingsPage()));
-                    },
-                  ),
-                  _buildDashboardCard(
-                    context,
-                    icon: Icons.emergency_share,
-                    title: "Emergency",
-                    subtitle: "Emergency vehicle use.",
-                    onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => EmergencyTripPage()));
-                    },
-                  ),
-                ],
-              ),
+    return WillPopScope(
+      onWillPop: () async {
+        if (_selectedIndex != 0) {
+          setState(() {
+            _selectedIndex = 0;
+          });
+          return false;
+        }
+
+        DateTime now = DateTime.now();
+        if (_lastBackPressed == null ||
+            now.difference(_lastBackPressed!) > Duration(seconds: 3)) {
+          _lastBackPressed = now;
+          Fluttertoast.showToast(
+            msg: "Press back again to exit",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+            backgroundColor: AppColors.white,
+            textColor: AppColors.black,
+            fontSize: 14.0,
+          );
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   SnackBar(
+          //     content: Text('Press back again to exit'),
+          //     duration: Duration(seconds: 2),
+          //   ),
+          // );
+          return false;
+        }
+
+        return true;
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF5F7FA),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF2D3C63),
+          automaticallyImplyLeading: false,
+          title: const Text("Supervisor Dashboard",
+              style: TextStyle(color: Colors.white)),
+          centerTitle: true,
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout, color: Colors.white),
+              onPressed: () => _showLogoutDialog(context),
             ),
           ],
+        ),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              _buildStatisticsCards(),
+              const SizedBox(height: 20),
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  children: [
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.car_repair,
+                      title: "Service Vehicle",
+                      subtitle: "Book service appointments.",
+                      onTap: () {
+                        setState(() => _selectedIndex = 1);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => VehicleServicePage()),
+                        );
+                      },
+                    ),
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.history,
+                      title: "Service History",
+                      subtitle: "View past services.",
+                      onTap: () {
+                        // Handle Service History
+                      },
+                    ),
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.local_shipping,
+                      title: "Vehicle Onboarding",
+                      subtitle: "Registered vehicles list.",
+                      onTap: () {
+                        setState(() => _selectedIndex = 2);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => VehicleOnboardingsupervisor()),
+                        );
+                      },
+                    ),
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.business,
+                      title: "Vendor List",
+                      subtitle: "Available service vendors.",
+                      onTap: () {
+                        setState(() => _selectedIndex = 3);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => VendorListPage()),
+                        );
+                      },
+                    ),
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.settings,
+                      title: "Manage Settings",
+                      subtitle: "Change preferences.",
+                      onTap: () {
+                        setState(() => _selectedIndex = 4);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => ManageSettingsPage()),
+                        );
+                      },
+                    ),
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.emergency_share,
+                      title: "Emergency",
+                      subtitle: "Emergency vehicle use.",
+                      onTap: () {
+                        setState(() => _selectedIndex = 5);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => EmergencyTripPage()),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  /// Top summary cards for vehicles/vendors
   Widget _buildStatisticsCards() {
     return Row(
       children: [
         Expanded(
-          child: _buildStatsCard("Total Vehicles", totalVehicles, Icons.local_shipping, Colors.indigo),
+          child: _buildStatsCard("Total Vehicles", totalVehicles,
+              Icons.local_shipping, Colors.indigo),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _buildStatsCard("Total Vendors", totalVendors, Icons.business, Colors.deepOrange),
+          child: _buildStatsCard(
+              "Total Vendors", totalVendors, Icons.business, Colors.deepOrange),
         ),
       ],
     );
   }
 
-  /// Statistic card widget
   Widget _buildStatsCard(String title, int count, IconData icon, Color color) {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -332,20 +400,21 @@ class SupervisorDashboard extends StatelessWidget {
             Icon(icon, size: 36, color: color),
             const SizedBox(height: 10),
             Text('$count',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: color)),
-            Text(title, style: const TextStyle(fontSize: 14, color: Colors.black87)),
+                style: TextStyle(
+                    fontSize: 24, fontWeight: FontWeight.bold, color: color)),
+            Text(title,
+                style: const TextStyle(fontSize: 14, color: Colors.black87)),
           ],
         ),
       ),
     );
   }
 
-  /// Reusable dashboard item card
   Widget _buildDashboardCard(BuildContext context,
       {required IconData icon,
-        required String title,
-        required String subtitle,
-        required VoidCallback onTap}) {
+      required String title,
+      required String subtitle,
+      required VoidCallback onTap}) {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
       elevation: 4,
@@ -363,7 +432,9 @@ class SupervisorDashboard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                    fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
@@ -379,7 +450,6 @@ class SupervisorDashboard extends StatelessWidget {
     );
   }
 
-  /// Logout confirmation dialog
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -394,7 +464,7 @@ class SupervisorDashboard extends StatelessWidget {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              Navigator.pop(context); // Or navigate to login
+              Navigator.pop(context); // Navigate to login screen if needed
             },
             child: const Text("Logout", style: TextStyle(color: Colors.red)),
           ),
