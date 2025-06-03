@@ -1,9 +1,18 @@
+import 'package:classic_logistics/viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:classic_logistics/menupage/menupage.dart';
+import 'package:get/get.dart';
 
 import '../../widget/appbarcutom.dart';
 
-class DriverHomeScreen extends StatelessWidget {
+class DriverHomeScreen extends StatefulWidget {
+  @override
+  _DriverHomeScreenState createState() => _DriverHomeScreenState();
+}
+
+class _DriverHomeScreenState extends State<DriverHomeScreen> {
+  final ProfileController _controller = Get.put(ProfileController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,10 +32,14 @@ class DriverHomeScreen extends StatelessWidget {
               const SizedBox(height: 16),
 
               // Welcome Section
-              Text(
-                'Welcome (स्वागत है) \n Ramesh',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
+              Obx(() {
+                final profile = _controller.profileData.value;
+                return Text(
+                  'Welcome (स्वागत है) \n${profile?.name ?? ''}',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                );
+              }),
+
               const SizedBox(height: 16),
 
               // KPIs Section
@@ -94,10 +107,13 @@ class DriverHomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    'Congratulations Ramesh! You earned a bonus of ₹5,000.',
-                    style: TextStyle(fontSize: 16, color: Colors.black54),
-                  ),
+                  Obx(() {
+                    final profile = _controller.profileData.value;
+                    return Text(
+                      'Congratulations ${profile?.name ?? ''} ! You earned a bonus of ₹5,000.',
+                      style: TextStyle(fontSize: 16, color: Colors.black54),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -119,9 +135,7 @@ class DriverHomeScreen extends StatelessWidget {
               Text(
                 value,
                 style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: color),
+                    fontSize: 24, fontWeight: FontWeight.bold, color: color),
               ),
               Text(
                 title,
@@ -139,7 +153,7 @@ class DriverHomeScreen extends StatelessWidget {
     return Column(
       children: List.generate(
         3,
-            (index) => Card(
+        (index) => Card(
           child: ListTile(
             leading: CircleAvatar(
               backgroundColor: index % 2 == 0 ? Colors.green : Colors.orange,

@@ -1,6 +1,9 @@
+import 'dart:convert';
+
+import 'package:classic_logistics/utils/util.dart';
+import 'package:classic_logistics/viewmodels/otp_verification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:classic_logistics/views/driver_dashboard/driver_dashboard_screen.dart';
 import 'package:pinput/pinput.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
@@ -14,29 +17,12 @@ class OtpVerificationScreen extends StatefulWidget {
 }
 
 class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
-  final TextEditingController _otpController = TextEditingController();
+  final TextEditingController otpController = TextEditingController();
+   final OtpVerificationController _otpVerificationController = Get.put(OtpVerificationController());
 
   @override
   void initState() {
     super.initState();
-    }
-
-  void _showReceivedOtp() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text('OTP Received'),
-          content: Text('Your OTP is: ${widget.otp}'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text('OK'),
-            ),
-          ],
-        ),
-      );
-    });
   }
 
   @override
@@ -70,7 +56,6 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         ),
         centerTitle: true,
       ),
-
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -91,14 +76,22 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 ),
               ),
               SizedBox(height: 20),
+              Text(
+                'Your OTP is ${widget.otp}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 20),
               Center(
                 child: Pinput(
                   length: 6,
-                  controller: _otpController,
+                  controller: otpController,
                   defaultPinTheme: defaultPinTheme,
-                  focusedPinTheme: defaultPinTheme.copyWith(
-                      // border: Border.all(color: Colors.blue),
-                      ),
+                  focusedPinTheme: defaultPinTheme,
                   submittedPinTheme: defaultPinTheme.copyWith(
                     decoration: defaultPinTheme.decoration!.copyWith(
                       color: Colors.blue.shade50,
@@ -109,23 +102,28 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 ),
               ),
               SizedBox(height: 40),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => DriverDashboardScreen()));
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  padding: EdgeInsets.symmetric(horizontal: 40, vertical: 12),
-                ),
-                child: Text(
-                  'Verify OTP',
-                  style: TextStyle(fontSize: 18, color: Colors.white),
-                ),
-              ),
-              SizedBox(height: 200),
+             Obx(() => _otpVerificationController.isLoading.value
+                  ? CircularProgressIndicator()
+                  : ElevatedButton(
+                      onPressed: () async {
+                        final enteredOtp = otpController.text.trim();
+                        if (enteredOtp.length == 6) {
+                          await _otpVerificationController.verifyOtp(
+                            mobile: int.parse(widget.phoneNumber),
+                            otp: int.parse(enteredOtp),
+                          );
+                        } else {
+                          SnackbarUtil.showError("Invalid", "Please enter a 6-digit OTP");
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                      ),
+                      child: const Text('Verify OTP', style: TextStyle(fontSize: 18, color: Colors.white)),
+                    )),
+
+              const SizedBox(height: 200),
               Image.asset(
                 "lib/assets/images/classic.png",
                 width: 70,

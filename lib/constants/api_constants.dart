@@ -1,15 +1,23 @@
 class ApiConstants {
   // Base URL
-  // static const String baseUrl =
-  //     "https://lightgoldenrodyellow-hummingbird-973608.hostingersite.com/api/v1";
+  static const String baseUrl =
+      "https://classictrans.in/api/v1";
 
-  // Endpoints
-  // static const String loginUrl = "$baseUrl/user/login-or-signup-otp-send";
-  // static const String otpVerifyUrl = "$baseUrl/user/login-or-signup-otp-verify";
-  // static const String logoutUrl = "$baseUrl/user/logout";
-  // static const String getCategoryUrl = "$baseUrl/user/category";
-  // static const String addCategoryUrl = "$baseUrl/user/category";
-  // static const String getProductUrl = "$baseUrl/user/product";
-  // static const String addProductUrl = "$baseUrl/user/product";
+  // Driver Endpoints
+
+  static const String driversendotpUrl = "$baseUrl/driver-login/send-otp";
+  static const String driververifyotpUrl = "$baseUrl/driver-login/verify-otp";
+  static const String driverprofileUrl = "$baseUrl/driver/profile";
+  static const String drivertripsUrl = "$baseUrl/driver/trips";
+  static const String addCategoryUrl = "$baseUrl/driver/trips/{vehicleOnboardingId}";
+
+// Super Visor Endpoints
+  static const String supervisorloginUrl = "$baseUrl/employee-login";
+  static const String supervisorprofileUrl = "$baseUrl/employee/profile";
+  static const String supervisororderUrl = "$baseUrl/employee/order";
+  static const String findorderUrl = "$baseUrl/employee/order/{orderId}";
   // static String updateCategoryUrl(String categoryId) => "$baseUrl/user/category/$categoryId";
+
+  // vehical
+    static const String vehicalrUrl = "$baseUrl/employee/vehicle/onboarding/{orderId}";
 }

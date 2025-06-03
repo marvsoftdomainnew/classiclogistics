@@ -110,6 +110,7 @@ class DriverDashboardScreen extends StatefulWidget {
 }
 
 class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
+
   int _selectedIndex = 0;
   DateTime? _lastBackPressed;
 
@@ -154,6 +155,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
 
         return true; // Exit the app
       },
+
       child: Scaffold(
         body: Center(
           child: _widgetOptions.elementAt(_selectedIndex),

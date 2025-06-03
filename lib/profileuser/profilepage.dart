@@ -1,6 +1,10 @@
-import 'package:classic_logistics/profileuser/settingpage.dart';
+import 'package:classic_logistics/constants/api_constants.dart';
+import 'package:classic_logistics/profileuser/accountpage.dart';
+import 'package:classic_logistics/profileuser/privacypolicypage.dart';
+import 'package:classic_logistics/viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import '../views/auth/driver_login_screen.dart';
 import '../widget/appbarcutom.dart';
 import 'Help&support.dart';
@@ -8,68 +12,84 @@ import 'appversion.dart';
 import 'editprofilepage.dart';
 import 'feedbackpage.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
+  @override
+  _ProfilePageState createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  final ProfileController _controller = Get.put(ProfileController());
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.fetchProfile();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'Profile', leading: Icon(Icons.arrow_back)),
-
-      // AppBar(
-      //
-      //   iconTheme: IconThemeData(color: Colors.transparent),
-      //   backgroundColor: Color.fromRGBO(45, 60, 99,2),
-      //   title: Center(child: Text('Profile',style: TextStyle(color: Colors.white),)),
-      // ),
       body: SingleChildScrollView(
         child: Column(
           children: [
             // Profile Header
-            Container(
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                // color: Color.fromRGBO(45, 60, 99,2),
-                borderRadius: BorderRadius.vertical(
-                  bottom: Radius.circular(20),
+            Obx(() {
+              final profile = _controller.profileData.value;
+
+              if (profile == null) {
+                return Center(child: Text('Loading profile...'));
+              }
+              print(
+                  'Profile image URL: ${ApiConstants.baseUrl}/${profile.image}');
+
+              return Container(
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(20),
+                  ),
                 ),
-              ),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 50,
-                    child: Icon(
-                      Icons.person,
-                      size: 40,
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundImage: profile.image.isNotEmpty
+                          ? NetworkImage(
+                              'https://classictrans.in/storage/${profile.image}')
+                          : null,
+                      child: profile.image.isEmpty
+                          ? Icon(Icons.person, size: 40)
+                          : null,
                     ),
-                    // backgroundColor: Colors.transparent,
-                    // backgroundImage: AssetImage('assets/classic.png'),
-                  ),
-                  SizedBox(width: 16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Adarsh',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
+                    SizedBox(width: 16),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          profile.name,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        'adarsh12@gmail.com',
-                        style: TextStyle(color: Colors.black),
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        '+91 8869921973',
-                        style: TextStyle(color: Colors.black),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+                        SizedBox(height: 5),
+                        Text(
+                          profile.email,
+                          style: TextStyle(color: Colors.black),
+                        ),
+                        SizedBox(height: 5),
+                        Text(
+                          '+91 ${profile.mobile}',
+                          style: TextStyle(color: Colors.black),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            }),
 
             // Profile Options
             SizedBox(height: 20),
@@ -78,7 +98,6 @@ class ProfilePage extends StatelessWidget {
               title: 'Edit Profile (प्रोफ़ाइल)',
               subtitle: 'Change your name, email, or phone number',
               onTap: () {
-                // Navigator.pushNamed(context, '/profilepage');
                 Navigator.push(context,
                     MaterialPageRoute(builder: (context) => EditProfilePage()));
               },
@@ -88,7 +107,6 @@ class ProfilePage extends StatelessWidget {
               title: 'Feedback (प्रतिक्रिया)',
               subtitle: 'Tell us about your experience',
               onTap: () {
-                // Navigator.pushNamed(context, '/feedback');
                 Navigator.push(context,
                     MaterialPageRoute(builder: (context) => FeedbackPage()));
               },
@@ -98,9 +116,8 @@ class ProfilePage extends StatelessWidget {
               title: 'Back Account',
               subtitle: 'Manage notifications and preferences',
               onTap: () {
-                // Navigator.pushNamed(context, '/settings');
                 Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => SettingsPage()));
+                    MaterialPageRoute(builder: (context) => BankAccountPage()));
               },
             ),
             _buildProfileOption(
@@ -108,9 +125,10 @@ class ProfilePage extends StatelessWidget {
               title: 'Privacy Policy',
               subtitle: 'Manage notifications and preferences',
               onTap: () {
-                // Navigator.pushNamed(context, '/settings');
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => SettingsPage()));
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => PrivacyPolicyPage()));
               },
             ),
             _buildProfileOption(
@@ -118,7 +136,6 @@ class ProfilePage extends StatelessWidget {
               title: 'App Version',
               subtitle: 'Manage notifications and preferences',
               onTap: () {
-                // Navigator.pushNamed(context, '/settings');
                 Navigator.push(context,
                     MaterialPageRoute(builder: (context) => AppVersionPage()));
               },
@@ -132,7 +149,6 @@ class ProfilePage extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                         builder: (context) => HelpAndSupportPage()));
-                // Navigator.pushNamed(context, '/help-center');
               },
             ),
 
@@ -146,7 +162,6 @@ class ProfilePage extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
-                  // Color.fromRGBO(45, 60, 99,2),
                   padding: EdgeInsets.symmetric(vertical: 15),
                 ),
                 child: Row(

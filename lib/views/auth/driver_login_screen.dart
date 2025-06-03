@@ -1,3 +1,4 @@
+import 'package:classic_logistics/functions/driver_functions/driver_login_function.dart';
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../supervisor/supervisor_login_screen.dart';
@@ -9,7 +10,7 @@ class DriverLoginScreen extends StatefulWidget {
 }
 
 class _DriverLoginScreenState extends State<DriverLoginScreen> {
-  final TextEditingController _mobileController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +61,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
         ],
       ),
     );
-
   }
-
 
   Widget _buildBackgroundImage() {
     return Container(
@@ -106,7 +105,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
 
   Widget _buildPhoneNumberInput() {
     return TextField(
-      controller: _mobileController,
+      controller: mobileController,
       keyboardType: TextInputType.phone,
       style: const TextStyle(color: Colors.black, fontSize: 18),
       maxLength: 10,
@@ -120,20 +119,41 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       ),
     );
   }
 
   Widget _buildSendOtpButton() {
     return ElevatedButton(
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => OtpVerificationScreen(phoneNumber: '', otp: ''),
-          ),
-        );
+      onPressed: () async {
+        final mobile = mobileController.text.trim();
+
+        if (mobile.length == 10) {
+          String? otp = await loginWithMobile(mobile);
+
+          if (otp != null) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => OtpVerificationScreen(
+                  phoneNumber: mobile,
+                  otp: otp,
+                ),
+              ),
+            );
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                  content: Text("Failed to receive OTP. Please try again.")),
+            );
+          }
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Invalid mobile number.")),
+          );
+        }
       },
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.orangeAccent,
@@ -143,7 +163,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
       ),
       child: const Text(
         'Send OTP',
-        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+        style: TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -155,7 +176,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           child: _buildLoginCard(
             icon: Icons.person_outline,
             label: 'Supervisor',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SupervisorLoginScreen())),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => SupervisorLoginScreen())),
           ),
         ),
         // const SizedBox(width: 16),

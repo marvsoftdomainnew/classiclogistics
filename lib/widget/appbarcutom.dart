@@ -23,7 +23,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               bottomLeft: Radius.circular(30))),
       centerTitle: true,
       iconTheme: IconThemeData(color: Colors.white),
-      title: Text(title, style: mTextStylewhite24()),
+      title: Text(title, style: mTextStylewhite20()),
       actions: actions,
       leading: leading,
       backgroundColor: Color.fromRGBO(45, 60, 99, 2),

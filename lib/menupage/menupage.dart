@@ -1,4 +1,6 @@
+import 'package:classic_logistics/viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../views/auth/driver_login_screen.dart';
 import '../views/DriverRegistration.dart';
 import 'HRMSmodule.dart';
@@ -15,6 +17,8 @@ class Menupage extends StatefulWidget {
 }
 
 class _MenupageState extends State<Menupage> {
+  final ProfileController _controller = Get.put(ProfileController());
+
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -24,22 +28,31 @@ class _MenupageState extends State<Menupage> {
             decoration: BoxDecoration(
               color: Color.fromRGBO(45, 60, 99, 2),
             ),
-            child: Column(
-              // mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CircleAvatar(
-                  radius: 50,
-                  child: Icon(
-                    Icons.person,
-                    size: 60,
+            child: Obx(() {
+              final profile = _controller.profileData.value;
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 45,
+                    backgroundImage: profile?.image != null &&
+                            profile!.image.isNotEmpty
+                        ? NetworkImage(
+                            'https://classictrans.in/storage/${profile.image}')
+                        : null,
+                    child: (profile?.image == null || profile!.image.isEmpty)
+                        ? Icon(Icons.person, size: 60)
+                        : null,
                   ),
-                  // backgroundImage: AssetImage('assets/classic.png'),
-                ),
-                Text('Logistics',
-                    style: TextStyle(color: Colors.white, fontSize: 24)),
-              ],
-            ),
+                  SizedBox(height: 8),
+                  Text(
+                    profile?.name ?? 'Logistics',
+                    style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              );
+            }),
           ),
           ListTile(
             title: Text('Driver Registration \n(चालक पंजीकरण)'),
@@ -51,7 +64,6 @@ class _MenupageState extends State<Menupage> {
               );
             },
           ),
-
           ListTile(
             title: Text('Vehicle Onboarding \n (वाहन ऑनबोर्डिंग)'),
             onTap: () {
@@ -66,7 +78,8 @@ class _MenupageState extends State<Menupage> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => DriverAssetHandoverPage()),
+                MaterialPageRoute(
+                    builder: (context) => DriverAssetHandoverPage()),
               );
             },
           ),
