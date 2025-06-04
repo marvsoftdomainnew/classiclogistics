@@ -1,3 +1,4 @@
+import 'package:classic_logistics/views/driver_trips/trip_details_page.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:classic_logistics/views/auth/driver_login_screen.dart';
@@ -13,7 +14,7 @@ class AppRoutes {
   static const driverDashboard = '/driverDashboard';
   static const driverHome = '/driverHome';
   static const onboarding = '/onboarding';
-
+  static const tripdetails = '/tripdetails';
 
   static const _defaultTransition = Transition.cupertino;
   static const _transitionDuration = Duration(milliseconds: 500);
@@ -37,6 +38,10 @@ class AppRoutes {
       _buildPage(name: driverHome, page: () => DriverHomeScreen()),
       _buildPage(name: driverDashboard, page: () => DriverDashboardScreen()),
       _buildPage(name: onboarding, page: () => OnboardingScreen()),
+      _buildPage(
+        name: tripdetails,
+        page: () => TripDetailsScreen(),
+      ),
     ];
   }
 }

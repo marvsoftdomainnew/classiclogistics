@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/widget/appbarcutom.dart';
+import 'package:classic_logistics/widget/custom_app_bar.dart';
 
 class DriverBonusPage extends StatelessWidget {
+  
   final List<Map<String, dynamic>> driverBonusRecords = [
     {'name': 'Pawan', 'bonus': 500, 'maintenance': 200},
     {'name': 'Aathrav', 'bonus': 800, 'maintenance': 300},
@@ -15,8 +16,15 @@ class DriverBonusPage extends StatelessWidget {
     driverBonusRecords.sort((a, b) => b['bonus'].compareTo(a['bonus']));
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'Driver Bonus Records \n (ड्राइवर बोनस रिकॉर्ड)',
-          leading: Icon(Icons.arrow_back_outlined)),
+      appBar: CustomAppBar(
+        title: 'Driver Bonus Records \n (ड्राइवर बोनस रिकॉर्ड)',
+        // leading: IconButton(
+        //   icon: Icon(Icons.arrow_back_outlined),
+        //   onPressed: () {
+        //     Navigator.pop(context); // or Get.back();
+        //   },
+        // ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -68,6 +76,7 @@ class DriverBonusPage extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildDriverOfTheMonthSection() {
     return Card(
       elevation: 4,

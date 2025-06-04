@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:classic_logistics/utils/util.dart';
-import 'package:classic_logistics/viewmodels/otp_verification_controller.dart';
+import 'package:classic_logistics/driver_viewmodels/otp_verification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';

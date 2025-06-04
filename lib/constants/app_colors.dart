@@ -10,6 +10,7 @@ class AppColors {
   static const Color lightestPrimary = Color(0xFFf4f7fa);
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
+  static const Color appbarcolor = Color(0xFF2D3C63);
   // Greens
   static const Color lightGreen = Color(0xFFC8E6C9);
   static const Color successGreen = Color(0xFF2E7D32);

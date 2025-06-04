@@ -1,14 +1,16 @@
 import 'package:classic_logistics/models/response/profile_response.dart';
 import 'package:classic_logistics/repository/profile_repo.dart';
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/utils/util.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileController extends GetxController {
   final ProfileRepo _repository = ProfileRepo();
 
   var isLoading = false.obs;
   var errorMessage = ''.obs;
-  var profileData = Rxn<ProfileData>(); // Fixed type to match model
+  var profileData = Rxn<ProfileData>();
   @override
   void onInit() {
     super.onInit();
@@ -34,5 +36,11 @@ class ProfileController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+    Future<void> logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('auth_token');
+    await prefs.remove('onboarding_seen');
+    Get.offAllNamed(AppRoutes.driverLogin);
   }
 }

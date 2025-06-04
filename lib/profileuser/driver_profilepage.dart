@@ -1,12 +1,12 @@
 import 'package:classic_logistics/constants/api_constants.dart';
 import 'package:classic_logistics/profileuser/accountpage.dart';
 import 'package:classic_logistics/profileuser/privacypolicypage.dart';
-import 'package:classic_logistics/viewmodels/profile_controller.dart';
+import 'package:classic_logistics/driver_viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import '../views/auth/driver_login_screen.dart';
-import '../widget/appbarcutom.dart';
+import '../widget/custom_app_bar.dart';
 import 'Help&support.dart';
 import 'appversion.dart';
 import 'editprofilepage.dart';
@@ -29,7 +29,10 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Profile', leading: Icon(Icons.arrow_back)),
+      appBar: CustomAppBar(
+        title: '  Profile\n(प्रोफ़ाइल)', 
+        // leading: Icon(Icons.arrow_back),
+        ),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -158,7 +161,7 @@ class _ProfilePageState extends State<ProfilePage> {
               padding: const EdgeInsets.symmetric(horizontal: 80),
               child: ElevatedButton(
                 onPressed: () {
-                  _showLogoutConfirmation(context);
+                  showLogoutConfirmation(context);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
@@ -208,7 +211,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   // Show logout confirmation dialog
-  void _showLogoutConfirmation(BuildContext context) {
+  void showLogoutConfirmation(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {
@@ -228,12 +231,8 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             ElevatedButton(
               onPressed: () {
-                Navigator.pop(context);
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => DriverLoginScreen()),
-                  (route) => false,
-                );
+                Navigator.of(context).pop();
+                _controller.logout();
                 // Go to WelcomePage
               },
               style:

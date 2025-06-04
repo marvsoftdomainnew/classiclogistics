@@ -1,9 +1,9 @@
-import 'package:classic_logistics/viewmodels/profile_controller.dart';
+import 'package:classic_logistics/driver_viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/menupage/menupage.dart';
+import 'package:classic_logistics/menupage/driver_menu.dart';
 import 'package:get/get.dart';
 
-import '../../widget/appbarcutom.dart';
+import '../../widget/custom_app_bar.dart';
 
 class DriverHomeScreen extends StatefulWidget {
   @override
@@ -46,17 +46,17 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildKpiCard('Total Shipments', '120', Colors.blue),
-                  _buildKpiCard('Completed', '95', Colors.green),
+                  _buildKpiCard('Total Trips\n(कुल यात्राएँ)', '120', Colors.blue),
+                  _buildKpiCard('Completed Trips\n(पूरी की गई यात्राएँ)', '95', Colors.green),
                 ],
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildKpiCard('Tata', '10 Fleet', Colors.yellowAccent),
-                  _buildKpiCard('Fuel', '10%', Colors.red),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     _buildKpiCard('Tata', '10 Fleet', Colors.yellowAccent),
+              //     _buildKpiCard('Fuel', '10%', Colors.red),
+              //   ],
+              // ),
               const SizedBox(height: 16),
 
               // Shipment Summary
@@ -66,7 +66,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               ),
               const SizedBox(height: 8),
               _buildShipmentList(),
-              const SizedBox(height: 16),
+               SizedBox(height: 46),
             ],
           ),
         ),
@@ -152,7 +152,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
   Widget _buildShipmentList() {
     return Column(
       children: List.generate(
-        3,
+        5,
         (index) => Card(
           child: ListTile(
             leading: CircleAvatar(

@@ -1,19 +1,16 @@
 import 'package:classic_logistics/constants/app_keys.dart';
 import 'package:classic_logistics/models/request/otp_verification_request.dart';
-import 'package:classic_logistics/models/response/otp_verification_response.dart';
 import 'package:classic_logistics/repository/otp_verification_repo.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/utils/util.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
-import 'dart:convert';
 import '../services/sharedpreferences_service.dart';
 
 class OtpVerificationController extends GetxController {
   final OtpVerificationRepo _repository = OtpVerificationRepo();
   var isLoading = false.obs;
   var errorMessage = ''.obs;
-
   Future<void> verifyOtp({required int mobile, required int otp}) async {
     isLoading.value = true;
     errorMessage.value = '';
