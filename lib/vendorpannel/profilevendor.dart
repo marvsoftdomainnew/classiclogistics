@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/views/auth/driver_login_screen.dart';
+import 'package:classic_logistics/driver_view/auth/driver_login_screen.dart';
 import 'package:classic_logistics/profileuser/editprofilepage.dart';
 import 'package:classic_logistics/profileuser/feedbackpage.dart';
 import 'package:classic_logistics/vendorpannel/accountvendor.dart';
@@ -83,25 +83,25 @@ class Vendorprofile extends StatelessWidget {
                 Navigator.push(context,MaterialPageRoute(builder: (context)=>BankAccountVendor()));
               },
             ),
-            _buildProfileOption(
-              icon: Icons.feedback,
-              title: 'Feedback (प्रतिक्रिया)',
-              subtitle: 'Tell us about your experience',
-              onTap: () {
-                // Navigator.pushNamed(context, '/feedback');
-                Navigator.push(context,MaterialPageRoute(builder: (context)=>FeedbackPage()));
+            // _buildProfileOption(
+            //   icon: Icons.feedback,
+            //   title: 'Feedback (प्रतिक्रिया)',
+            //   subtitle: 'Tell us about your experience',
+            //   onTap: () {
+            //     // Navigator.pushNamed(context, '/feedback');
+            //     Navigator.push(context,MaterialPageRoute(builder: (context)=>FeedbackPage()));
 
-              },
-            ),
-            _buildProfileOption(
-              icon: Icons.help,
-              title: 'Help Center (सहायता केंद्र)',
-              subtitle: 'Get support or view our privacy policy',
-              onTap: () {
-                Navigator.push(context,MaterialPageRoute(builder:(context)=> HelpAndSupportPage() ));
-                // Navigator.pushNamed(context, '/help-center');
-              },
-            ),
+            //   },
+            // ),
+            // _buildProfileOption(
+            //   icon: Icons.help,
+            //   title: 'Help Center (सहायता केंद्र)',
+            //   subtitle: 'Get support or view our privacy policy',
+            //   onTap: () {
+            //     Navigator.push(context,MaterialPageRoute(builder:(context)=> HelpAndSupportPage() ));
+            //     // Navigator.pushNamed(context, '/help-center');
+            //   },
+            // ),
 
             // Logout Button
             SizedBox(height: 20),

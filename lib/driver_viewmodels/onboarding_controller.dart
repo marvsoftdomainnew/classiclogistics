@@ -1,7 +1,8 @@
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:classic_logistics/roots/app_routes.dart';
 
 class OnboardingController extends GetxController {
   final pageController = PageController();
@@ -16,8 +17,7 @@ class OnboardingController extends GetxController {
     {
       "image": "lib/assets/images/2.png",
       "title": "Seamless Connectivity",
-      "description":
-          "Stay connected with your drivers, fleet, and customers in real-time for smooth logistics operations."
+      "description": "Stay connected with your drivers, fleet, and customers in real-time for smooth logistics operations."
     },
     {
       "image": "lib/assets/images/4.png",
@@ -25,27 +25,6 @@ class OnboardingController extends GetxController {
       "description": "Let's get started and explore amazing features."
     },
   ];
-
-  @override
-  void onInit() {
-    super.onInit();
-    _checkLoginStatus();
-  }
-
-  Future<void> _checkLoginStatus() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('auth_token');
-    final onboardingSeen = prefs.getBool('onboarding_seen') ?? false;
-
-    await Future.delayed(Duration(milliseconds: 1000)); // Optional splash delay
-
-    if (token != null && token.isNotEmpty) {
-      Get.offAllNamed(AppRoutes.driverDashboard);
-    } else if (onboardingSeen) {
-      Get.offAllNamed(AppRoutes.driverLogin);
-    }
-    // else stay on onboarding
-  }
 
   void onPageChanged(int index) {
     currentPage.value = index;

@@ -1,6 +1,6 @@
 import 'package:classic_logistics/driver_viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/menupage/driver_menu.dart';
+import 'package:classic_logistics/driver_menu_pages/driver_menu.dart';
 import 'package:get/get.dart';
 
 import '../../widget/custom_app_bar.dart';
@@ -16,7 +16,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Menupage(),
+      // drawer: Menupage(),
       appBar: CustomAppBar(
         title: 'Logistics Dashboard \n (लॉजिस्टिक्स डैशबोर्ड)',
       ),

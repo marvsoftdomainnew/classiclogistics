@@ -1,4 +1,7 @@
+import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class PrivacyPolicyPage extends StatefulWidget {
   @override
@@ -6,18 +9,51 @@ class PrivacyPolicyPage extends StatefulWidget {
 }
 
 class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
+  late final WebViewController _controller;
+  late final String url;
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    url = Get.arguments['url'] ?? 'https://classictrans.in/privacy-policy';
+
+    _controller = WebViewController()
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (url) {
+            setState(() => isLoading = true);
+          },
+          onPageFinished: (url) {
+            setState(() => isLoading = false);
+          },
+          onWebResourceError: (error) {
+            setState(() => isLoading = false);
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(url));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Privacy Policy')),
-      body: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Text(
-            'This is the privacy policy of our application. We are committed to protecting your privacy and ensuring the security of your data.',
-            style: TextStyle(fontSize: 16),
-          ),
+      appBar: AppBar(
+        title: Text(
+          'Privacy Policy',
+          style: TextStyle(color: AppColors.white, fontWeight: FontWeight.bold),
         ),
+        backgroundColor: AppColors.appbarcolor,
+        iconTheme: IconThemeData(color: AppColors.white),
+      ),
+      body: Stack(
+        children: [
+          WebViewWidget(controller: _controller),
+          if (isLoading)
+            Center(
+              child: CircularProgressIndicator(),
+            ),
+        ],
       ),
     );
   }

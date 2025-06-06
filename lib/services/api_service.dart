@@ -1,4 +1,5 @@
 import 'package:classic_logistics/constants/app_keys.dart';
+import 'package:classic_logistics/driver_view/driver_trips/driver_trip_list.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/api_constants.dart';
@@ -49,4 +50,6 @@ class ApiService {
       },
     ),
   );
+
+  // static TripListScreen createDio() {}
 }

@@ -27,11 +27,12 @@ class OtpVerificationController extends GetxController {
         await prefs.setString(AppKeys.token, token);
 
         SnackbarUtil.showSuccess(
-            "Success", response.message ?? "OTP verified successfully");
+            "Success", 
+            response.message);
         Get.offAllNamed(AppRoutes.driverDashboard);
       } else {
         // Backend responded with status: false, but no HTTP error
-        SnackbarUtil.showError("Wrong", response.message ?? "Wrong OTP please try again");
+        SnackbarUtil.showError("Wrong", response.message );
       }
     } on DioError catch (dioError) {
       String message = "Something went wrong";

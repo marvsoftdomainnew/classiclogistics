@@ -1,5 +1,6 @@
 import 'package:classic_logistics/functions/driver_functions/driver_login_function.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../constants/app_colors.dart';
 import '../../supervisor/supervisor_login_screen.dart';
 import 'otp_verification_screen.dart';
@@ -129,29 +130,43 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     return ElevatedButton(
       onPressed: () async {
         final mobile = mobileController.text.trim();
+        if (mobile.isEmpty) {
+          Fluttertoast.showToast(
+            msg: "Mobile number cannot be empty.",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+            backgroundColor: AppColors.alertRed,
+            textColor: Colors.white,
+          );
+          return;
+        }
 
-        if (mobile.length == 10) {
-          String? otp = await loginWithMobile(mobile);
+        if (mobile.length != 10) {
+          Fluttertoast.showToast(
+            msg: "Invalid mobile number.",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM,
+            backgroundColor: AppColors.errorRed,
+            textColor: Colors.white,
+          );
+          return;
+        }
 
-          if (otp != null) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => OtpVerificationScreen(
-                  phoneNumber: mobile,
-                  otp: otp,
-                ),
+        String? otp = await loginWithMobile(mobile);
+
+        if (otp != null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => OtpVerificationScreen(
+                phoneNumber: mobile,
+                otp: otp,
               ),
-            );
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                  content: Text("Failed to receive OTP. Please try again.")),
-            );
-          }
+            ),
+          );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Invalid mobile number.")),
+            SnackBar(content: Text("Failed to receive OTP. Please try again.")),
           );
         }
       },
@@ -164,7 +179,10 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
       child: const Text(
         'Send OTP',
         style: TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+          color: Colors.white,
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

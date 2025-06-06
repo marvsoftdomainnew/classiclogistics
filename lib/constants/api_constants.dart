@@ -9,7 +9,7 @@ class ApiConstants {
   static const String driververifyotpUrl = "$baseUrl/driver-login/verify-otp";
   static const String driverprofileUrl = "$baseUrl/driver/profile";
   static const String drivertripsUrl = "$baseUrl/driver/trips";
-  static const String addCategoryUrl = "$baseUrl/driver/trips/{vehicleOnboardingId}";
+  static const String drivertripdetailsurl = "$baseUrl/driver/trips/{vehicleOnboardingId}";
 
 // Super Visor Endpoints
   static const String supervisorloginUrl = "$baseUrl/employee-login";

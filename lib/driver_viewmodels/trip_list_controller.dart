@@ -1,39 +1,35 @@
-// controllers/trip_list_controller.dart
-
-import 'package:classic_logistics/models/response/trip_model.dart';
+import 'package:classic_logistics/repository/trip_repo.dart';
+import 'package:classic_logistics/roots/app_routes.dart';
+import 'package:classic_logistics/utils/util.dart';
 import 'package:get/get.dart';
 
 class TripListController extends GetxController {
-  var tripList = <TripModel>[].obs;
+  final TripRepo _repository = TripRepo();
+  var isLoading = false.obs;
+  var errorMessage = ''.obs;
+  Future<void> veriftripyOtp({required int mobile, required int otp}) async {
+    isLoading.value = true;
+    errorMessage.value = '';
 
-  @override
-  void onInit() {
-    loadDummyTrips();
-    super.onInit();
-  }
+    try {
+      final response = await _repository.fetchTrips();
 
-  void loadDummyTrips() {
-    tripList.value = [
-      TripModel(
-          id: '1',
-          destination: 'Mumbai',
-          date: '2025-06-01',
-          status: 'Completed'),
-      TripModel(
-          id: '2', 
-          destination: 'Delhi', 
-          date: '2025-06-02', 
-          status: 'Ongoing'),
-      TripModel(
-          id: '3',
-          destination: 'Chennai',
-          date: '2025-06-03',
-          status: 'Scheduled'),
-      TripModel(
-          id: '4',
-          destination: 'Bangalore',
-          date: '2025-06-04',
-          status: 'Cancelled'),
-    ];
+      if (response.status == true && response.data != null) {
+
+        SnackbarUtil.showSuccess(
+            "Success", 
+            response.message);
+        Get.offAllNamed(AppRoutes.driverDashboard);
+      } else {
+        // Backend responded with status: false, but no HTTP error
+        SnackbarUtil.showError("Wrong", response.message );
+      }
+    } catch (e) {
+      // Fallback for unexpected errors
+      errorMessage.value = "Unexpected error occurred";
+      SnackbarUtil.showError("Error", errorMessage.value);
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

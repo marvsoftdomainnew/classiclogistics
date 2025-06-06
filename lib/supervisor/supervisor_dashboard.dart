@@ -1,10 +1,15 @@
 import 'package:classic_logistics/constants/app_colors.dart';
+import 'package:classic_logistics/supervisor/vehicle_onboarding.dart';
+import 'package:classic_logistics/supervisor/vehicle_onboardingcpoyy.dart';
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:classic_logistics/supervisor/emergency.dart';
 import 'package:classic_logistics/supervisor/managesetting.dart';
 import 'package:classic_logistics/supervisor/vehicleregister.dart';
 import 'package:classic_logistics/supervisor/vendorlist.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'vechileservicepage.dart';
 
 class SupervisorDashboard extends StatefulWidget {
@@ -80,29 +85,29 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
                   children: [
-                    _buildDashboardCard(
-                      context,
-                      icon: Icons.car_repair,
-                      title: "Service Vehicle",
-                      subtitle: "Book service appointments.",
-                      onTap: () {
-                        setState(() => _selectedIndex = 1);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => VehicleServicePage()),
-                        );
-                      },
-                    ),
-                    _buildDashboardCard(
-                      context,
-                      icon: Icons.history,
-                      title: "Service History",
-                      subtitle: "View past services.",
-                      onTap: () {
-                        // Handle Service History
-                      },
-                    ),
+                    // _buildDashboardCard(
+                    //   context,
+                    //   icon: Icons.car_repair,
+                    //   title: "Service Vehicle",
+                    //   subtitle: "Book service appointments.",
+                    //   onTap: () {
+                    //     setState(() => _selectedIndex = 1);
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(
+                    //           builder: (_) => VehicleServicePage()),
+                    //     );
+                    //   },
+                    // ),
+                    // _buildDashboardCard(
+                    //   context,
+                    //   icon: Icons.history,
+                    //   title: "Service History",
+                    //   subtitle: "View past services.",
+                    //   onTap: () {
+                    //     // Handle Service History
+                    //   },
+                    // ),
                     _buildDashboardCard(
                       context,
                       icon: Icons.local_shipping,
@@ -113,7 +118,7 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (_) => VehicleOnboardingsupervisor()),
+                              builder: (_) => VehicleOnboarding()),
                         );
                       },
                     ),
@@ -130,34 +135,34 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
                         );
                       },
                     ),
-                    _buildDashboardCard(
-                      context,
-                      icon: Icons.settings,
-                      title: "Manage Settings",
-                      subtitle: "Change preferences.",
-                      onTap: () {
-                        setState(() => _selectedIndex = 4);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => ManageSettingsPage()),
-                        );
-                      },
-                    ),
-                    _buildDashboardCard(
-                      context,
-                      icon: Icons.emergency_share,
-                      title: "Emergency",
-                      subtitle: "Emergency vehicle use.",
-                      onTap: () {
-                        setState(() => _selectedIndex = 5);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (_) => EmergencyTripPage()),
-                        );
-                      },
-                    ),
+                    // _buildDashboardCard(
+                    //   context,
+                    //   icon: Icons.settings,
+                    //   title: "Manage Settings",
+                    //   subtitle: "Change preferences.",
+                    //   onTap: () {
+                    //     setState(() => _selectedIndex = 4);
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(
+                    //           builder: (_) => ManageSettingsPage()),
+                    //     );
+                    //   },
+                    // ),
+                    // _buildDashboardCard(
+                    //   context,
+                    //   icon: Icons.emergency_share,
+                    //   title: "Emergency",
+                    //   subtitle: "Emergency vehicle use.",
+                    //   onTap: () {
+                    //     setState(() => _selectedIndex = 5);
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(
+                    //           builder: (_) => EmergencyTripPage()),
+                    //     );
+                    //   },
+                    // ),
                   ],
                 ),
               ),
@@ -260,8 +265,7 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
           ),
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
-              Navigator.pop(context); // Navigate to login screen if needed
+              Get.offAllNamed(AppRoutes.driverLogin);
             },
             child: const Text("Logout", style: TextStyle(color: Colors.red)),
           ),

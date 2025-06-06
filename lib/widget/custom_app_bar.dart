@@ -4,13 +4,11 @@ import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
-  // final Widget? leading;
-  // final List<Widget>? actions;
+  final VoidCallback? onLogout; // New field for logout button callback
 
   const CustomAppBar({
     required this.title,
-    // this.actions,
-    // this.leading,
+    this.onLogout, // Accept logout callback
   });
 
   @override
@@ -25,16 +23,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       iconTheme: IconThemeData(color: Colors.white),
       title: Text(title, style: mTextStylewhite20()),
-      // actions: actions,
-      // leading: leading ??
-      //     IconButton(
-      //       icon: Icon(Icons.arrow_back),
-      //       onPressed: () {
-      //         Navigator.of(context).pop();
-      //       },
-      //     ),
       backgroundColor: AppColors.appbarcolor,
       elevation: 4.0,
+      actions: [
+        if (onLogout != null)
+          IconButton(
+            icon: Icon(Icons.logout, color: Colors.white),
+            tooltip: 'Logout',
+            onPressed: onLogout,
+          ),
+      ],
     );
   }
 

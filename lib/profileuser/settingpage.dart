@@ -7,24 +7,25 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   bool _notificationsEnabled = true;
-  bool _darkModeEnabled = false;
+  bool _darkModenabled = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
-        title: Text("Settings",style: TextStyle(color: Colors.white),),
-        backgroundColor:               Color.fromRGBO(45, 60, 99,2),
-
+        title: Text(
+          "Settings",
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Color.fromRGBO(45, 60, 99, 2),
       ),
       body: ListView(
         children: [
           // User Profile Section
           ListTile(
             leading: CircleAvatar(
-              backgroundColor:               Color.fromRGBO(45, 60, 99,2),
-
+              backgroundColor: Color.fromRGBO(45, 60, 99, 2),
               child: Icon(Icons.person, color: Colors.white),
             ),
             title: Text("adarsh"),
@@ -150,5 +151,3 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 }
-
-

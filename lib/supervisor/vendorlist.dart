@@ -1,3 +1,4 @@
+import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class VendorListPage extends StatelessWidget {
@@ -32,8 +33,8 @@ class VendorListPage extends StatelessWidget {
         iconTheme: IconThemeData(
           color: Colors.white
         ),
-        title: Text("Vendor List", style: TextStyle(color: Colors.white)),
-        backgroundColor: Colors.blue,
+        title: Text("Vendor List", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        backgroundColor: AppColors.appbarcolor,
       ),
       body: ListView.builder(
         padding: EdgeInsets.all(8.0),

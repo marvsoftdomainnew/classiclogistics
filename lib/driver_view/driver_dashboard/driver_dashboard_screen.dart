@@ -1,13 +1,10 @@
-
-import 'package:classic_logistics/profileuser/driver_profilepage.dart';
-import 'package:classic_logistics/views/driver_trips/driver_trip_list.dart';
+import 'package:classic_logistics/driver_view/driver_dashboard/driver_profilepage.dart';
+import 'package:classic_logistics/driver_view/driver_trips/driver_trip_list.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'driver_home_screen.dart';
-// import '../DriverRegistration.dart';
-import '../driverbonouspage.dart';
 
 class DriverDashboardScreen extends StatefulWidget {
   @override
@@ -18,11 +15,9 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
   int _selectedIndex = 0;
   DateTime? _lastBackPressed;
 
-  List<Widget> _widgetOptions = <Widget>[
+  final List<Widget> _widgetOptions = <Widget>[
     DriverHomeScreen(),
     TripListScreen(),
-    // DriverRegistrationPage(),
-    DriverBonusPage(),
     ProfilePage(),
   ];
 
@@ -45,8 +40,8 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
             msg: "Press back again to exit",
             toastLength: Toast.LENGTH_SHORT,
             gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.white,
-            textColor: AppColors.black,
+            backgroundColor: Colors.black87,
+            textColor: Colors.white,
             fontSize: 14.0,
           );
           return false;
@@ -55,11 +50,9 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
         return true; // Exit the app
       },
       child: Scaffold(
-        body: Center(
-          child: _widgetOptions.elementAt(_selectedIndex),
-        ),
+        body: _widgetOptions[_selectedIndex],
         bottomNavigationBar: Padding(
-          padding: EdgeInsets.only(bottom: 5.0, left: 4, right: 4),
+          padding: const EdgeInsets.only(bottom: 5.0, left: 4, right: 4),
           child: Container(
             height: 70,
             decoration: BoxDecoration(
@@ -79,29 +72,24 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
                 child: GNav(
                   gap: 8,
                   iconSize: 24,
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  duration: Duration(milliseconds: 800),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  duration: const Duration(milliseconds: 800),
                   tabBackgroundColor: Colors.white,
+                  activeColor: AppColors.appbarcolor,
+                  color: Colors.white,
                   tabs: [
                     GButton(
                       icon: Icons.dashboard,
-                      text: 'DashBoard',
-                      iconColor: Colors.white,
+                      text: 'Dashboard',
                     ),
                     GButton(
                       icon: Icons.mode_of_travel_outlined,
                       text: 'Trips',
-                      iconColor: Colors.white,
-                    ),
-                    GButton(
-                      icon: Icons.assignment_add,
-                      text: 'Rewards',
-                      iconColor: Colors.white,
                     ),
                     GButton(
                       icon: Icons.person,
                       text: 'Profile',
-                      iconColor: Colors.white,
                     ),
                   ],
                   selectedIndex: _selectedIndex,
