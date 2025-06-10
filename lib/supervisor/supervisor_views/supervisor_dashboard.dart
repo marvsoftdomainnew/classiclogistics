@@ -1,16 +1,14 @@
 import 'package:classic_logistics/constants/app_colors.dart';
-import 'package:classic_logistics/supervisor/vehicle_onboarding.dart';
-import 'package:classic_logistics/supervisor/vehicle_onboardingcpoyy.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
+import 'package:classic_logistics/supervisor/supervisor_views/supervisor_order_list.dart';
+import 'package:classic_logistics/supervisor/supervisor_views/supervisor_profile.dart';
+import 'package:classic_logistics/supervisor/vehicle_onboarding.dart';
+import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/supervisor_profile_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/supervisor/emergency.dart';
-import 'package:classic_logistics/supervisor/managesetting.dart';
-import 'package:classic_logistics/supervisor/vehicleregister.dart';
 import 'package:classic_logistics/supervisor/vendorlist.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'vechileservicepage.dart';
 
 class SupervisorDashboard extends StatefulWidget {
   @override
@@ -20,6 +18,8 @@ class SupervisorDashboard extends StatefulWidget {
 class _SupervisorDashboardState extends State<SupervisorDashboard> {
   int _selectedIndex = 0;
   DateTime? _lastBackPressed;
+  final SupervisorProfileController _controller =
+      Get.put(SupervisorProfileController());
 
   final int totalVehicles = 5;
   final int totalVendors = 3;
@@ -67,9 +67,31 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
               style: TextStyle(color: Colors.white)),
           centerTitle: true,
           actions: [
-            IconButton(
-              icon: const Icon(Icons.logout, color: Colors.white),
-              onPressed: () => _showLogoutDialog(context),
+            Padding(
+              padding: const EdgeInsets.only(right: 20.0),
+              child: GestureDetector(
+                onTap: () {
+                  Get.to(() => SupervisorProfilePage()); // ← Correct navigation
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(7),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(1),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.white.withOpacity(1),
+                        blurRadius: 1,
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.person,
+                    // size: 28,
+                    color: AppColors.appbarcolor,
+                  ),
+                ),
+              ),
             ),
           ],
         ),
@@ -135,20 +157,16 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
                         );
                       },
                     ),
-                    // _buildDashboardCard(
-                    //   context,
-                    //   icon: Icons.settings,
-                    //   title: "Manage Settings",
-                    //   subtitle: "Change preferences.",
-                    //   onTap: () {
-                    //     setState(() => _selectedIndex = 4);
-                    //     Navigator.push(
-                    //       context,
-                    //       MaterialPageRoute(
-                    //           builder: (_) => ManageSettingsPage()),
-                    //     );
-                    //   },
-                    // ),
+                    _buildDashboardCard(
+                      context,
+                      icon: Icons.list_alt_outlined,
+                      title: "Order List",
+                      subtitle: "View your orders.",
+                      onTap: () {
+                        setState(() => _selectedIndex = 4);
+                        Get.toNamed(AppRoutes.supervisorOrderlist);
+                      },
+                    ),
                     // _buildDashboardCard(
                     //   context,
                     //   icon: Icons.emergency_share,
@@ -265,7 +283,8 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
           ),
           TextButton(
             onPressed: () {
-              Get.offAllNamed(AppRoutes.driverLogin);
+              Navigator.of(context).pop();
+              _controller.supervisorlogout();
             },
             child: const Text("Logout", style: TextStyle(color: Colors.red)),
           ),

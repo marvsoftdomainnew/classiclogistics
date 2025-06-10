@@ -1,6 +1,6 @@
 import 'package:classic_logistics/constants/api_constants.dart';
 import 'package:classic_logistics/constants/app_colors.dart';
-import 'package:classic_logistics/driver_viewmodels/profile_controller.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/profile_controller.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

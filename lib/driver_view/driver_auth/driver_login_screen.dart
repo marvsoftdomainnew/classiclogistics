@@ -1,9 +1,9 @@
 import 'package:classic_logistics/functions/driver_functions/driver_login_function.dart';
+import 'package:classic_logistics/supervisor/supervisor_auth/supervisor_login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../constants/app_colors.dart';
-import '../../supervisor/supervisor_login_screen.dart';
-import 'otp_verification_screen.dart';
+import 'driver_otp_verification_screen.dart';
 
 class DriverLoginScreen extends StatefulWidget {
   @override
@@ -158,7 +158,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => OtpVerificationScreen(
+              builder: (context) => DriverOtpVerificationScreen(
                 phoneNumber: mobile,
                 otp: otp,
               ),

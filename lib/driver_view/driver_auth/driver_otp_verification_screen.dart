@@ -1,22 +1,22 @@
 import 'dart:convert';
 
 import 'package:classic_logistics/utils/util.dart';
-import 'package:classic_logistics/driver_viewmodels/otp_verification_controller.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/otp_verification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
 
-class OtpVerificationScreen extends StatefulWidget {
+class DriverOtpVerificationScreen extends StatefulWidget {
   final String phoneNumber;
   final String otp;
 
-  OtpVerificationScreen({required this.phoneNumber, required this.otp});
+  DriverOtpVerificationScreen({required this.phoneNumber, required this.otp});
 
   @override
-  _OtpVerificationScreenState createState() => _OtpVerificationScreenState();
+  _DriverOtpVerificationScreen createState() => _DriverOtpVerificationScreen();
 }
 
-class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
+class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
   final TextEditingController otpController = TextEditingController();
    final OtpVerificationController _otpVerificationController = Get.put(OtpVerificationController());
 

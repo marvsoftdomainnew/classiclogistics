@@ -1,4 +1,4 @@
-import 'package:classic_logistics/driver_viewmodels/onboarding_controller.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/onboarding_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:classic_logistics/constants/app_colors.dart';

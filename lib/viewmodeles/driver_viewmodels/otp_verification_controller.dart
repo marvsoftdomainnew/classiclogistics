@@ -5,7 +5,7 @@ import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/utils/util.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
-import '../services/sharedpreferences_service.dart';
+import '../../services/sharedpreferences_service.dart';
 
 class OtpVerificationController extends GetxController {
   final OtpVerificationRepo _repository = OtpVerificationRepo();
@@ -25,6 +25,8 @@ class OtpVerificationController extends GetxController {
         final prefs = await SharedPreferencesService.getInstance();
         await prefs.setBool(AppKeys.isLoggedIn, true);
         await prefs.setString(AppKeys.token, token);
+  //        await prefs.setString('auth_token', token); // For splash screen check
+  // await prefs.setString('user_role', 'driver');
 
         SnackbarUtil.showSuccess(
             "Success", 

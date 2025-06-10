@@ -15,7 +15,7 @@ class ApiConstants {
   static const String supervisorloginUrl = "$baseUrl/employee-login";
   static const String supervisorprofileUrl = "$baseUrl/employee/profile";
   static const String supervisororderUrl = "$baseUrl/employee/order";
-  static const String findorderUrl = "$baseUrl/employee/order/{orderId}";
+  static const String findorderdetailsUrl = "$baseUrl/employee/order/{orderId}";
   // static String updateCategoryUrl(String categoryId) => "$baseUrl/user/category/$categoryId";
 
   // vehical
