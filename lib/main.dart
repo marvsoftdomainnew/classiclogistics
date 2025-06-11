@@ -50,7 +50,7 @@ class MyApp extends StatelessWidget {
       //   colorScheme: const ColorScheme.dark(
       //     primary: DarkColors.primaryColor,
       //     secondary: DarkColors.secondaryColor,
-      //   ),
+      //   ),a
       //   textTheme: const TextTheme(
       //     bodyLarge: TextStyle(color: DarkColors.textBlack),
       //     bodyMedium: TextStyle(color: DarkColors.textBlack),
