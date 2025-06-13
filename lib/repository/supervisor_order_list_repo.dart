@@ -10,10 +10,4 @@ class SupervisorOrderListRepo {
     final response = await _dio.get(ApiConstants.supervisororderUrl);
     return OrdersResponse.fromJson(response.data);
   }
-
-  Future<OrderData> fetchTripDetails(int id) async {
-    final response = await _dio.get(ApiConstants.findorderdetailsUrl);
-
-    return OrderData.fromJson(response.data['data']);
-  }
 }

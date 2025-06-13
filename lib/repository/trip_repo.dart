@@ -10,10 +10,4 @@ class TripRepo {
     final response = await _dio.get(ApiConstants.drivertripsUrl);
     return TripsResponse.fromJson(response.data);
   }
-
-  Future<TripData> fetchTripDetails(int id) async {
-    final response = await _dio.get(ApiConstants.drivertripdetailsurl);
-
-    return TripData.fromJson(response.data['data']);
-  }
 }

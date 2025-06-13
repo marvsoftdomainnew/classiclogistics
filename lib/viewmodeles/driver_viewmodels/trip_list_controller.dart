@@ -1,35 +1,68 @@
-import 'package:classic_logistics/repository/trip_repo.dart';
-import 'package:classic_logistics/roots/app_routes.dart';
-import 'package:classic_logistics/utils/util.dart';
 import 'package:get/get.dart';
+import 'package:classic_logistics/models/response/trip_response.dart';
+import 'package:classic_logistics/repository/trip_repo.dart';
 
-class TripListController extends GetxController {
-  final TripRepo _repository = TripRepo();
-  var isLoading = false.obs;
-  var errorMessage = ''.obs;
-  Future<void> veriftripyOtp({required int mobile, required int otp}) async {
+class TripController extends GetxController {
+  final TripRepo _repo = TripRepo();
+
+  var trips = <TripData>[].obs;
+  var isLoading = true.obs;
+  var error = ''.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchTrips();
+  }
+
+  Future<void> fetchTrips() async {
     isLoading.value = true;
-    errorMessage.value = '';
-
+    error.value = '';
     try {
-      final response = await _repository.fetchTrips();
+      final response = await _repo.fetchTrips();
+      print("Status: ${response.status}");
+      print("Data Length: ${response.data.length}");
 
-      if (response.status == true && response.data != null) {
-
-        SnackbarUtil.showSuccess(
-            "Success", 
-            response.message);
-        Get.offAllNamed(AppRoutes.driverDashboard);
+      if (response.status) {
+        // ✅ FIXED HERE
+        if (response.data.isNotEmpty) {
+          trips.value = response.data;
+        } else {
+          error.value = 'No trips found.';
+        }
       } else {
-        // Backend responded with status: false, but no HTTP error
-        SnackbarUtil.showError("Wrong", response.message );
+        error.value = response.message ?? 'Failed to load trips.';
       }
     } catch (e) {
-      // Fallback for unexpected errors
-      errorMessage.value = "Unexpected error occurred";
-      SnackbarUtil.showError("Error", errorMessage.value);
+      print("Exception: $e");
+      error.value = 'Unexpected error occurred.';
     } finally {
       isLoading.value = false;
     }
   }
 }
+  // Future<void> fetchTrips() async {
+  //   isLoading.value = true;
+  //   error.value = '';
+  //   try {
+  //     final response = await _repo.fetchTrips();
+  //     print("Status: ${response.status}");
+  //     print("Data Length: ${response.data.length}");
+      
+  //     if (response.status == 200) {
+  //       if (response.data.isNotEmpty) {
+  //         trips.value = response.data;
+  //       } else {
+  //         error.value = 'No trips found.';
+  //       }
+  //     } else {
+  //       error.value = response.message ?? 'Failed to load trips.';
+  //     }
+  //   } catch (e) {
+  //     print("Exception: $e");
+  //     error.value = 'Unexpected error occurred.';
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+
+// }

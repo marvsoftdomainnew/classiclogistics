@@ -1,4 +1,3 @@
-import 'package:classic_logistics/constants/api_constants.dart';
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/profile_controller.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
@@ -279,7 +278,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 Navigator.of(context).pop();
                 _controller.logout();
               },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.appbarcolor),
               child: Text('Logout', style: TextStyle(color: Colors.white)),
             ),
           ],

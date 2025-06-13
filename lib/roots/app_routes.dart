@@ -4,6 +4,7 @@ import 'package:classic_logistics/profileuser/editprofilepage.dart';
 import 'package:classic_logistics/profileuser/privacypolicypage.dart';
 import 'package:classic_logistics/driver_view/driver_trips/trip_details_page.dart';
 import 'package:classic_logistics/supervisor/supervisor_auth/supervisor_login_screen.dart';
+import 'package:classic_logistics/supervisor/supervisor_views/super_visor_orderdetails_screen.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/supervisor_dashboard.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/supervisor_order_list.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
@@ -23,7 +24,7 @@ class AppRoutes {
   static const onboarding = '/onboarding';
   static const tripdetails = '/tripdetails';
   static const drivereditprofile = '/driverssseditprofile';
-  static const trips ='/trips';
+  static const trips = '/trips';
   static const driverfeedback = '/feedback';
   static const driveraccount = '/accountpage';
   static const privacypolicy = '/privecypolicy';
@@ -32,6 +33,7 @@ class AppRoutes {
   static const supervisorDashboard = '/supervisordashboard';
   static const supervisorlogin = '/supervisorloginscreen';
   static const supervisorOrderlist = '/supervisororderlist';
+  static const supervisorOrderdetails = '/supervisororderdetails';
 
   static const _defaultTransition = Transition.cupertino;
   static const _transitionDuration = Duration(milliseconds: 500);
@@ -61,8 +63,12 @@ class AppRoutes {
       _buildPage(name: driveraccount, page: () => BankAccountPage()),
       _buildPage(name: privacypolicy, page: () => PrivacyPolicyPage()),
       _buildPage(name: supervisorDashboard, page: () => SupervisorDashboard()),
-      _buildPage(name: supervisorlogin, page: ()=> SupervisorLoginScreen()),
-      _buildPage(name: supervisorOrderlist, page: ()=>SupervisorOrderListScreen()),
+      _buildPage(name: supervisorlogin, page: () => SupervisorLoginScreen()),
+      _buildPage(
+          name: supervisorOrderlist, page: () => SupervisorOrderListScreen()),
+      _buildPage(
+          name: supervisorOrderdetails,
+          page: () => SuperVisorOrderDetailsScreen()),
 
       _buildPage(name: trips, page: () => TripListScreen()),
       // _buildPage(name: helpandsupport, page: () => HelpAndSupportPage()),

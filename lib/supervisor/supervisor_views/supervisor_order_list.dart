@@ -1,85 +1,58 @@
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/models/response/order_response.dart';
-import 'package:classic_logistics/models/response/trip_response.dart';
-import 'package:classic_logistics/repository/supervisor_order_list_repo.dart';
-import 'package:classic_logistics/repository/trip_repo.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
+import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/order_list_controller.dart';
 import 'package:classic_logistics/widget/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SupervisorOrderListScreen extends StatefulWidget {
   @override
-  _SupervisorOrderListScreenState createState() => _SupervisorOrderListScreenState();
+  _SupervisorOrderListScreenState createState() =>
+      _SupervisorOrderListScreenState();
 }
 
 class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
-  final SupervisorOrderListRepo _repo = SupervisorOrderListRepo();
-  List<OrderData> _orders = [];
-  bool _isLoading = true;
-  String? _error;
+  late OrderController controller;
 
   @override
   void initState() {
     super.initState();
-    _fetchTrips();
-  }
-
-  Future<void> _fetchTrips() async {
-    try {
-      final response = await _repo.fetchorders();
-      if (response.status) {
-        setState(() {
-          _orders = response.data;
-          _isLoading = false;
-        });
-      } else {
-        setState(() {
-          _error = response.message;
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      setState(() {
-        _error = "Error fetching trips.";
-        _isLoading = false;
-      });
-    }
+    controller = Get.put(OrderController()); // Put controller on screen load
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Order List\n(ऑर्डर सूची)',
-      ),
-      body: _isLoading
-          ? Center(child: CircularProgressIndicator())
-          : _error != null
-              ? Center(child: Text(_error!))
-              : _orders.isEmpty
-                  ? Center(child: Text("No trips found."))
-                  : ListView.builder(
-                      itemCount: _orders.length,
-                      itemBuilder: (context, index) {
-                        final orders = _orders[index];
-                        return Padding(
-                          padding: const EdgeInsets.only(top:8.0),
-                          child: _buildTripCard(orders),
-                        );
-                      },
-                    ),
+      appBar: CustomAppBar(title: 'Order List\n(ऑर्डर सूची)'),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(child: CircularProgressIndicator());
+        } else if (controller.error.isNotEmpty) {
+          return Center(child: Text(controller.error.value));
+        } else if (controller.orders.isEmpty) {
+          return Center(child: Text("No orders found."));
+        } else {
+          return ListView.builder(
+            itemCount: controller.orders.length,
+            itemBuilder: (context, index) {
+              final order = controller.orders[index];
+              return Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+                child: _buildOrderCard(order),
+              );
+            },
+          );
+        }
+      }),
     );
   }
 
-  Widget _buildTripCard(OrderData order) {
+  Widget _buildOrderCard(OrderData order) {
     return InkWell(
       onTap: () {
-        Get.toNamed(AppRoutes.tripdetails, arguments: {
-          'id': order.id,
-          // 'status': trip.status,
-          // 'date': trip.createdAt,
-        });
+        Get.toNamed(AppRoutes.supervisorOrderdetails,
+            arguments: {'id': order.id});
       },
       child: Card(
         margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -96,7 +69,7 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
                   shape: BoxShape.circle,
                 ),
                 padding: EdgeInsets.all(10),
-                child: Icon(Icons.local_gas_station,
+                child: Icon(Icons.delivery_dining,
                     color: Color(0xFF2D3C63), size: 28),
               ),
               SizedBox(width: 16),
