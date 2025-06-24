@@ -1,5 +1,5 @@
 import 'package:classic_logistics/constants/app_colors.dart';
-import 'package:classic_logistics/models/response/trip_response.dart';
+import 'package:classic_logistics/models/response/deriver_responses/trip_response.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/trip_list_controller.dart';
 import 'package:classic_logistics/widget/custom_app_bar.dart';

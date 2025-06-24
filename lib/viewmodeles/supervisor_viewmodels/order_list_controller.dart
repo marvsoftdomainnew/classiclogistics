@@ -1,4 +1,4 @@
-import 'package:classic_logistics/models/response/order_response.dart';
+import 'package:classic_logistics/models/response/supervisor_responses/order_response.dart';
 import 'package:get/get.dart';
 import '../../repository/supervisor repo/order_repo.dart';
 
@@ -35,7 +35,7 @@ class OrderController extends GetxController {
       }
     } catch (e) {
       print("Exception: $e");
-      error.value = 'Unexpected error occurred.';
+      error.value = 'Orders Not Found.';
     } finally {
       isLoading.value = false;
     }

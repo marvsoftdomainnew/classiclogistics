@@ -1,6 +1,6 @@
 class ApiConstants {
   // Base URL
-  static const String baseUrl =
+  static const String baseUrl = 
       "https://classictrans.in/api/v1";
 
   // Driver Endpoints
@@ -12,7 +12,8 @@ class ApiConstants {
   static const String drivertripdetailsurl = "$baseUrl/driver/trips/{vehicleOnboardingId}";
 
 // Super Visor Endpoints
-  static const String supervisorloginUrl = "$baseUrl/employee-login";
+  // static const String supervisorsendotpUrl = "$baseUrl/driver-login/send-otp";
+  static const String supervisorsendotpUrl = "$baseUrl/employee-login";
   static const String supervisorprofileUrl = "$baseUrl/employee/profile";
   static const String supervisororderUrl = "$baseUrl/employee/order";
   static const String findorderdetailsUrl = "$baseUrl/employee/order/{orderId}";

@@ -32,7 +32,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 Future<Map<String, dynamic>?> supervisorLoginWithMobile(String mobile) async {
-  final url = Uri.parse(ApiConstants.supervisorloginUrl);
+  final url = Uri.parse(ApiConstants.supervisorsendotpUrl);
 
   try {
     final response = await http.post(

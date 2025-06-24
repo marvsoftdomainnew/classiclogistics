@@ -1,6 +1,5 @@
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
-import 'package:classic_logistics/supervisor/supervisor_views/supervisor_order_list.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/supervisor_profile.dart';
 import 'package:classic_logistics/supervisor/vehicle_onboarding.dart';
 import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/supervisor_profile_controller.dart';
@@ -270,26 +269,26 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
     );
   }
 
-  void _showLogoutDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text("Confirm Logout"),
-        content: const Text("Are you sure you want to logout?"),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              _controller.supervisorlogout();
-            },
-            child: const Text("Logout", style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
-    );
-  }
+  // void _showLogoutDialog(BuildContext context) {
+  //   showDialog(
+  //     context: context,
+  //     builder: (_) => AlertDialog(
+  //       title: const Text("Confirm Logout"),
+  //       content: const Text("Are you sure you want to logout?"),
+  //       actions: [
+  //         TextButton(
+  //           onPressed: () => Navigator.pop(context),
+  //           child: const Text("Cancel"),
+  //         ),
+  //         TextButton(
+  //           onPressed: () {
+  //             Navigator.of(context).pop();
+  //             _controller.supervisorlogout();
+  //           },
+  //           child: const Text("Logout", style: TextStyle(color: Colors.red)),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }

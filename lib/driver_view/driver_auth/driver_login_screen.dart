@@ -1,9 +1,10 @@
-import 'package:classic_logistics/functions/driver_functions/driver_login_function.dart';
+import 'package:classic_logistics/constants/app_colors.dart';
+import 'package:classic_logistics/driver_view/driver_auth/driver_otp_verification_screen.dart';
 import 'package:classic_logistics/supervisor/supervisor_auth/supervisor_login_screen.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/send_otp_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import '../../constants/app_colors.dart';
-import 'driver_otp_verification_screen.dart';
+import 'package:get/get.dart';
 
 class DriverLoginScreen extends StatefulWidget {
   @override
@@ -12,17 +13,16 @@ class DriverLoginScreen extends StatefulWidget {
 
 class _DriverLoginScreenState extends State<DriverLoginScreen> {
   final TextEditingController mobileController = TextEditingController();
+  final SendOtpController sendOtpController = Get.put(SendOtpController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false, // Don't resize the background
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           _buildBackgroundImage(),
           _buildBlackOverlay(),
-
-          // Foreground scrollable content
           AnimatedPadding(
             duration: const Duration(milliseconds: 300),
             padding: EdgeInsets.only(
@@ -44,15 +44,15 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                     const SizedBox(height: 60),
                     _buildPhoneNumberInput(),
                     const SizedBox(height: 20),
-                    _buildSendOtpButton(),
+                    Obx(() => sendOtpController.isLoading.value
+                        ? CircularProgressIndicator()
+                        : _buildSendOtpButton()),
                     const SizedBox(height: 20),
                   ],
                 ),
               ),
             ),
           ),
-
-          // Fixed Terms & Conditions
           Positioned(
             bottom: 20,
             left: 24,
@@ -130,6 +130,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     return ElevatedButton(
       onPressed: () async {
         final mobile = mobileController.text.trim();
+
         if (mobile.isEmpty) {
           Fluttertoast.showToast(
             msg: "Mobile number cannot be empty.",
@@ -152,21 +153,17 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           return;
         }
 
-        String? otp = await loginWithMobile(mobile);
+        await sendOtpController.sendOtp(mobile: int.parse(mobile));
 
-        if (otp != null) {
+        if (sendOtpController.errorMessage.value.isEmpty) {
           Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => DriverOtpVerificationScreen(
                 phoneNumber: mobile,
-                otp: otp,
+                otp: '', // only fill if your API returns the OTP
               ),
             ),
-          );
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Failed to receive OTP. Please try again.")),
           );
         }
       },
@@ -194,18 +191,12 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           child: _buildLoginCard(
             icon: Icons.person_outline,
             label: 'Supervisor',
-            onTap: () => Navigator.push(context,
-                MaterialPageRoute(builder: (_) => SupervisorLoginScreen())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => SupervisorLoginScreen()),
+            ),
           ),
         ),
-        // const SizedBox(width: 16),
-        // Expanded(
-        //   child: _buildLoginCard(
-        //     icon: Icons.store_mall_directory,
-        //     label: 'Vendor',
-        //     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LoginScreenVendor())),
-        //   ),
-        // ),
       ],
     );
   }
@@ -241,7 +232,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
             const SizedBox(height: 10),
             Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
                 fontSize: 16,

@@ -1,6 +1,6 @@
 import 'package:classic_logistics/constants/app_keys.dart';
-import 'package:classic_logistics/models/response/seupervisor_profile_response.dart';
-import 'package:classic_logistics/repository/supervisor_profile_repo.dart';
+import 'package:classic_logistics/models/response/supervisor_responses/seupervisor_profile_response.dart';
+import 'package:classic_logistics/repository/supervisor%20repo/supervisor_profile_repo.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/utils/util.dart';
 import 'package:get/get.dart';

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:classic_logistics/utils/util.dart';
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/otp_verification_controller.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +16,8 @@ class DriverOtpVerificationScreen extends StatefulWidget {
 
 class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
   final TextEditingController otpController = TextEditingController();
-   final OtpVerificationController _otpVerificationController = Get.put(OtpVerificationController());
+  final OtpVerificationController _otpVerificationController =
+      Get.put(OtpVerificationController());
 
   @override
   void initState() {
@@ -76,16 +75,6 @@ class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
                 ),
               ),
               SizedBox(height: 20),
-              Text(
-                'Your OTP is ${widget.otp}',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              SizedBox(height: 20),
               Center(
                 child: Pinput(
                   length: 6,
@@ -102,7 +91,7 @@ class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
                 ),
               ),
               SizedBox(height: 40),
-             Obx(() => _otpVerificationController.isLoading.value
+              Obx(() => _otpVerificationController.isLoading.value
                   ? CircularProgressIndicator()
                   : ElevatedButton(
                       onPressed: () async {
@@ -113,16 +102,18 @@ class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
                             otp: int.parse(enteredOtp),
                           );
                         } else {
-                          SnackbarUtil.showError("Invalid", "Please enter a 6-digit OTP");
+                          SnackbarUtil.showError(
+                              "Invalid", "Please enter a 6-digit OTP");
                         }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue,
-                        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 40, vertical: 12),
                       ),
-                      child: const Text('Verify OTP', style: TextStyle(fontSize: 18, color: Colors.white)),
+                      child: const Text('Verify OTP',
+                          style: TextStyle(fontSize: 18, color: Colors.white)),
                     )),
-
               const SizedBox(height: 200),
               Image.asset(
                 "lib/assets/images/classic.png",

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:classic_logistics/models/response/trip_response.dart';
-import 'package:classic_logistics/repository/trip_repo.dart';
+import 'package:classic_logistics/models/response/deriver_responses/trip_response.dart';
+import 'package:classic_logistics/repository/driver_repo/trip_repo.dart';
 
 class TripController extends GetxController {
   final TripRepo _repo = TripRepo();
@@ -31,11 +31,11 @@ class TripController extends GetxController {
           error.value = 'No trips found.';
         }
       } else {
-        error.value = response.message ?? 'Failed to load trips.';
+        error.value = response.message;
       }
     } catch (e) {
       print("Exception: $e");
-      error.value = 'Unexpected error occurred.';
+      error.value = "Trips Not Found";
     } finally {
       isLoading.value = false;
     }

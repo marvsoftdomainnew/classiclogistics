@@ -1,6 +1,6 @@
 import 'package:classic_logistics/constants/api_constants.dart';
-import 'package:classic_logistics/models/request/otp_verification_request.dart';
-import 'package:classic_logistics/models/response/otp_verification_response.dart';
+import 'package:classic_logistics/models/request/driver_requests/otp_verification_request.dart';
+import 'package:classic_logistics/models/response/deriver_responses/otp_verification_response.dart';
 import 'package:classic_logistics/services/api_service.dart';
 import 'package:dio/dio.dart';
 

@@ -1,5 +1,5 @@
 import 'package:classic_logistics/constants/app_colors.dart';
-import 'package:classic_logistics/models/response/order_response.dart';
+import 'package:classic_logistics/models/response/supervisor_responses/order_response.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/order_list_controller.dart';
 import 'package:classic_logistics/widget/custom_app_bar.dart';

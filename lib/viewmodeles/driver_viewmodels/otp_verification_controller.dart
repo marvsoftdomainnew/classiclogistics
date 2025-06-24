@@ -1,6 +1,6 @@
 import 'package:classic_logistics/constants/app_keys.dart';
-import 'package:classic_logistics/models/request/otp_verification_request.dart';
-import 'package:classic_logistics/repository/otp_verification_repo.dart';
+import 'package:classic_logistics/models/request/driver_requests/otp_verification_request.dart';
+import 'package:classic_logistics/repository/driver_repo/otp_verification_repo.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/utils/util.dart';
 import 'package:dio/dio.dart';

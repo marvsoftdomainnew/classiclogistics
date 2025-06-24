@@ -1,6 +1,5 @@
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/profile_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/driver_menu_pages/driver_menu.dart';
 import 'package:get/get.dart';
 
 import '../../widget/custom_app_bar.dart';

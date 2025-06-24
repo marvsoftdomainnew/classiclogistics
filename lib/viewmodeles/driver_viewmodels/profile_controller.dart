@@ -1,5 +1,5 @@
-import 'package:classic_logistics/models/response/profile_response.dart';
-import 'package:classic_logistics/repository/profile_repo.dart';
+import 'package:classic_logistics/models/response/deriver_responses/profile_response.dart';
+import 'package:classic_logistics/repository/driver_repo/profile_repo.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/utils/util.dart';
 import 'package:get/get.dart';

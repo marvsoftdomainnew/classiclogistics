@@ -13,7 +13,7 @@
 
 
 import 'package:classic_logistics/constants/api_constants.dart';
-import 'package:classic_logistics/models/response/seupervisor_profile_response.dart';
+import 'package:classic_logistics/models/response/supervisor_responses/seupervisor_profile_response.dart';
 import 'package:classic_logistics/services/api_service.dart';
 import 'package:dio/dio.dart';
 

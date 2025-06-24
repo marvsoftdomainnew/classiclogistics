@@ -61,16 +61,16 @@ class _SupervisorProfilePageState extends State<SupervisorProfilePage> {
                     label: "Email Verified",
                     value: profile.emailVerifiedAt ?? 'Not Verified'),
                 SizedBox(height: 16),
-                _buildSectionTitle("License Details"),
-                _buildDetailCard(
-                    icon: Icons.credit_card,
-                    label: "License Number",
-                    value: profile.licenseNo),
-                _buildDetailCard(
-                    icon: Icons.event,
-                    label: "License Expiry",
-                    value: profile.licenseExpiryDate),
-                SizedBox(height: 16),
+                // _buildSectionTitle("License Details"),
+                // _buildDetailCard(
+                //     icon: Icons.credit_card,
+                //     label: "License Number",
+                //     value: profile.licenseNo),
+                // _buildDetailCard(
+                //     icon: Icons.event,
+                //     label: "License Expiry",
+                //     value: profile.licenseExpiryDate),
+                // SizedBox(height: 16),
                 _buildSectionTitle("Bank Details"),
                 _buildDetailCard(
                     icon: Icons.account_balance,

@@ -177,7 +177,7 @@ class _SupervisorLoginScreenState extends State<SupervisorLoginScreen> {
         elevation: 6,
       ),
       child: const Text(
-        'Log in',
+        'Send OTP',
         style: TextStyle(
           color: Colors.white,
           fontSize: 18,
