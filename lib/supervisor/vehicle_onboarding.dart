@@ -86,21 +86,17 @@ class _VehicleOnboardingState extends State<VehicleOnboarding> {
                 CustomDropdown(
                   label: 'Vehicle Segment (वाहन खंड)',
                   value: _vehicleSegment,
-                  items: {
-                    'tata_ace': 'Tata Ace',
-                    'pickup': 'Pickup',
-                  },
-                  onChanged: (value) => setState(() => _vehicleSegment = value),
+                  // items: {
+                  //   'tata_ace': 'Tata Ace',
+                  //   'pickup': 'Pickup',
+                  // },
+                  onChanged: (value) => setState(() => _vehicleSegment = value), items: [],
                 ),
                 SizedBox(height: 20),
                 CustomDropdown(
                   label: 'Fuel Level (ईंधन स्तर)',
                   value: _fuelLevel,
-                  items: {
-                    'full': 'Full (भरा हुआ)',
-                    'half': 'Half (आधा)',
-                    'low': 'Low (कम)',
-                  },
+                  items:[],
                   onChanged: (value) => setState(() => _fuelLevel = value),
                 ),
                 SizedBox(height: 20),

@@ -6,15 +6,24 @@ import 'package:classic_logistics/widget/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TripListScreen extends StatelessWidget {
+class TripListScreen extends StatefulWidget {
+  @override
+  State<TripListScreen> createState() => _TripListScreenState();
+}
+
+class _TripListScreenState extends State<TripListScreen> {
   final TripController controller = Get.put(TripController());
+
+  @override
+  void initState() {
+    super.initState();
+    controller.fetchTrips(); // Call API when this screen loads
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Logistics Dashboard \n (लॉजिस्टिक्स डैशबोर्ड)',
-      ),
+      appBar: CustomAppBar(title: 'Trip List\n(यात्रा सूची)'),
       body: Obx(() {
         if (controller.isLoading.value) {
           return Center(child: CircularProgressIndicator());

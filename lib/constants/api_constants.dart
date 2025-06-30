@@ -12,11 +12,16 @@ class ApiConstants {
   static const String drivertripdetailsurl = "$baseUrl/driver/trips/{vehicleOnboardingId}";
 
 // Super Visor Endpoints
-  // static const String supervisorsendotpUrl = "$baseUrl/driver-login/send-otp";
+  static const String supervisorverifyotpUrl = "$baseUrl/employee-login/verify-otp";
   static const String supervisorsendotpUrl = "$baseUrl/employee-login";
   static const String supervisorprofileUrl = "$baseUrl/employee/profile";
   static const String supervisororderUrl = "$baseUrl/employee/order";
   static const String findorderdetailsUrl = "$baseUrl/employee/order/{orderId}";
+  static const String updateorderdetailsUrl = "$baseUrl/employee/order/update/{orderId}";
+  static const String createorderUrl = "$baseUrl/employee/order/create";
+  static const String vendorlist = "$baseUrl/employee/get-vendor";
+  static const String driverlist = "$baseUrl/employee/get-driver";
+  static const String vehiclelsit = "$baseUrl/employee/get-vehicle";
   // static String updateCategoryUrl(String categoryId) => "$baseUrl/user/category/$categoryId";
 
   // vehical

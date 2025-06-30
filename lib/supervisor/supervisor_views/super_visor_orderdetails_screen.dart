@@ -1,5 +1,7 @@
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/models/response/supervisor_responses/order_response.dart';
+import 'package:classic_logistics/roots/app_routes.dart';
+import 'package:classic_logistics/supervisor/supervisor_views/supervisor_create_order.dart';
 import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/order_list_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,6 +54,21 @@ class SuperVisorOrderDetailsScreen extends StatelessWidget {
                   _infoTile(Icons.update, "Updated At", order.updatedAt),
                 ],
               ),
+            ),
+      floatingActionButton: order == null
+          ? null
+          : FloatingActionButton.extended(
+              backgroundColor: AppColors.appbarcolor,
+              icon: Icon(Icons.edit, color: Colors.white),
+              label:
+                  Text("Update Order", style: TextStyle(color: Colors.white)),
+              onPressed: () {
+                // Navigate to update screen or open dialog
+                Get.to(() => SupervisorCreateOrder(
+                      isEditMode: true,
+                      existingOrder: order,
+                    ));
+              },
             ),
     );
   }

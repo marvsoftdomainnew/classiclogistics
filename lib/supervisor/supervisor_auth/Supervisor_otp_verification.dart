@@ -1,5 +1,6 @@
 import 'package:classic_logistics/utils/util.dart';
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/otp_verification_controller.dart';
+import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/supervisor_otp_verification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
@@ -16,8 +17,8 @@ class SupervisorOtpVerification extends StatefulWidget {
 
 class _SupervisorOtpVerificationScreen extends State<SupervisorOtpVerification> {
   final TextEditingController otpController = TextEditingController();
-  final OtpVerificationController _otpVerificationController =
-      Get.put(OtpVerificationController());
+  final SupervisorOtpVerificationController _otpVerificationController =
+      Get.put(SupervisorOtpVerificationController());
 
   @override
   void initState() {

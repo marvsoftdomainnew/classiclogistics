@@ -58,6 +58,7 @@ dependencies:
   get_storage: ^2.1.1
   package_info_plus:
   webview_flutter: 
+  dropdown_button2:
   
 dev_dependencies:
   flutter_test:

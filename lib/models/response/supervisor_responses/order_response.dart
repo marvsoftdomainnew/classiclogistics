@@ -22,6 +22,7 @@ class OrdersResponse {
     );
   }
 }
+
 class OrderData {
   final String id;
   final String orderNo;
@@ -38,6 +39,14 @@ class OrderData {
   final String createdAt;
   final String updatedAt;
 
+  final bool? islocalDriver;
+
+  final String? driverName;
+  final String? driverMobile;
+  final String? vehicleNo;
+  final String? name;
+  final String? vehicleName;
+
   OrderData({
     required this.id,
     required this.orderNo,
@@ -53,6 +62,12 @@ class OrderData {
     required this.status,
     required this.createdAt,
     required this.updatedAt,
+    this.islocalDriver,
+    this.driverName,
+    this.driverMobile,
+    this.vehicleNo,
+    this.name,
+    this.vehicleName,
   });
 
   factory OrderData.fromJson(Map<String, dynamic> json) {
@@ -67,10 +82,19 @@ class OrderData {
       distance: json['distance'],
       cost: json['cost'],
       advanceAmount: json['advanceAmount'],
-      noOfVehicles: json['noOfVehicles'],
+      noOfVehicles: int.tryParse(json['noOfVehicles']?.toString() ?? '0') ?? 0,
+
+      // noOfVehicles: json['noOfVehicles'],
       status: json['status'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
+
+      islocalDriver: json['islocalDriver'],
+      driverName: json['driverName'],
+      driverMobile: json['driverMobile'],
+      vehicleNo: json['vehicleNo'],
+      name: json['name'],
+      vehicleName: json['vehicleName'],
     );
   }
 }

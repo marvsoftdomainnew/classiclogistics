@@ -1,10 +1,10 @@
-import 'package:classic_logistics/functions/Supervisor_function/supervisor_login_finction.dart';
+import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
+import 'package:classic_logistics/supervisor/supervisor_auth/Supervisor_otp_verification.dart';
+import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/supervisor_send_otp_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import '../../constants/app_colors.dart';
 
 class SupervisorLoginScreen extends StatefulWidget {
   @override
@@ -13,17 +13,17 @@ class SupervisorLoginScreen extends StatefulWidget {
 
 class _SupervisorLoginScreenState extends State<SupervisorLoginScreen> {
   final TextEditingController mobileController = TextEditingController();
+  final SupervisorSendOtpController _otpController =
+      Get.put(SupervisorSendOtpController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false, // Don't resize the background
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           _buildBackgroundImage(),
           _buildBlackOverlay(),
-
-          // Foreground scrollable content
           AnimatedPadding(
             duration: const Duration(milliseconds: 300),
             padding: EdgeInsets.only(
@@ -37,7 +37,6 @@ class _SupervisorLoginScreenState extends State<SupervisorLoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: 100),
-                    // _buildLoginOptionsRow(),
                     const SizedBox(height: 80),
                     _buildWelcomeText(),
                     const SizedBox(height: 10),
@@ -52,8 +51,6 @@ class _SupervisorLoginScreenState extends State<SupervisorLoginScreen> {
               ),
             ),
           ),
-
-          // Fixed Terms & Conditions
           Positioned(
             bottom: 20,
             left: 24,
@@ -128,64 +125,60 @@ class _SupervisorLoginScreenState extends State<SupervisorLoginScreen> {
   }
 
   Widget _buildSendOtpButton() {
-    return ElevatedButton(
-      onPressed: () async {
-        final mobile = mobileController.text.trim();
-        if (mobile.isEmpty) {
-          Fluttertoast.showToast(
-            msg: "Mobile number cannot be empty.",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.alertRed,
-            textColor: Colors.white,
-          );
-          return;
-        }
+    return Obx(() => ElevatedButton(
+          onPressed: _otpController.isLoading.value
+              ? null
+              : () async {
+                  final mobile = mobileController.text.trim();
 
-        if (mobile.length != 10) {
-          Fluttertoast.showToast(
-            msg: "Invalid mobile number.",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.errorRed,
-            textColor: Colors.white,
-          );
-          return;
-        }
+                  if (mobile.isEmpty ||
+                      mobile.length != 10 ||
+                      int.tryParse(mobile) == null) {
+                    Fluttertoast.showToast(
+                      msg: "Please enter a valid 10-digit mobile number.",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      backgroundColor: AppColors.alertRed,
+                      textColor: Colors.white,
+                    );
+                    return;
+                  }
 
-        final loginResponse = await supervisorLoginWithMobile(mobile);
+                  await _otpController.sendOtp(mobile: int.parse(mobile));
 
-        if (loginResponse != null) {
-          // Save token, user info if needed
-          final supervisortoken = loginResponse['data']['token'];
-          final supervisoruser = loginResponse['data']['user'];
-          Get.toNamed(AppRoutes.supervisorDashboard);
-          print(supervisortoken);
-
-          print(supervisoruser);
-
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Login failed. Please try again.")),
-          );
-        }
-      },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.orangeAccent,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 6,
-      ),
-      child: const Text(
-        'Send OTP',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
+                  if (_otpController.errorMessage.value.isEmpty) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => SupervisorOtpVerification(
+                          phoneNumber: mobile,
+                          otp: '', // API se OTP aaye to yahan bharo
+                        ),
+                      ),
+                    );
+                  }
+                },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.orangeAccent,
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 50),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            elevation: 6,
+          ),
+          child: _otpController.isLoading.value
+              ? const CircularProgressIndicator(color: Colors.white)
+              : const Text(
+                  'Send OTP',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+        ));
   }
+
   Widget _buildTermsAndConditions() {
     return Text(
       'By continuing, you agree to our Terms and Conditions',

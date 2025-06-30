@@ -5,7 +5,7 @@ import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/order_list_c
 import 'package:classic_logistics/widget/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+// 
 class SupervisorOrderListScreen extends StatefulWidget {
   @override
   _SupervisorOrderListScreenState createState() =>
@@ -78,7 +78,7 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Trip ID: ${order.id}",
+                      "${order.source} To ${order.destination}",
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
