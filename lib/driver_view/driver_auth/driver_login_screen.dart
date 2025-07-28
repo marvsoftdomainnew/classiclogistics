@@ -1,5 +1,6 @@
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/driver_view/driver_auth/driver_otp_verification_screen.dart';
+import 'package:classic_logistics/functions/driver_functions/driver_login_function.dart';
 import 'package:classic_logistics/supervisor/supervisor_auth/supervisor_login_screen.dart';
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/send_otp_controller.dart';
 import 'package:flutter/material.dart';
@@ -120,12 +121,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     return ElevatedButton(
       onPressed: () async {
         final mobile = mobileController.text.trim();
-<<<<<<< HEAD
-
-        if (mobile.isEmpty) {
-=======
         if (mobile.isEmpty || mobile.length != 10) {
->>>>>>> 03c95de (bug solved)
           Fluttertoast.showToast(
             msg: "Please enter a valid 10‑digit mobile number.",
             backgroundColor: AppColors.alertRed,
@@ -134,31 +130,6 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           return;
         }
 
-<<<<<<< HEAD
-        if (mobile.length != 10) {
-          Fluttertoast.showToast(
-            msg: "Invalid mobile number.",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-            backgroundColor: AppColors.errorRed,
-            textColor: Colors.white,
-          );
-          return;
-        }
-
-        await sendOtpController.sendOtp(mobile: int.parse(mobile));
-
-        if (sendOtpController.errorMessage.value.isEmpty) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => DriverOtpVerificationScreen(
-                phoneNumber: mobile,
-                otp: '', // only fill if your API returns the OTP
-              ),
-            ),
-          );
-=======
         bool sent = await loginWithMobile(mobile);
         if (sent) {
           Navigator.push(
@@ -171,7 +142,6 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text("Failed to send OTP. Please try again.")),
           );
->>>>>>> 03c95de (bug solved)
         }
       },
       style: ElevatedButton.styleFrom(
@@ -194,14 +164,10 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           child: _buildLoginCard(
             icon: Icons.person_outline,
             label: 'Supervisor',
-<<<<<<< HEAD
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => SupervisorLoginScreen()),
             ),
-=======
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SupervisorLoginScreen())),
->>>>>>> 03c95de (bug solved)
           ),
         ),
       ],
@@ -224,32 +190,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(16),
-<<<<<<< HEAD
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black26,
-              blurRadius: 8,
-              offset: Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 30, color: Colors.white),
-            const SizedBox(height: 10),
-            Text(
-              label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-              ),
-            ),
-          ],
-=======
           boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))],
->>>>>>> 03c95de (bug solved)
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 30, color: Colors.white),

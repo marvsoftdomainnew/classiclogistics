@@ -42,8 +42,4 @@ class TripController extends GetxController {
       isLoading.value = false;
     }
   }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 03c95de (bug solved)

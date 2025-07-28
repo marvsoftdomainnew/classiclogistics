@@ -61,20 +61,6 @@ class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
                   "lib/assets/images/otp.jpg",
                   width: 350,
                 ),
-<<<<<<< HEAD
-              ),
-              SizedBox(height: 20),
-              Center(
-                child: Pinput(
-                  length: 6,
-                  controller: otpController,
-                  defaultPinTheme: defaultPinTheme,
-                  focusedPinTheme: defaultPinTheme,
-                  submittedPinTheme: defaultPinTheme.copyWith(
-                    decoration: defaultPinTheme.decoration!.copyWith(
-                      color: Colors.blue.shade50,
-                    ),
-=======
                 Text(
                   'Please enter OTP sent to ${widget.phoneNumber}',
                   textAlign: TextAlign.center,
@@ -82,42 +68,8 @@ class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
->>>>>>> 03c95de (bug solved)
                   ),
                 ),
-<<<<<<< HEAD
-              ),
-              SizedBox(height: 40),
-              Obx(() => _otpVerificationController.isLoading.value
-                  ? CircularProgressIndicator()
-                  : ElevatedButton(
-                      onPressed: () async {
-                        final enteredOtp = otpController.text.trim();
-                        if (enteredOtp.length == 6) {
-                          await _otpVerificationController.verifyOtp(
-                            mobile: int.parse(widget.phoneNumber),
-                            otp: int.parse(enteredOtp),
-                          );
-                        } else {
-                          SnackbarUtil.showError(
-                              "Invalid", "Please enter a 6-digit OTP");
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 40, vertical: 12),
-                      ),
-                      child: const Text('Verify OTP',
-                          style: TextStyle(fontSize: 18, color: Colors.white)),
-                    )),
-              const SizedBox(height: 200),
-              Image.asset(
-                "lib/assets/images/classic.png",
-                width: 70,
-              ),
-            ],
-=======
                 SizedBox(height: 20),
                 // Text(
                 //   'Your OTP is ${widget.otp}',
@@ -175,7 +127,6 @@ class _DriverOtpVerificationScreen extends State<DriverOtpVerificationScreen> {
                 ),
               ],
             ),
->>>>>>> 03c95de (bug solved)
           ),
         ),
       ),
