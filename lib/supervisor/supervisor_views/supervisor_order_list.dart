@@ -25,26 +25,28 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'Order List\n(ऑर्डर सूची)'),
-      body: Obx(() {
-        if (controller.isLoading.value) {
-          return Center(child: CircularProgressIndicator());
-        } else if (controller.error.isNotEmpty) {
-          return Center(child: Text(controller.error.value));
-        } else if (controller.orders.isEmpty) {
-          return Center(child: Text("No orders found."));
-        } else {
-          return ListView.builder(
-            itemCount: controller.orders.length,
-            itemBuilder: (context, index) {
-              final order = controller.orders[index];
-              return Padding(
-                padding: const EdgeInsets.only(top: 8.0),
-                child: _buildOrderCard(order),
-              );
-            },
-          );
-        }
-      }),
+      body: SafeArea(
+        child: Obx(() {
+          if (controller.isLoading.value) {
+            return Center(child: CircularProgressIndicator());
+          } else if (controller.error.isNotEmpty) {
+            return Center(child: Text(controller.error.value));
+          } else if (controller.orders.isEmpty) {
+            return Center(child: Text("No orders found."));
+          } else {
+            return ListView.builder(
+              itemCount: controller.orders.length,
+              itemBuilder: (context, index) {
+                final order = controller.orders[index];
+                return Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: _buildOrderCard(order),
+                );
+              },
+            );
+          }
+        }),
+      ),
     );
   }
 

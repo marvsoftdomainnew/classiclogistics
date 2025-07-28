@@ -17,90 +17,101 @@ class TripDetailsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Trip Summary",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text(
+          "Trip Summary",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         backgroundColor: AppColors.appbarcolor,
-        iconTheme: IconThemeData(color: Colors.white),
-        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
         centerTitle: true,
+        elevation: 0,
       ),
       body: trip == null
-          ? Center(child: Text("Trip not found."))
+          ? const Center(child: Text("Trip not found."))
           : SingleChildScrollView(
               padding: const EdgeInsets.all(16.0),
-              child: Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Column(
-                  children: [
-                    _headerSection(trip),
-                    const Divider(height: 32),
-                    _infoTile(Icons.receipt, "Trip ID", trip.id),
-                    _infoTile(Icons.assignment, "Order ID", trip.orderId),
-                    _infoTile(
-                        Icons.directions_car, "Vehicle ID", trip.vehicleId),
-                    _infoTile(Icons.person, "Driver ID", trip.driverId),
-                    // _infoTile(Icons.local_gas_station, "Current Fuel",
-                    //     "${trip.currentFuel} L"),
-                    // _infoTile(Icons.speed, "Current Mileage",
-                    //     "${trip.currentMileage} km/l"),
-                    // _infoTile(Icons.av_timer, "Current Odometer",
-                    //     "${trip.currentOdometer} km"),
-                    _infoTile(Icons.info_outline, "Status", trip.status,
-                        valueColor: _getStatusColor(trip.status)),
-                    _infoTile(Icons.date_range, "Created At", trip.createdAt),
-                    _infoTile(Icons.update, "Updated At", trip.updatedAt),
-                  ],
-                ),
+              child: Column(
+                children: [
+                  _sectionTitle("📦 Order Details"),
+                  _infoCard([
+                    _infoRow(Icons.description, "Order Date", trip.order?.date ?? "N/A"),
+                    _infoRow(Icons.location_on, "From → To",
+                        "${trip.order?.source} → ${trip.order?.destination}"),
+                  ]),
+
+                  const SizedBox(height: 20),
+                  _sectionTitle("📌 Status"),
+                  _infoCard([
+                    _infoRow(Icons.info_outline, "Status", trip.status,
+                        color: _getStatusColor(trip.status)),
+                  ]),
+
+                  const SizedBox(height: 20),
+                  _sectionTitle("👨‍✈️ Driver Details"),
+                  _infoCard([
+                    _infoRow(Icons.person, "Driver Name", trip.driver?.name ?? "N/A"),
+                    _infoRow(Icons.phone, "Contact", trip.driver?.mobile ?? "N/A"),
+                    _infoRow(Icons.email, "Email", trip.driver?.email ?? "N/A"),
+                  ]),
+                ],
               ),
             ),
     );
   }
 
-  Widget _headerSection(TripData trip) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Text(
-        //   "Trip Summary",
-        //   style: TextStyle(
-        //     fontSize: 22,
-        //     fontWeight: FontWeight.bold,
-        //     color: AppColors.appbarcolor,
-        //   ),
-        // ),
-        // SizedBox(height: 8),
-        Text(
-          "Details of your assigned trip",
-          style: TextStyle(fontSize: 16, color: Colors.grey[700]),
-        ),
-      ],
+  Widget _sectionTitle(String title) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        title,
+        style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: AppColors.appbarcolor),
+      ),
     );
   }
 
-  Widget _infoTile(IconData icon, String title, String value,
-      {Color? valueColor}) {
+  Widget _infoCard(List<Widget> children) {
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(
+              color: Colors.black12, blurRadius: 6, offset: Offset(0, 2))
+        ],
+      ),
+      child: Column(children: children),
+    );
+  }
+
+  Widget _infoRow(IconData icon, String title, String value, {Color? color}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: AppColors.appbarcolor, size: 22),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
                     style: TextStyle(
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        fontSize: 14,
                         color: Colors.grey[600])),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
                   value,
                   style: TextStyle(
-                    fontSize: 16,
-                    color: valueColor ?? Colors.black87,
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w500,
+                    color: color ?? Colors.black,
                   ),
                 ),
               ],
@@ -115,7 +126,7 @@ class TripDetailsScreen extends StatelessWidget {
     switch (status.toLowerCase()) {
       case 'completed':
         return Colors.green;
-      case 'ongoing':
+      case 'onboarded':
         return Colors.orange;
       case 'scheduled':
         return Colors.blue;

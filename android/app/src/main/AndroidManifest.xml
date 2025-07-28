@@ -17,13 +17,8 @@
         android:label="Classic Logistics">
         <activity
             android:name=".MainActivity"
-<<<<<<< HEAD
-            android:theme="@style/Theme.App.Transparent"
-            android:exported="true"
-=======
             android:exported="true"
             android:theme="@style/Theme.App.Transparent"
->>>>>>> 03c95de (bug solved)
             android:windowSoftInputMode="adjustResize">
 
             <!-- Specifies an Android theme to apply to this Activity as soon as

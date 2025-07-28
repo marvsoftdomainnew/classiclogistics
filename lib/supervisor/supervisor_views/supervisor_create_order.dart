@@ -153,150 +153,152 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
         backgroundColor: AppColors.appbarcolor,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(children: [
-              TextFormField(
-                readOnly: true,
-                onTap: _pickDate,
-                controller: TextEditingController(
-                  text: selectedDate == null
-                      ? ''
-                      : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
-                ),
-                decoration: _inputDecoration('Date *', Icons.calendar_today),
-                validator: (_) => selectedDate == null ? 'Date is required' : null,
-              ),
-              SizedBox(height: 12),
-              Obx(() {
-                if (vendorController.isLoading.value) return CircularProgressIndicator();
-                final items = vendorController.vendors
-                    .map((e) => DropdownItem(key: e.id.toString(), value: e.tradeName ?? 'Unknown'))
-                    .toList();
-                return CustomDropdown(
-                  label: 'Vendor *',
-                  items: items,
-                  value: selectedVendor,
-                  onChanged: (val) => setState(() => selectedVendor = val),
-                  prefixIcon: Icon(Icons.store),
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-                );
-              }),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: sourceController,
-                decoration: _inputDecoration("Source *", Icons.location_on),
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-              ),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: destinationController,
-                decoration: _inputDecoration("Destination *", Icons.flag),
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-              ),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: distanceController,
-                decoration: _inputDecoration("Distance", Icons.route),
-                keyboardType: TextInputType.number,
-              ),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: totalCostController,
-                decoration: _inputDecoration("Total Cost *", Icons.money),
-                keyboardType: TextInputType.number,
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-              ),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: advanceCostController,
-                decoration: _inputDecoration("Advance Cost", Icons.payments),
-                keyboardType: TextInputType.number,
-              ),
-              SizedBox(height: 12),
-              CheckboxListTile(
-                value: isLocalDriver,
-                onChanged: (val) => setState(() => isLocalDriver = val ?? false),
-                title: Text("Use Local Driver"),
-              ),
-              if (isLocalDriver) ...[
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            child: SingleChildScrollView(
+              child: Column(children: [
                 TextFormField(
-                  controller: localDriverNameController,
-                  decoration: _inputDecoration("Driver Name", Icons.person),
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  readOnly: true,
+                  onTap: _pickDate,
+                  controller: TextEditingController(
+                    text: selectedDate == null
+                        ? ''
+                        : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
+                  ),
+                  decoration: _inputDecoration('Date *', Icons.calendar_today),
+                  validator: (_) => selectedDate == null ? 'Date is required' : null,
                 ),
                 SizedBox(height: 12),
-                TextFormField(
-                  controller: localDriverMobileController,
-                  decoration: _inputDecoration("Mobile", Icons.phone),
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-                ),
-                SizedBox(height: 12),
-                TextFormField(
-                  controller: localVehicleNumberController,
-                  decoration: _inputDecoration("Vehicle No", Icons.directions_car),
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-                ),
-              ] else ...[
                 Obx(() {
-                  final items = driverListController.Driver.map((e) => DropdownItem(
-                    key: e.id.toString(),
-                    value: e.name ?? 'Unknown',
-                  )).toList();
+                  if (vendorController.isLoading.value) return CircularProgressIndicator();
+                  final items = vendorController.vendors
+                      .map((e) => DropdownItem(key: e.id.toString(), value: e.tradeName ?? 'Unknown'))
+                      .toList();
                   return CustomDropdown(
-                    label: 'Driver *',
-                    value: selectedDriverId,
+                    label: 'Vendor *',
                     items: items,
-                    onChanged: (val) {
-                      setState(() {
-                        selectedDriverId = val;
-                        final selectedDriver = driverListController.Driver.firstWhere((e) => e.id.toString() == val);
-                        selectedDriverName = selectedDriver.name;
-                      });
-                    },
-                    prefixIcon: Icon(Icons.person),
+                    value: selectedVendor,
+                    onChanged: (val) => setState(() => selectedVendor = val),
+                    prefixIcon: Icon(Icons.store),
                     validator: (val) => val == null || val.isEmpty ? 'Required' : null,
                   );
                 }),
                 SizedBox(height: 12),
-                Obx(() {
-                  final items = vehicleListController.vehicle.map((e) => DropdownItem(
-                    key: e.id.toString(),
-                    value: e.vehicleName ?? 'Unknown',
-                  )).toList();
-                  return CustomDropdown(
-                    label: 'Vehicle *',
-                    value: selectedVehicle,
-                    items: items,
-                    onChanged: (val) => setState(() => selectedVehicle = val),
-                    prefixIcon: Icon(Icons.directions_car),
+                TextFormField(
+                  controller: sourceController,
+                  decoration: _inputDecoration("Source *", Icons.location_on),
+                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                ),
+                SizedBox(height: 12),
+                TextFormField(
+                  controller: destinationController,
+                  decoration: _inputDecoration("Destination *", Icons.flag),
+                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                ),
+                SizedBox(height: 12),
+                TextFormField(
+                  controller: distanceController,
+                  decoration: _inputDecoration("Distance", Icons.route),
+                  keyboardType: TextInputType.number,
+                ),
+                SizedBox(height: 12),
+                TextFormField(
+                  controller: totalCostController,
+                  decoration: _inputDecoration("Total Cost *", Icons.money),
+                  keyboardType: TextInputType.number,
+                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                ),
+                SizedBox(height: 12),
+                TextFormField(
+                  controller: advanceCostController,
+                  decoration: _inputDecoration("Advance Cost", Icons.payments),
+                  keyboardType: TextInputType.number,
+                ),
+                SizedBox(height: 12),
+                CheckboxListTile(
+                  value: isLocalDriver,
+                  onChanged: (val) => setState(() => isLocalDriver = val ?? false),
+                  title: Text("Use Local Driver"),
+                ),
+                if (isLocalDriver) ...[
+                  TextFormField(
+                    controller: localDriverNameController,
+                    decoration: _inputDecoration("Driver Name", Icons.person),
                     validator: (val) => val == null || val.isEmpty ? 'Required' : null,
-                  );
-                }),
-              ],
-              SizedBox(height: 20),
-              Obx(() {
-                return SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: createOrderController.isLoading.value ? null : _submitForm,
-                    child: createOrderController.isLoading.value
-                        ? CircularProgressIndicator(color: Colors.white)
-                        : Text("Submit", style: TextStyle(fontSize: 16)),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange[700],
-                      padding: EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  ),
+                  SizedBox(height: 12),
+                  TextFormField(
+                    controller: localDriverMobileController,
+                    decoration: _inputDecoration("Mobile", Icons.phone),
+                    validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  ),
+                  SizedBox(height: 12),
+                  TextFormField(
+                    controller: localVehicleNumberController,
+                    decoration: _inputDecoration("Vehicle No", Icons.directions_car),
+                    validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  ),
+                ] else ...[
+                  Obx(() {
+                    final items = driverListController.Driver.map((e) => DropdownItem(
+                      key: e.id.toString(),
+                      value: e.name ?? 'Unknown',
+                    )).toList();
+                    return CustomDropdown(
+                      label: 'Driver *',
+                      value: selectedDriverId,
+                      items: items,
+                      onChanged: (val) {
+                        setState(() {
+                          selectedDriverId = val;
+                          final selectedDriver = driverListController.Driver.firstWhere((e) => e.id.toString() == val);
+                          selectedDriverName = selectedDriver.name;
+                        });
+                      },
+                      prefixIcon: Icon(Icons.person),
+                      validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                    );
+                  }),
+                  SizedBox(height: 12),
+                  Obx(() {
+                    final items = vehicleListController.vehicle.map((e) => DropdownItem(
+                      key: e.id.toString(),
+                      value: e.vehicleName ?? 'Unknown',
+                    )).toList();
+                    return CustomDropdown(
+                      label: 'Vehicle *',
+                      value: selectedVehicle,
+                      items: items,
+                      onChanged: (val) => setState(() => selectedVehicle = val),
+                      prefixIcon: Icon(Icons.directions_car),
+                      validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                    );
+                  }),
+                ],
+                SizedBox(height: 20),
+                Obx(() {
+                  return SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: createOrderController.isLoading.value ? null : _submitForm,
+                      child: createOrderController.isLoading.value
+                          ? CircularProgressIndicator(color: Colors.white)
+                          : Text("Submit", style: TextStyle(fontSize: 16)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orange[700],
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
-                  ),
-                );
-              }),
-            ]),
+                  );
+                }),
+              ]),
+            ),
           ),
         ),
       ),

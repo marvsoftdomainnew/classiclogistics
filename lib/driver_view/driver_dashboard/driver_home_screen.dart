@@ -168,10 +168,11 @@
 //   }
 // }
 
-import 'package:classic_logistics/viewmodeles/driver_viewmodels/profile_controller.dart';
-import 'package:classic_logistics/viewmodeles/driver_viewmodels/trip_list_controller.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/total_and_completed_trip_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/profile_controller.dart';
+import 'package:classic_logistics/viewmodeles/driver_viewmodels/trip_list_controller.dart';
 import '../../widget/custom_app_bar.dart';
 
 class DriverHomeScreen extends StatefulWidget {
@@ -182,6 +183,8 @@ class DriverHomeScreen extends StatefulWidget {
 class _DriverHomeScreenState extends State<DriverHomeScreen> {
   final ProfileController _profileController = Get.put(ProfileController());
   final TripController _tripController = Get.put(TripController());
+  final TotalAndCompletedTripController _tripStatController =
+      Get.put(TotalAndCompletedTripController());
 
   @override
   Widget build(BuildContext context) {
@@ -196,20 +199,21 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
             if (_tripController.isLoading.value) {
               return Center(child: CircularProgressIndicator());
             }
-        
+
             if (_tripController.error.isNotEmpty) {
               return Center(child: Text(_tripController.error.value));
             }
-        
-            // ✅ Sorted upcoming trips by nearest date
+
             DateTime now = DateTime.now();
             List sortedTrips = _tripController.trips.where((trip) {
-              final date = DateTime.tryParse(trip.tripDate ?? '');
+              final date = DateTime.tryParse(trip.createdAt ?? '');
               return date != null && date.isAfter(now);
             }).toList()
-              ..sort((a, b) => DateTime.parse(a.tripDate!)
+              ..sort((a, b) => DateTime.parse(a.createdAt!)
                   .compareTo(DateTime.parse(b.tripDate!)));
-        
+
+            List limitedTrips = sortedTrips.take(3).toList();
+
             return SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,22 +225,28 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildKpiCard(
-                          'Total Trips\n(कुल यात्राएँ)', '120', Colors.blue),
-                      _buildKpiCard('Completed Trips\n(पूरी की गई यात्राएँ)',
-                          '95', Colors.green),
-                    ],
-                  ),
+                  Obx(() => Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildKpiCard(
+                            'Total Trips\n(कुल यात्राएँ)',
+                            _tripStatController.totalTrips.toString(),
+                            Colors.blue,
+                          ),
+                          _buildKpiCard(
+                            'Completed Trips\n(पूरी की गई यात्राएँ)',
+                            _tripStatController.completedTrips.toString(),
+                            Colors.green,
+                          ),
+                        ],
+                      )),
                   SizedBox(height: 16),
                   Text(
                     'Upcoming Trips',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
-                  _buildShipmentList(sortedTrips),
+                  _buildShipmentList(limitedTrips),
                   SizedBox(height: 46),
                 ],
               ),
@@ -305,12 +315,15 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
 
   Widget _buildShipmentList(List trips) {
     if (trips.isEmpty) {
-      return Center(child: Text("No upcoming trips found."));
+      return Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Center(child: Text("No upcoming trips found.")),
+      );
     }
 
     return Column(
       children: List.generate(
-        trips.length > 5 ? 5 : trips.length,
+        trips.length,
         (index) {
           final trip = trips[index];
           return Card(

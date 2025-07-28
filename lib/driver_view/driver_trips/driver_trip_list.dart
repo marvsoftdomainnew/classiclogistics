@@ -17,7 +17,7 @@ class _TripListScreenState extends State<TripListScreen> {
   @override
   void initState() {
     super.initState();
-    controller.fetchTrips(); // Call API when this screen loads
+    // controller.fetchTrips(); ← Already called in controller.onInit()
   }
 
   @override
@@ -76,7 +76,7 @@ class _TripListScreenState extends State<TripListScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Trip ID: ${trip.id}",
+                      "${trip.order?.source} to ${trip.order?.destination}",
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -84,9 +84,9 @@ class _TripListScreenState extends State<TripListScreen> {
                       ),
                     ),
                     SizedBox(height: 4),
-                    Text("Date: ${trip.createdAt}",
-                        style:
-                            TextStyle(fontSize: 14, color: Colors.grey[700])),
+                    // 🛠️ Fix this line (was using static `Order.date`)
+                    Text("Date: ${trip.order?.date ?? 'N/A'}",
+                        style: TextStyle(fontSize: 14, color: Colors.grey[700])),
                     Text(
                       "Status: ${trip.status}",
                       style: TextStyle(

@@ -46,14 +46,16 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
         backgroundColor: AppColors.appbarcolor,
         iconTheme: IconThemeData(color: AppColors.white),
       ),
-      body: Stack(
-        children: [
-          WebViewWidget(controller: _controller),
-          if (isLoading)
-            Center(
-              child: CircularProgressIndicator(),
-            ),
-        ],
+      body: SafeArea(
+        child: Stack(
+          children: [
+            WebViewWidget(controller: _controller),
+            if (isLoading)
+              Center(
+                child: CircularProgressIndicator(),
+              ),
+          ],
+        ),
       ),
     );
   }

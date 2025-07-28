@@ -29,108 +29,110 @@ class _SupervisorProfilePageState extends State<SupervisorProfilePage> {
           showLogoutConfirmation(context);
         },
       ),
-      body: Obx(() {
-        final profile = _controller.supervisorProfileData.value;
-        if (profile == null) {
-          return Center(child: CircularProgressIndicator());
-        }
-
-        return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildProfileHeader(profile),
-                _buildSectionTitle("Personal Details"),
-                _buildDetailCard(
-                    icon: Icons.person, label: "Name", value: profile.name),
-                _buildDetailCard(
-                    icon: Icons.cake,
-                    label: "Date of Birth",
-                    value: profile.dob),
-                _buildDetailCard(
-                    icon: Icons.male, label: "Gender", value: profile.gender),
-                SizedBox(height: 16),
-                _buildSectionTitle("Contact Details"),
-                _buildDetailCard(
-                    icon: Icons.phone, label: "Mobile", value: profile.mobile),
-                _buildDetailCard(
-                    icon: Icons.email, label: "Email", value: profile.email),
-                _buildDetailCard(
-                    icon: Icons.verified,
-                    label: "Email Verified",
-                    value: profile.emailVerifiedAt ?? 'Not Verified'),
-                SizedBox(height: 16),
-                // _buildSectionTitle("License Details"),
-                // _buildDetailCard(
-                //     icon: Icons.credit_card,
-                //     label: "License Number",
-                //     value: profile.licenseNo),
-                // _buildDetailCard(
-                //     icon: Icons.event,
-                //     label: "License Expiry",
-                //     value: profile.licenseExpiryDate),
-                // SizedBox(height: 16),
-                _buildSectionTitle("Bank Details"),
-                _buildDetailCard(
-                    icon: Icons.account_balance,
-                    label: "Bank Name",
-                    value: profile.bankName),
-                _buildDetailCard(
-                    icon: Icons.numbers,
-                    label: "Account Number",
-                    value: profile.accountNo),
-                _buildDetailCard(
-                    icon: Icons.qr_code,
-                    label: "IFSC Code",
-                    value: profile.ifsc),
-                SizedBox(height: 16),
-                _buildSectionTitle("Address Info"),
-                _buildDetailCard(
-                    icon: Icons.location_city,
-                    label: "State ID",
-                    value: profile.stateId.toString()),
-                _buildDetailCard(
-                    icon: Icons.apartment,
-                    label: "City ID",
-                    value: profile.cityId.toString()),
-                _buildDetailCard(
-                    icon: Icons.pin_drop,
-                    label: "Pincode",
-                    value: profile.pincode),
-                _buildDetailCard(
-                    icon: Icons.home,
-                    label: "Full Address",
-                    value: profile.address),
-                SizedBox(height: 16),
-                _buildSectionTitle("System Info"),
-                _buildDetailCard(
-                    icon: Icons.verified_user,
-                    label: "Status",
-                    value: profile.status),
-                _buildDetailCard(
-                    icon: Icons.event_note,
-                    label: "Created At",
-                    value: profile.createdAt),
-                _buildDetailCard(
-                    icon: Icons.update,
-                    label: "Updated At",
-                    value: profile.updatedAt),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
-                  child: _buildProfileOption(
-                    icon: Icons.privacy_tip,
-                    title: 'Privacy Policy',
-                    onTap: () {
-                      Get.toNamed(AppRoutes.privacypolicy, arguments: {
-                        'url': 'https://classictrans.in/privacy-policy',
-                      });
-                    },
+      body: SafeArea(
+        child: Obx(() {
+          final profile = _controller.supervisorProfileData.value;
+          if (profile == null) {
+            return Center(child: CircularProgressIndicator());
+          }
+        
+          return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildProfileHeader(profile),
+                  _buildSectionTitle("Personal Details"),
+                  _buildDetailCard(
+                      icon: Icons.person, label: "Name", value: profile.name),
+                  _buildDetailCard(
+                      icon: Icons.cake,
+                      label: "Date of Birth",
+                      value: profile.dob),
+                  _buildDetailCard(
+                      icon: Icons.male, label: "Gender", value: profile.gender),
+                  SizedBox(height: 16),
+                  _buildSectionTitle("Contact Details"),
+                  _buildDetailCard(
+                      icon: Icons.phone, label: "Mobile", value: profile.mobile),
+                  _buildDetailCard(
+                      icon: Icons.email, label: "Email", value: profile.email),
+                  _buildDetailCard(
+                      icon: Icons.verified,
+                      label: "Email Verified",
+                      value: profile.emailVerifiedAt ?? 'Not Verified'),
+                  SizedBox(height: 16),
+                  // _buildSectionTitle("License Details"),
+                  // _buildDetailCard(
+                  //     icon: Icons.credit_card,
+                  //     label: "License Number",
+                  //     value: profile.licenseNo),
+                  // _buildDetailCard(
+                  //     icon: Icons.event,
+                  //     label: "License Expiry",
+                  //     value: profile.licenseExpiryDate),
+                  // SizedBox(height: 16),
+                  _buildSectionTitle("Bank Details"),
+                  _buildDetailCard(
+                      icon: Icons.account_balance,
+                      label: "Bank Name",
+                      value: profile.bankName),
+                  _buildDetailCard(
+                      icon: Icons.numbers,
+                      label: "Account Number",
+                      value: profile.accountNo),
+                  _buildDetailCard(
+                      icon: Icons.qr_code,
+                      label: "IFSC Code",
+                      value: profile.ifsc),
+                  SizedBox(height: 16),
+                  _buildSectionTitle("Address Info"),
+                  _buildDetailCard(
+                      icon: Icons.location_city,
+                      label: "State ID",
+                      value: profile.stateId.toString()),
+                  _buildDetailCard(
+                      icon: Icons.apartment,
+                      label: "City ID",
+                      value: profile.cityId.toString()),
+                  _buildDetailCard(
+                      icon: Icons.pin_drop,
+                      label: "Pincode",
+                      value: profile.pincode),
+                  _buildDetailCard(
+                      icon: Icons.home,
+                      label: "Full Address",
+                      value: profile.address),
+                  SizedBox(height: 16),
+                  _buildSectionTitle("System Info"),
+                  _buildDetailCard(
+                      icon: Icons.verified_user,
+                      label: "Status",
+                      value: profile.status),
+                  // _buildDetailCard(
+                  //     icon: Icons.event_note,
+                  //     label: "Created At",
+                  //     value: profile.createdAt),
+                  // _buildDetailCard(
+                  //     icon: Icons.update,
+                  //     label: "Updated At",
+                  //     value: profile.updatedAt),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: _buildProfileOption(
+                      icon: Icons.privacy_tip,
+                      title: 'Privacy Policy',
+                      onTap: () {
+                        Get.toNamed(AppRoutes.privacypolicy, arguments: {
+                          'url': 'https://classictrans.in/privacy-policy',
+                        });
+                      },
+                    ),
                   ),
-                ),
-              ],
-            ));
-      }),
+                ],
+              ));
+        }),
+      ),
     );
   }
 

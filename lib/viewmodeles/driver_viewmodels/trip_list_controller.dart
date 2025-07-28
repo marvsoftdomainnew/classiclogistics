@@ -6,7 +6,7 @@ class TripController extends GetxController {
   final TripRepo _repo = TripRepo();
 
   var trips = <TripData>[].obs;
-  var isLoading = true.obs;
+  var isLoading = false.obs;
   var error = ''.obs;
 
   @override
@@ -20,24 +20,21 @@ class TripController extends GetxController {
     error.value = '';
     try {
       final response = await _repo.fetchTrips();
-      print("Status: ${response.status}");
-      print("Data Length: ${response.data.length}");
 
-      if (response.status) {
-        // ✅ FIXED HERE
-        if (response.data.isNotEmpty) {
-          trips.value = response.data;
-        } else {
-          error.value = 'No trips found.';
-        }
+      print("✅ Status: ${response.status}");
+      print("📦 Trips Found: ${response.data.length}");
+
+      if (response.status && response.data.isNotEmpty) {
+        trips.value = response.data;
+      } else if (response.status && response.data.isEmpty) {
+        error.value = 'No trips found.';
+        trips.clear();
       } else {
-        error.value = response.message;
+        error.value = response.message.isNotEmpty ? response.message : 'Something went wrong';
       }
     } catch (e) {
-      print("❌ Exception caught in TripController: $e");
-      // print("📌 Stacktrace: $stacktrace");
-      print("Exception: $e");
-      error.value = "Trips Not Found";
+      print("❌ Exception in fetchTrips: $e");
+      error.value = "Failed to load trips.";
     } finally {
       isLoading.value = false;
     }
