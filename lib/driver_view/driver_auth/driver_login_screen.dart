@@ -76,19 +76,13 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
   }
 
   Widget _buildBlackOverlay() {
-    return Container(
-      color: Colors.black.withOpacity(0.7),
-    );
+    return Container(color: Colors.black.withOpacity(0.7));
   }
 
   Widget _buildWelcomeText() {
     return const Text(
       'Welcome Back!',
-      style: TextStyle(
-        color: AppColors.white,
-        fontSize: 32,
-        fontWeight: FontWeight.bold,
-      ),
+      style: TextStyle(color: AppColors.white, fontSize: 32, fontWeight: FontWeight.bold),
       textAlign: TextAlign.center,
     );
   }
@@ -96,10 +90,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
   Widget _buildInstructionText() {
     return const Text(
       'Enter your phone number to receive an OTP',
-      style: TextStyle(
-        fontSize: 14,
-        color: AppColors.white,
-      ),
+      style: TextStyle(fontSize: 14, color: AppColors.white),
       textAlign: TextAlign.center,
     );
   }
@@ -120,8 +111,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       ),
     );
   }
@@ -130,18 +120,21 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     return ElevatedButton(
       onPressed: () async {
         final mobile = mobileController.text.trim();
+<<<<<<< HEAD
 
         if (mobile.isEmpty) {
+=======
+        if (mobile.isEmpty || mobile.length != 10) {
+>>>>>>> 03c95de (bug solved)
           Fluttertoast.showToast(
-            msg: "Mobile number cannot be empty.",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
+            msg: "Please enter a valid 10‑digit mobile number.",
             backgroundColor: AppColors.alertRed,
             textColor: Colors.white,
           );
           return;
         }
 
+<<<<<<< HEAD
         if (mobile.length != 10) {
           Fluttertoast.showToast(
             msg: "Invalid mobile number.",
@@ -165,6 +158,20 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
               ),
             ),
           );
+=======
+        bool sent = await loginWithMobile(mobile);
+        if (sent) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => DriverOtpVerificationScreen(phoneNumber: mobile),
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Failed to send OTP. Please try again.")),
+          );
+>>>>>>> 03c95de (bug solved)
         }
       },
       style: ElevatedButton.styleFrom(
@@ -175,11 +182,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
       ),
       child: const Text(
         'Send OTP',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -191,10 +194,14 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           child: _buildLoginCard(
             icon: Icons.person_outline,
             label: 'Supervisor',
+<<<<<<< HEAD
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => SupervisorLoginScreen()),
             ),
+=======
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SupervisorLoginScreen())),
+>>>>>>> 03c95de (bug solved)
           ),
         ),
       ],
@@ -217,6 +224,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(16),
+<<<<<<< HEAD
           boxShadow: [
             BoxShadow(
               color: Colors.black26,
@@ -239,7 +247,15 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
               ),
             ),
           ],
+=======
+          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))],
+>>>>>>> 03c95de (bug solved)
         ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 30, color: Colors.white),
+          const SizedBox(height: 10),
+          Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 16)),
+        ]),
       ),
     );
   }
@@ -247,11 +263,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
   Widget _buildTermsAndConditions() {
     return Text(
       'By continuing, you agree to our Terms and Conditions',
-      style: TextStyle(
-        fontSize: 12,
-        color: Colors.white.withOpacity(0.7),
-        fontStyle: FontStyle.italic,
-      ),
+      style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7), fontStyle: FontStyle.italic),
       textAlign: TextAlign.center,
     );
   }

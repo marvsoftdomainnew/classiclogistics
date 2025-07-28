@@ -34,10 +34,16 @@ class TripController extends GetxController {
         error.value = response.message;
       }
     } catch (e) {
+      print("❌ Exception caught in TripController: $e");
+      // print("📌 Stacktrace: $stacktrace");
       print("Exception: $e");
       error.value = "Trips Not Found";
     } finally {
       isLoading.value = false;
     }
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 03c95de (bug solved)
