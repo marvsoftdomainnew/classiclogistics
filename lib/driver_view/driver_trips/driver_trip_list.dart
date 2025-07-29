@@ -96,10 +96,10 @@ class _TripListScreenState extends State<TripListScreen> {
                         style:
                             TextStyle(fontSize: 14, color: Colors.grey[700])),
                     Text(
-                      "Status: ${trip.status}",
+                      "Status: ${trip.order?.status}",
                       style: TextStyle(
                         fontSize: 14,
-                        color: _getStatusColor(trip.status),
+                        color: _getStatusColor(trip.order!.status),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -122,7 +122,7 @@ class _TripListScreenState extends State<TripListScreen> {
     switch (status.toLowerCase()) {
       case 'completed':
         return Colors.green;
-      case 'ongoing':
+      case 'onboarded':
         return Colors.orange;
       case 'scheduled':
         return Colors.blue;

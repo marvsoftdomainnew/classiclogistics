@@ -207,10 +207,10 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                               TextStyle(fontSize: 14, color: Colors.grey[700]),
                         ),
                         Text(
-                          "Status: ${trip.status ?? 'N/A'}",
+                          "Status: ${trip.order.status ?? 'N/A'}",
                           style: TextStyle(
                             fontSize: 14,
-                            color: _getStatusColor(trip.status),
+                            color: _getStatusColor(trip.order.status),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -235,7 +235,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
     switch (status.toLowerCase()) {
       case 'completed':
         return Colors.green;
-      case 'ongoing':
+      case 'onboarded':
         return Colors.orange;
       case 'scheduled':
         return Colors.blue;

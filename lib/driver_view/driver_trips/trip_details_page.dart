@@ -42,8 +42,8 @@ class TripDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 20),
                   _sectionTitle("📌 Status"),
                   _infoCard([
-                    _infoRow(Icons.info_outline, "Status", trip.status,
-                        color: _getStatusColor(trip.status)),
+                    _infoRow(Icons.info_outline, "Status", trip.order!.status,
+                        color: _getStatusColor(trip.order!.status)),
                   ]),
 
                   const SizedBox(height: 20),

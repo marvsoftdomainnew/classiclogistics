@@ -23,6 +23,7 @@ class TripController extends GetxController {
 
       print("✅ Status: ${response.status}");
       print("📦 Trips Found: ${response.data.length}");
+      print("📦 Trips Found: ${response.data.length}");
 
       if (response.status && response.data.isNotEmpty) {
         trips.value = response.data;
