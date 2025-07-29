@@ -76,7 +76,7 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
       } else {
         // selectedDriverId = data.;
         selectedDriverName = data.driverName;
-        selectedVehicle = data.vehicleName ;
+        selectedVehicle = data.vehicleName;
       }
     }
   }
@@ -96,7 +96,8 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
       if (selectedVendor == null) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Select a vendor')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Select a vendor')));
         return;
       }
 
@@ -114,18 +115,21 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
         islocalDriver: isLocalDriver,
         vehicleId: isLocalDriver ? '' : selectedVehicle ?? '',
         driverId: isLocalDriver ? '' : selectedDriverId ?? '',
-        driverName: isLocalDriver ? localDriverNameController.text : selectedDriverName ?? '',
+        driverName: isLocalDriver
+            ? localDriverNameController.text
+            : selectedDriverName ?? '',
         driverMobile: isLocalDriver ? localDriverMobileController.text : '',
         vehicleNo: isLocalDriver ? localVehicleNumberController.text : '',
       );
 
       createOrderController.createOrder(request).then((_) {
         if (createOrderController.errorMessage.isEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Order Created")));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text("Order Created")));
           Get.offAllNamed(AppRoutes.supervisorDashboard);
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(createOrderController.errorMessage.value)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(createOrderController.errorMessage.value)));
         }
       });
     }
@@ -149,7 +153,8 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
-        title: Text(widget.isEditMode ? 'Edit Order' : 'Create Order', style: TextStyle(color: Colors.white)),
+        title: Text(widget.isEditMode ? 'Edit Order' : 'Create Order',
+            style: TextStyle(color: Colors.white)),
         backgroundColor: AppColors.appbarcolor,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -169,13 +174,17 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                         : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
                   ),
                   decoration: _inputDecoration('Date *', Icons.calendar_today),
-                  validator: (_) => selectedDate == null ? 'Date is required' : null,
+                  validator: (_) =>
+                      selectedDate == null ? 'Date is required' : null,
                 ),
                 SizedBox(height: 12),
                 Obx(() {
-                  if (vendorController.isLoading.value) return CircularProgressIndicator();
+                  if (vendorController.isLoading.value)
+                    return CircularProgressIndicator();
                   final items = vendorController.vendors
-                      .map((e) => DropdownItem(key: e.id.toString(), value: e.tradeName ?? 'Unknown'))
+                      .map((e) => DropdownItem(
+                          key: e.id.toString(),
+                          value: e.tradeName ?? 'Unknown'))
                       .toList();
                   return CustomDropdown(
                     label: 'Vendor *',
@@ -183,20 +192,23 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                     value: selectedVendor,
                     onChanged: (val) => setState(() => selectedVendor = val),
                     prefixIcon: Icon(Icons.store),
-                    validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                    validator: (val) =>
+                        val == null || val.isEmpty ? 'Required' : null,
                   );
                 }),
                 SizedBox(height: 12),
                 TextFormField(
                   controller: sourceController,
                   decoration: _inputDecoration("Source *", Icons.location_on),
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 SizedBox(height: 12),
                 TextFormField(
                   controller: destinationController,
                   decoration: _inputDecoration("Destination *", Icons.flag),
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 SizedBox(height: 12),
                 TextFormField(
@@ -209,7 +221,8 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                   controller: totalCostController,
                   decoration: _inputDecoration("Total Cost *", Icons.money),
                   keyboardType: TextInputType.number,
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 SizedBox(height: 12),
                 TextFormField(
@@ -220,33 +233,39 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                 SizedBox(height: 12),
                 CheckboxListTile(
                   value: isLocalDriver,
-                  onChanged: (val) => setState(() => isLocalDriver = val ?? false),
+                  onChanged: (val) =>
+                      setState(() => isLocalDriver = val ?? false),
                   title: Text("Use Local Driver"),
                 ),
                 if (isLocalDriver) ...[
                   TextFormField(
                     controller: localDriverNameController,
                     decoration: _inputDecoration("Driver Name", Icons.person),
-                    validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                    validator: (val) =>
+                        val == null || val.isEmpty ? 'Required' : null,
                   ),
                   SizedBox(height: 12),
                   TextFormField(
                     controller: localDriverMobileController,
                     decoration: _inputDecoration("Mobile", Icons.phone),
-                    validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                    validator: (val) =>
+                        val == null || val.isEmpty ? 'Required' : null,
                   ),
                   SizedBox(height: 12),
                   TextFormField(
                     controller: localVehicleNumberController,
-                    decoration: _inputDecoration("Vehicle No", Icons.directions_car),
-                    validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                    decoration:
+                        _inputDecoration("Vehicle No", Icons.directions_car),
+                    validator: (val) =>
+                        val == null || val.isEmpty ? 'Required' : null,
                   ),
                 ] else ...[
                   Obx(() {
-                    final items = driverListController.Driver.map((e) => DropdownItem(
-                      key: e.id.toString(),
-                      value: e.name ?? 'Unknown',
-                    )).toList();
+                    final items =
+                        driverListController.Driver.map((e) => DropdownItem(
+                              key: e.id.toString(),
+                              value: e.name ?? 'Unknown',
+                            )).toList();
                     return CustomDropdown(
                       label: 'Driver *',
                       value: selectedDriverId,
@@ -254,27 +273,33 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                       onChanged: (val) {
                         setState(() {
                           selectedDriverId = val;
-                          final selectedDriver = driverListController.Driver.firstWhere((e) => e.id.toString() == val);
+                          final selectedDriver =
+                              driverListController.Driver.firstWhere(
+                                  (e) => e.id.toString() == val);
                           selectedDriverName = selectedDriver.name;
                         });
                       },
                       prefixIcon: Icon(Icons.person),
-                      validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                      validator: (val) =>
+                          val == null || val.isEmpty ? 'Required' : null,
                     );
                   }),
                   SizedBox(height: 12),
                   Obx(() {
-                    final items = vehicleListController.vehicle.map((e) => DropdownItem(
-                      key: e.id.toString(),
-                      value: e.vehicleName ?? 'Unknown',
-                    )).toList();
+                    final items = vehicleListController.vehicle
+                        .map((e) => DropdownItem(
+                              key: e.id.toString(),
+                              value: e.vehicleName ?? 'Unknown',
+                            ))
+                        .toList();
                     return CustomDropdown(
                       label: 'Vehicle *',
                       value: selectedVehicle,
                       items: items,
                       onChanged: (val) => setState(() => selectedVehicle = val),
                       prefixIcon: Icon(Icons.directions_car),
-                      validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                      validator: (val) =>
+                          val == null || val.isEmpty ? 'Required' : null,
                     );
                   }),
                 ],
@@ -283,15 +308,21 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                   return SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: createOrderController.isLoading.value ? null : _submitForm,
+                      onPressed: createOrderController.isLoading.value
+                          ? null
+                          : _submitForm,
                       child: createOrderController.isLoading.value
                           ? CircularProgressIndicator(color: Colors.white)
-                          : Text("Submit", style: TextStyle(fontSize: 16)),
+                          : Text(
+                              "Submit",
+                              style: TextStyle(
+                                  fontSize: 16, color: AppColors.white),
+                            ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange[700],
+                        backgroundColor: AppColors.appbarcolor,
                         padding: EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(25),
                         ),
                       ),
                     ),

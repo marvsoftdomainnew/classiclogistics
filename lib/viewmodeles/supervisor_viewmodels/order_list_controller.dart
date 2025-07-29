@@ -31,7 +31,7 @@ class OrderController extends GetxController {
           error.value = 'No trips found.';
         }
       } else {
-        error.value = response.message ?? 'Failed to load trips.';
+        error.value = response.message;
       }
     } catch (e) {
       print("Exception: $e");

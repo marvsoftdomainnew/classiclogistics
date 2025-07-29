@@ -72,10 +72,10 @@ class _SuperVisorOrderDetailsScreenState
               height: 38,
               child: FloatingActionButton.extended(
                 backgroundColor: AppColors.appbarcolor,
-                onPressed: () {
+                onPressed: () async {
                   final CompleteOrderController statusController =
                       Get.put(CompleteOrderController());
-                  statusController.updateStatus(order.id.toString());
+                  await statusController.updateStatus(order.id.toString());
                 },
                 label: Text(
                   "Update Status",

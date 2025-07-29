@@ -1,173 +1,5 @@
-// import 'package:classic_logistics/viewmodeles/driver_viewmodels/profile_controller.dart';
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-
-// import '../../widget/custom_app_bar.dart';
-
-// class DriverHomeScreen extends StatefulWidget {
-//   @override
-//   _DriverHomeScreenState createState() => _DriverHomeScreenState();
-// }
-
-// class _DriverHomeScreenState extends State<DriverHomeScreen> {
-//   final ProfileController _controller = Get.put(ProfileController());
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       // drawer: Menupage(),
-//       appBar: CustomAppBar(
-//         title: 'Logistics Dashboard \n (लॉजिस्टिक्स डैशबोर्ड)',
-//       ),
-//       body: Padding(
-//         padding: const EdgeInsets.all(16.0),
-//         child: SingleChildScrollView(
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               // Driver of the Month Section
-//               _buildDriverOfTheMonthSection(),
-
-//               const SizedBox(height: 16),
-
-//               // Welcome Section
-//               Obx(() {
-//                 final profile = _controller.profileData.value;
-//                 return Text(
-//                   'Welcome (स्वागत है) \n${profile?.name ?? ''}',
-//                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-//                 );
-//               }),
-
-//               const SizedBox(height: 16),
-
-//               // KPIs Section
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                 children: [
-//                   _buildKpiCard('Total Trips\n(कुल यात्राएँ)', '120', Colors.blue),
-//                   _buildKpiCard('Completed Trips\n(पूरी की गई यात्राएँ)', '95', Colors.green),
-//                 ],
-//               ),
-//               // Row(
-//               //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//               //   children: [
-//               //     _buildKpiCard('Tata', '10 Fleet', Colors.yellowAccent),
-//               //     _buildKpiCard('Fuel', '10%', Colors.red),
-//               //   ],
-//               // ),
-//               const SizedBox(height: 16),
-
-//               // Shipment Summary
-//               Text(
-//                 'Recent Shipments',
-//                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-//               ),
-//               const SizedBox(height: 8),
-//               _buildShipmentList(),
-//                SizedBox(height: 46),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-
-//   // Driver of the Month Widget
-//   Widget _buildDriverOfTheMonthSection() {
-//     return Card(
-//       elevation: 4,
-//       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-//       color: Colors.amber[50],
-//       child: Padding(
-//         padding: const EdgeInsets.all(16.0),
-//         child: Row(
-//           children: [
-//             CircleAvatar(
-//               radius: 30,
-//               backgroundColor: Colors.orange,
-//               child: Icon(
-//                 Icons.star,
-//                 color: Colors.white,
-//                 size: 30,
-//               ),
-//             ),
-//             const SizedBox(width: 16),
-//             Expanded(
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text(
-//                     'Driver of the Month (विजेता)',
-//                     style: TextStyle(
-//                       fontSize: 20,
-//                       fontWeight: FontWeight.bold,
-//                       color: Colors.black87,
-//                     ),
-//                   ),
-//                   const SizedBox(height: 4),
-//                   Obx(() {
-//                     final profile = _controller.profileData.value;
-//                     return Text(
-//                       'Congratulations ${profile?.name ?? ''} ! You earned a bonus of ₹5,000.',
-//                       style: TextStyle(fontSize: 16, color: Colors.black54),
-//                     );
-//                   }),
-//                 ],
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   // KPI Card Widget
-//   Widget _buildKpiCard(String title, String value, Color color) {
-//     return Expanded(
-//       child: Card(
-//         color: color.withOpacity(0.1),
-//         child: Padding(
-//           padding: const EdgeInsets.all(12.0),
-//           child: Column(
-//             children: [
-//               Text(
-//                 value,
-//                 style: TextStyle(
-//                     fontSize: 24, fontWeight: FontWeight.bold, color: color),
-//               ),
-//               Text(
-//                 title,
-//                 style: TextStyle(fontSize: 16, color: Colors.black87),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-
-//   // Shipment List Widget
-//   Widget _buildShipmentList() {
-//     return Column(
-//       children: List.generate(
-//         5,
-//         (index) => Card(
-//           child: ListTile(
-//             leading: CircleAvatar(
-//               backgroundColor: index % 2 == 0 ? Colors.green : Colors.orange,
-//               child: Icon(Icons.local_shipping, color: Colors.white),
-//             ),
-//             title: Text('Shipment #${index + 1}'),
-//             subtitle: Text(index % 2 == 0 ? 'Delivered' : 'In Progress'),
-//             trailing: Icon(Icons.chevron_right),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
+import 'package:classic_logistics/constants/app_colors.dart';
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/total_and_completed_trip_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -204,51 +36,58 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               return Center(child: Text(_tripController.error.value));
             }
 
-            DateTime now = DateTime.now();
-            List sortedTrips = _tripController.trips.where((trip) {
-              final date = DateTime.tryParse(trip.createdAt ?? '');
-              return date != null && date.isAfter(now);
-            }).toList()
-              ..sort((a, b) => DateTime.parse(a.createdAt!)
-                  .compareTo(DateTime.parse(b.tripDate!)));
+            // ✅ Take top 3 trips only
+            List limitedTrips = _tripController.trips.take(3).toList();
 
-            List limitedTrips = sortedTrips.take(3).toList();
-
-            return SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildDriverOfTheMonthSection(),
-                  SizedBox(height: 16),
-                  Text(
-                    'Welcome (स्वागत है) \n${_profileController.profileData.value?.name ?? ''}',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 16),
-                  Obx(() => Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildKpiCard(
-                            'Total Trips\n(कुल यात्राएँ)',
-                            _tripStatController.totalTrips.toString(),
-                            Colors.blue,
-                          ),
-                          _buildKpiCard(
-                            'Completed Trips\n(पूरी की गई यात्राएँ)',
-                            _tripStatController.completedTrips.toString(),
-                            Colors.green,
-                          ),
-                        ],
-                      )),
-                  SizedBox(height: 16),
-                  Text(
-                    'Upcoming Trips',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 8),
-                  _buildShipmentList(limitedTrips),
-                  SizedBox(height: 46),
-                ],
+            return RefreshIndicator(
+              onRefresh: () async {
+                await _tripController
+                    .fetchTrips(); // make sure this exists in your controller
+                await _tripStatController
+                    .fetchTotalAndCompletedTrips(); // optionally refresh stats too
+                await _profileController
+                    .fetchProfile(); // optionally refresh profile
+              },
+              child: SingleChildScrollView(
+                physics:
+                    AlwaysScrollableScrollPhysics(), // required for RefreshIndicator
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildDriverOfTheMonthSection(),
+                    SizedBox(height: 16),
+                    Text(
+                      'Welcome (स्वागत है) \n${_profileController.profileData.value?.name ?? ''}',
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(height: 16),
+                    Obx(() => Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _buildKpiCard(
+                              'Total Trips\n(कुल यात्राएँ)',
+                              _tripStatController.totalTrips.toString(),
+                              Colors.blue,
+                            ),
+                            _buildKpiCard(
+                              'Completed Trips\n(पूरी की गई यात्राएँ)',
+                              _tripStatController.completedTrips.toString(),
+                              Colors.green,
+                            ),
+                          ],
+                        )),
+                    SizedBox(height: 16),
+                    Text(
+                      'Upcoming Trips\n(आगामी यात्राएँ)',
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(height: 8),
+                    _buildShipmentList(limitedTrips),
+                    SizedBox(height: 46),
+                  ],
+                ),
               ),
             );
           }),
@@ -313,32 +152,97 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
     );
   }
 
-  Widget _buildShipmentList(List trips) {
-    if (trips.isEmpty) {
+  Widget _buildShipmentList(List tripList) {
+    if (tripList.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Center(child: Text("No upcoming trips found.")),
+        child: Center(child: Text("No trips found.")),
       );
     }
 
     return Column(
-      children: List.generate(
-        trips.length,
-        (index) {
-          final trip = trips[index];
-          return Card(
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: Colors.orange,
-                child: Icon(Icons.local_shipping, color: Colors.white),
+      children: List.generate(tripList.length, (index) {
+        final trip = tripList[index];
+
+        return InkWell(
+          onTap: () {
+            Get.toNamed(AppRoutes.tripdetails, arguments: {'id': trip.id});
+          },
+          child: Card(
+            margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+            elevation: 1,
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Color(0xFF2D3C63).withOpacity(0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    padding: EdgeInsets.all(10),
+                    child: Icon(Icons.local_gas_station,
+                        color: Color(0xFF2D3C63), size: 28),
+                  ),
+                  SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "${trip.order?.source ?? 'N/A'} to ${trip.order?.destination ?? 'N/A'}",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF2D3C63),
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          "Date: ${trip.order?.date ?? 'N/A'}",
+                          style:
+                              TextStyle(fontSize: 14, color: Colors.grey[700]),
+                        ),
+                        Text(
+                          "Status: ${trip.status ?? 'N/A'}",
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: _getStatusColor(trip.status),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 19.0),
+                    child: Icon(Icons.arrow_forward_ios,
+                        color: AppColors.appbarcolor, size: 18),
+                  ),
+                ],
               ),
-              title: Text("Trip to ${trip.destination ?? ''}"),
-              subtitle: Text("Date: ${trip.tripDate ?? ''}"),
-              trailing: Icon(Icons.chevron_right),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      }),
     );
+  }
+
+  Color _getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'completed':
+        return Colors.green;
+      case 'ongoing':
+        return Colors.orange;
+      case 'scheduled':
+        return Colors.blue;
+      case 'cancelled':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
   }
 }

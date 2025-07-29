@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/constants/app_keys.dart';
 import 'package:classic_logistics/repository/supervisor%20repo/vehicle_and_vendor_repo.dart';
@@ -9,10 +8,10 @@ import 'package:classic_logistics/supervisor/supervisor_views/supervisor_profile
 import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/supervisor_profile_controller.dart';
 import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/vehicle_and_vendor_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:classic_logistics/supervisor/supervisor_views/supervisor_vendorlist.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:classic_logistics/supervisor/supervisor_views/supervisor_vendorlist.dart';
 
 class SupervisorDashboard extends StatefulWidget {
   @override
@@ -29,12 +28,15 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
       Get.put(SupervisorProfileController());
   String supervisorName = '';
 
-  final int totalVehicles = 5;
-  final int totalVendors = 3;
-
   @override
   void initState() {
     super.initState();
+
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.black,
+      statusBarIconBrightness: Brightness.light,
+    ));
+
     _loadSupervisorName();
   }
 
@@ -79,175 +81,162 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
         return true;
       },
       child: Scaffold(
-          backgroundColor: AppColors.white,
-          body: SafeArea(
-            child: Stack(
-              children: [
-                Column(
-                  children: [
-                    Stack(
-                      children: [
-                        Container(
-                          height: 600,
-                          width: double.infinity,
-                          child: Stack(
-                            children: [
-                              Image.asset(
-                                'lib/assets/images/parcelbanner.gif',
-                                fit: BoxFit.cover,
-                                height: 280,
-                                width: double.infinity,
-                              ),
-                              Container(
-                                height: 900,
-                                width: double.infinity,
-                                color: Colors.black
-                                    .withOpacity(0.6), // <-- black overlay
-                              ),
-                            ],
-                          ),
+        backgroundColor: AppColors.white,
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  Stack(
+                    children: [
+                      Container(
+                        height: 600,
+                        width: double.infinity,
+                        child: Stack(
+                          children: [
+                            Image.asset(
+                              'lib/assets/images/parcelbanner.gif',
+                              fit: BoxFit.cover,
+                              height: 280,
+                              width: double.infinity,
+                            ),
+                            Container(
+                              height: 900,
+                              width: double.infinity,
+                              color: Colors.black.withOpacity(0.6),
+                            ),
+                          ],
                         ),
-                        Positioned(
-                          top: 15,
-                          right: -10,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(right: 20.0),
-                                child: GestureDetector(
-                                  onTap: () {
-                                    Get.to(() =>
-                                        SupervisorProfilePage()); // ← Correct navigation
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.all(7),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(1),
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: AppColors.white.withOpacity(1),
-                                          blurRadius: 1,
-                                        ),
-                                      ],
-                                    ),
-                                    child: const Icon(
-                                      Icons.person,
-                                      // size: 28,
-                                      color: AppColors.appbarcolor,
-                                    ),
+                      ),
+                      Positioned(
+                        top: 15,
+                        right: -10,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(right: 20.0),
+                              child: GestureDetector(
+                                onTap: () {
+                                  Get.to(() => SupervisorProfilePage());
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.all(7),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: AppColors.white,
+                                        blurRadius: 1,
+                                      ),
+                                    ],
+                                  ),
+                                  child: const Icon(
+                                    Icons.person,
+                                    color: AppColors.appbarcolor,
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                        Positioned(
-                          top: 200,
-                          left: 10,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("WELCOME ! \n$supervisorName",
-                                  style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold)),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                Positioned(
-                  top: 280,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: Container(
-                    padding: EdgeInsets.only(
-                        top: 30, left: 20, right: 20, bottom: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius:
-                          BorderRadius.vertical(top: Radius.circular(40)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.2),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        _buildStatisticsCards(),
-                        SizedBox(height: 10),
-                        Expanded(
-                          child: GridView.count(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 16,
-                            mainAxisSpacing: 16,
-                            children: [
-                              // _buildDashboardCard(
-                              //   context,
-                              //   icon: Icons.local_shipping,
-                              //   title: "Vehicle Onboarding",
-                              //   subtitle: "Registered vehicles list.",
-                              //   onTap: () {
-                              //     setState(() => _selectedIndex = 2);
-                              //     Navigator.push(
-                              //       context,
-                              //       MaterialPageRoute(
-                              //           builder: (_) => VehicleOnboarding()),
-                              //     );
-                              //   },
-                              // ),
-                              _buildDashboardCard(
-                                context,
-                                icon: Icons.business,
-                                title: "Vendor List",
-                                subtitle: "Available service vendors.",
-                                onTap: () {
-                                  setState(() => _selectedIndex = 3);
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (_) => VendorListPage()),
-                                  );
-                                },
+                      ),
+                      Positioned(
+                        top: 200,
+                        left: 10,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "WELCOME ! \n$supervisorName",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
                               ),
-                              _buildDashboardCard(
-                                context,
-                                icon: Icons.list_alt_outlined,
-                                title: "Order List",
-                                subtitle: "View your orders.",
-                                onTap: () {
-                                  setState(() => _selectedIndex = 4);
-                                  Get.toNamed(AppRoutes.supervisorOrderlist);
-                                },
-                              ),
-                              _buildDashboardCard(
-                                context,
-                                icon: Icons.shopping_cart_checkout,
-                                title: "Create Order",
-                                subtitle: "View your orders.",
-                                onTap: () {
-                                  setState(() => _selectedIndex = 4);
-                                  Get.toNamed(AppRoutes.supervisorCreateOrders);
-                                },
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                )
-              ],
-            ),
-          )),
+                ],
+              ),
+              Positioned(
+                top: 280,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  padding: EdgeInsets.only(
+                      top: 30, left: 20, right: 20, bottom: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(40)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.2),
+                        blurRadius: 10,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      _buildStatisticsCards(),
+                      SizedBox(height: 10),
+                      Expanded(
+                        child: GridView.count(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                          children: [
+                            _buildDashboardCard(
+                              context,
+                              icon: Icons.business,
+                              title: "Vendor List",
+                              subtitle: "Available service vendors.",
+                              onTap: () {
+                                setState(() => _selectedIndex = 3);
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => VendorListPage()),
+                                );
+                              },
+                            ),
+                            _buildDashboardCard(
+                              context,
+                              icon: Icons.list_alt_outlined,
+                              title: "Order List",
+                              subtitle: "View your orders.",
+                              onTap: () {
+                                setState(() => _selectedIndex = 4);
+                                Get.toNamed(AppRoutes.supervisorOrderlist);
+                              },
+                            ),
+                            _buildDashboardCard(
+                              context,
+                              icon: Icons.shopping_cart_checkout,
+                              title: "Create Order",
+                              subtitle: "Create a new order.",
+                              onTap: () {
+                                setState(() => _selectedIndex = 4);
+                                Get.toNamed(AppRoutes.supervisorCreateOrders);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -257,43 +246,46 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
         children: [
           Expanded(
             child: _buildStatsCard(
-                "Total Vehicles",
-                vehicleandvendorController.totalVehicle.value,
-                Icons.local_shipping,
-                Colors.indigo),
+              "Total Vehicles",
+              vehicleandvendorController.totalVehicle.value,
+              Icons.local_shipping,
+              Colors.indigo,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: _buildStatsCard(
-                "Total Vendors",
-                vehicleandvendorController.totalVendor.value,
-                Icons.business,
-                Colors.deepOrange),
+              "Total Vendors",
+              vehicleandvendorController.totalVendor.value,
+              Icons.business,
+              Colors.deepOrange,
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildStatsCard(String title, int count, IconData icon, Color color) {
+  Widget _buildStatsCard(
+      String title, int count, IconData icon, Color color) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 8.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 28, color: color), // ↓ Reduced from 36
+          Icon(icon, size: 28, color: color),
           const SizedBox(height: 6),
           Text(
             '$count',
             style: TextStyle(
-                fontSize: 20, // ↓ Reduced from 24
-                fontWeight: FontWeight.bold,
-                color: color),
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
           ),
           Text(
             title,
-            style:
-                const TextStyle(fontSize: 12, color: Colors.black87), // ↓ font
+            style: const TextStyle(fontSize: 12, color: Colors.black87),
             textAlign: TextAlign.center,
           ),
         ],
@@ -313,7 +305,7 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
       onTap: onTap,
       child: Material(
         color: Colors.white,
-        elevation: 2, // <-- Elevation added here
+        elevation: 2,
         shadowColor: Colors.black.withOpacity(1),
         borderRadius: BorderRadius.circular(16),
         child: Container(

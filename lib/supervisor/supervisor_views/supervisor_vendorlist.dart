@@ -11,59 +11,69 @@ class VendorListPage extends StatefulWidget {
 }
 
 class _VendorListPageState extends State<VendorListPage> {
-  final VendorListController _vendorListController = Get.put(VendorListController());
+  final VendorListController _vendorListController =
+      Get.put(VendorListController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text(
-          "Vendor List",
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        appBar: AppBar(
+          iconTheme: const IconThemeData(color: Colors.white),
+          title: const Text(
+            "Vendor List",
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          backgroundColor: AppColors.appbarcolor,
         ),
-        backgroundColor: AppColors.appbarcolor,
-      ),
-      body: Obx(() {
-        if (_vendorListController.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        if (_vendorListController.error.isNotEmpty) {
-          return Center(
-            child: Text(
-              _vendorListController.error.value,
-              style: const TextStyle(color: Colors.red),
-            ),
-          );
-        }
-
-        final vendors = _vendorListController.vendors;
-
-        if (vendors.isEmpty) {
-          return const Center(child: Text('No vendors available.'));
-        }
-
-        return ListView.builder(
-          padding: const EdgeInsets.all(8.0),
-          itemCount: vendors.length,
-          itemBuilder: (context, index) {
-            final vendor = vendors[index];
-
-            return Card(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              elevation: 3,
-              child: ListTile(
-                leading: const Icon(Icons.store, color: AppColors.primary),
-                title: Text(
-                  vendor.tradeName ?? 'Unnamed Vendor',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            );
+        body: RefreshIndicator(
+          onRefresh: () async {
+            await _vendorListController
+                .fetchVendors(); // <-- Make sure this exists
           },
-        );
-      }),
-    );
+          child: Obx(() {
+            if (_vendorListController.isLoading.value) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (_vendorListController.error.isNotEmpty) {
+              return Center(
+                child: Text(
+                  _vendorListController.error.value,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              );
+            }
+
+            final vendors = _vendorListController.vendors;
+
+            if (vendors.isEmpty) {
+              return const Center(child: Text('No vendors available.'));
+            }
+
+            return ListView.builder(
+              physics:
+                  const AlwaysScrollableScrollPhysics(), // Required for pull-to-refresh
+              padding: const EdgeInsets.all(8.0),
+              itemCount: vendors.length,
+              itemBuilder: (context, index) {
+                final vendor = vendors[index];
+
+                return Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  elevation: 3,
+                  child: ListTile(
+                    leading: const Icon(Icons.store, color: AppColors.primary),
+                    title: Text(
+                      vendor.tradeName ?? 'Unnamed Vendor',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                );
+              },
+            );
+          }),
+        ));
   }
 }

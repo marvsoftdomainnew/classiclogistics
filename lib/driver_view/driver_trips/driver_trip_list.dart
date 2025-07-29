@@ -23,28 +23,35 @@ class _TripListScreenState extends State<TripListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Trip List\n(यात्रा सूची)'),
-      body: Obx(() {
-        if (controller.isLoading.value) {
-          return Center(child: CircularProgressIndicator());
-        }
-
-        if (controller.error.value.isNotEmpty) {
-          return Center(child: Text(controller.error.value));
-        }
-
-        return ListView.builder(
-          itemCount: controller.trips.length,
-          itemBuilder: (context, index) {
-            final trip = controller.trips[index];
-            return Padding(
-              padding: const EdgeInsets.only(top: 8.0),
-              child: _buildTripCard(trip),
-            );
+        appBar: CustomAppBar(title: 'Trip List\n(यात्रा सूची)'),
+        body: RefreshIndicator(
+          onRefresh: () async {
+            await controller.fetchTrips(); // Make sure this method exists
           },
-        );
-      }),
-    );
+          child: Obx(() {
+            if (controller.isLoading.value) {
+              return Center(child: CircularProgressIndicator());
+            }
+
+            if (controller.error.value.isNotEmpty) {
+              return Center(child: Text(controller.error.value));
+            }
+
+            return ListView.builder(
+              physics:
+                  AlwaysScrollableScrollPhysics(), // ⬅️ Important for swipe
+              padding: EdgeInsets.all(16),
+              itemCount: controller.trips.length,
+              itemBuilder: (context, index) {
+                final trip = controller.trips[index];
+                return Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: _buildTripCard(trip),
+                );
+              },
+            );
+          }),
+        ));
   }
 
   Widget _buildTripCard(TripData trip) {
@@ -86,7 +93,8 @@ class _TripListScreenState extends State<TripListScreen> {
                     SizedBox(height: 4),
                     // 🛠️ Fix this line (was using static `Order.date`)
                     Text("Date: ${trip.order?.date ?? 'N/A'}",
-                        style: TextStyle(fontSize: 14, color: Colors.grey[700])),
+                        style:
+                            TextStyle(fontSize: 14, color: Colors.grey[700])),
                     Text(
                       "Status: ${trip.status}",
                       style: TextStyle(

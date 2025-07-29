@@ -1,4 +1,5 @@
 import 'package:classic_logistics/repository/supervisor%20repo/complete_order_repo.dart';
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -22,9 +23,8 @@ class CompleteOrderController extends GetxController {
     );
 
     if (response.status) {
-      // Delay slightly to show snackbar, then go back
       await Future.delayed(Duration(seconds: 1));
-      Get.back(); // This goes back to the order list screen
+  Get.until((route) => route.settings.name == AppRoutes.supervisorOrderlist);
     }
 
   } catch (e) {

@@ -5,7 +5,7 @@ import 'package:classic_logistics/viewmodeles/supervisor_viewmodels/order_list_c
 import 'package:classic_logistics/widget/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-// 
+
 class SupervisorOrderListScreen extends StatefulWidget {
   @override
   _SupervisorOrderListScreenState createState() =>
@@ -18,7 +18,7 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
   @override
   void initState() {
     super.initState();
-    controller = Get.put(OrderController()); // Put controller on screen load
+    controller = Get.put(OrderController()); // Inject controller
   }
 
   @override
@@ -34,15 +34,21 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
           } else if (controller.orders.isEmpty) {
             return Center(child: Text("No orders found."));
           } else {
-            return ListView.builder(
-              itemCount: controller.orders.length,
-              itemBuilder: (context, index) {
-                final order = controller.orders[index];
-                return Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
-                  child: _buildOrderCard(order),
-                );
+            return RefreshIndicator(
+              onRefresh: () async {
+                await controller.fetchOrders(); // Refresh orders
               },
+              child: ListView.builder(
+                physics: AlwaysScrollableScrollPhysics(), // Enables swipe
+                itemCount: controller.orders.length,
+                itemBuilder: (context, index) {
+                  final order = controller.orders[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: _buildOrderCard(order),
+                  );
+                },
+              ),
             );
           }
         }),
@@ -88,9 +94,8 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
                       ),
                     ),
                     SizedBox(height: 4),
-                    Text("Date: ${order.createdAt}",
-                        style:
-                            TextStyle(fontSize: 14, color: Colors.grey[700])),
+                    Text("Date: ${order.date}",
+                        style: TextStyle(fontSize: 14, color: Colors.grey[700])),
                     Text(
                       "Status: ${order.status}",
                       style: TextStyle(
