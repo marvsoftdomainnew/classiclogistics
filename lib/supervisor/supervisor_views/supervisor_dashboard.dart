@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:classic_logistics/constants/app_colors.dart';
 import 'package:classic_logistics/constants/app_keys.dart';
-import 'package:classic_logistics/repository/supervisor%20repo/vehicle_and_vendor_repo.dart';
 import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:classic_logistics/services/sharedpreferences_service.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/supervisor_profile.dart';

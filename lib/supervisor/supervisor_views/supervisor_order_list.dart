@@ -18,7 +18,8 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
   @override
   void initState() {
     super.initState();
-    controller = Get.put(OrderController()); // Inject controller
+    controller = Get.put(OrderController());
+    controller.fetchOrders(); // initial fetch
   }
 
   @override
@@ -36,7 +37,7 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
           } else {
             return RefreshIndicator(
               onRefresh: () async {
-                await controller.fetchOrders(); // Refresh orders
+                await controller.fetchOrders(); // Pull to refresh
               },
               child: ListView.builder(
                 physics: AlwaysScrollableScrollPhysics(), // Enables swipe
@@ -58,9 +59,11 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
 
   Widget _buildOrderCard(OrderData order) {
     return InkWell(
-      onTap: () {
-        Get.toNamed(AppRoutes.supervisorOrderdetails,
+      onTap: () async {
+        // Navigate to details and wait for return
+        await Get.toNamed(AppRoutes.supervisorOrderdetails,
             arguments: {'id': order.id});
+        controller.fetchOrders(); // Re-fetch after returning
       },
       child: Card(
         margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -95,7 +98,8 @@ class _SupervisorOrderListScreenState extends State<SupervisorOrderListScreen> {
                     ),
                     SizedBox(height: 4),
                     Text("Date: ${order.date}",
-                        style: TextStyle(fontSize: 14, color: Colors.grey[700])),
+                        style:
+                            TextStyle(fontSize: 14, color: Colors.grey[700])),
                     Text(
                       "Status: ${order.status}",
                       style: TextStyle(

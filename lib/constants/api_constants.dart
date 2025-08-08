@@ -18,7 +18,7 @@ class ApiConstants {
   static const String supervisorsendotpUrl = "$baseUrl/employee-login";
   static const String supervisorprofileUrl = "$baseUrl/employee/profile";
   static const String supervisororderUrl = "$baseUrl/employee/order";
-  static const String findorderdetailsUrl = "$baseUrl/employee/order/{orderId}";
+  static const String orderdetailsUrl = "$baseUrl/employee/order";
   static const String updateorderdetailsUrl =
       "$baseUrl/employee/order/update/{orderId}";
   static const String completeorderurl =
@@ -30,7 +30,7 @@ class ApiConstants {
   static const String driverlist = "$baseUrl/employee/get-driver";
   static const String vehiclelsit = "$baseUrl/employee/get-vehicle";
   // static String updateCategoryUrl(String categoryId) => "$baseUrl/user/category/$categoryId";
-
+// static const String orderdetail = "$baseUrl/employee/order";
   // vehical
   static const String vehicalrUrl =
       "$baseUrl/employee/vehicle/onboarding/{orderId}";
