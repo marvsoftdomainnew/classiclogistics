@@ -133,46 +133,6 @@ class _ProfilePageState extends State<ProfilePage> {
       }),
     );
   }
-
-  // Widget _buildImageCard({
-  //   required String label,
-  //   required String? imageUrl,
-  // }) {
-  //   return Card(
-  //     margin: EdgeInsets.symmetric(vertical: 8),
-  //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-  //     child: Padding(
-  //       padding: const EdgeInsets.all(12.0),
-  //       child: Row(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         children: [
-  //           Icon(Icons.image, size: 28, color: Colors.blueAccent),
-  //           SizedBox(width: 16),
-  //           Expanded(
-  //             child: Column(
-  //               crossAxisAlignment: CrossAxisAlignment.start,
-  //               children: [
-  //                 Text(label,
-  //                     style: TextStyle(
-  //                         fontWeight: FontWeight.bold,
-  //                         fontSize: 14,
-  //                         color: Colors.grey[700])),
-  //                 SizedBox(height: 6),
-  //                 imageUrl != null && imageUrl.isNotEmpty
-  //                     ? Image.network(
-  //                         'https://classictrans.in/storage/$imageUrl',
-  //                         height: 100)
-  //                     : Text('No image uploaded',
-  //                         style: TextStyle(color: Colors.grey)),
-  //               ],
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
-
   Widget _buildProfileHeader(profile) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,

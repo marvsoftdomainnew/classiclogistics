@@ -2,21 +2,21 @@ class OrderDetailResponse {
   final bool status;
   final int statusCode;
   final String message;
-  final OrderData data;
+  final OrderData? data; // nullable
 
   OrderDetailResponse({
     required this.status,
     required this.statusCode,
     required this.message,
-    required this.data,
+    this.data,
   });
 
   factory OrderDetailResponse.fromJson(Map<String, dynamic> json) {
     return OrderDetailResponse(
-      status: json['status'],
-      statusCode: json['statusCode'],
-      message: json['message'],
-      data: OrderData.fromJson(json['data']),
+      status: json['status'] ?? false,
+      statusCode: json['statusCode'] ?? 0,
+      message: json['message'] ?? '',
+      data: json['data'] != null ? OrderData.fromJson(json['data']) : null,
     );
   }
 }
@@ -36,7 +36,7 @@ class OrderData {
   final String createdAt;
   final String updatedAt;
   final List<VehicleOnboarding> vehicleOnboarding;
-  final Vendor vendor;
+  final Vendor? vendor;
 
   OrderData({
     required this.id,
@@ -53,28 +53,29 @@ class OrderData {
     required this.createdAt,
     required this.updatedAt,
     required this.vehicleOnboarding,
-    required this.vendor,
+    this.vendor,
   });
 
   factory OrderData.fromJson(Map<String, dynamic> json) {
     return OrderData(
-      id: json['id'],
-      orderNo: json['orderNo'],
-      vendorId: json['vendorId'],
-      employeeId: json['employeeId'],
-      date: json['date'],
-      source: json['source'],
-      destination: json['destination'],
-      distance: json['distance'],
-      cost: json['cost'],
-      advanceAmount: json['advanceAmount'],
-      status: json['status'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-      vehicleOnboarding: (json['vehicle_onboarding'] as List)
-          .map((e) => VehicleOnboarding.fromJson(e))
-          .toList(),
-      vendor: Vendor.fromJson(json['vendor']),
+      id: json['id'] ?? '',
+      orderNo: json['orderNo'] ?? '',
+      vendorId: json['vendorId'] ?? '',
+      employeeId: json['employeeId'] ?? '',
+      date: json['date'] ?? '',
+      source: json['source'] ?? '',
+      destination: json['destination'] ?? '',
+      distance: json['distance']?.toString() ?? '0',
+      cost: json['cost']?.toString() ?? '0',
+      advanceAmount: json['advanceAmount']?.toString() ?? '0',
+      status: json['status'] ?? '',
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
+      vehicleOnboarding: (json['vehicle_onboarding'] as List<dynamic>?)
+              ?.map((e) => VehicleOnboarding.fromJson(e))
+              .toList() ??
+          [],
+      vendor: json['vendor'] != null ? Vendor.fromJson(json['vendor']) : null,
     );
   }
 }
@@ -133,52 +134,52 @@ class VehicleOnboarding {
 }
 
 class Driver {
-  final String id;
-  final String name;
-  final String dob;
-  final String gender;
-  final String mobile;
-  final String email;
+  final String? id;
+  final String? name;
+  final String? dob;
+  final String? gender;
+  final String? mobile;
+  final String? email;
   final String? licenseNo;
-  final String licenseExpiryDate;
-  final String bankName;
-  final String accountNo;
-  final String ifsc;
-  final int stateId;
-  final int cityId;
-  final String pincode;
-  final String address;
-  final String image;
-  final String adharImage;
-  final String licenseImage;
-  final String bankImage;
-  final String status;
-  final String createdAt;
-  final String updatedAt;
+  final String? licenseExpiryDate;
+  final String? bankName;
+  final String? accountNo;
+  final String? ifsc;
+  final int? stateId;
+  final int? cityId;
+  final String? pincode;
+  final String? address;
+  final String? image;
+  final String? adharImage;
+  final String? licenseImage;
+  final String? bankImage;
+  final String? status;
+  final String? createdAt;
+  final String? updatedAt;
 
   Driver({
-    required this.id,
-    required this.name,
-    required this.dob,
-    required this.gender,
-    required this.mobile,
-    required this.email,
-    required this.licenseNo,
-    required this.licenseExpiryDate,
-    required this.bankName,
-    required this.accountNo,
-    required this.ifsc,
-    required this.stateId,
-    required this.cityId,
-    required this.pincode,
-    required this.address,
-    required this.image,
-    required this.adharImage,
-    required this.licenseImage,
-    required this.bankImage,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
+    this.id,
+    this.name,
+    this.dob,
+    this.gender,
+    this.mobile,
+    this.email,
+    this.licenseNo,
+    this.licenseExpiryDate,
+    this.bankName,
+    this.accountNo,
+    this.ifsc,
+    this.stateId,
+    this.cityId,
+    this.pincode,
+    this.address,
+    this.image,
+    this.adharImage,
+    this.licenseImage,
+    this.bankImage,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Driver.fromJson(Map<String, dynamic> json) {
@@ -210,42 +211,42 @@ class Driver {
 }
 
 class Vendor {
-  final String id;
-  final String legalName;
-  final String tradeName;
-  final String contactPerson;
-  final String mobile;
-  final String email;
-  final String panNo;
-  final String gst;
-  final String state;
-  final String city;
-  final String pincode;
-  final String address;
-  final String gstCertificate;
-  final String agreement;
-  final String status;
-  final String createdAt;
-  final String updatedAt;
+  final String? id;
+  final String? legalName;
+  final String? tradeName;
+  final String? contactPerson;
+  final String? mobile;
+  final String? email;
+  final String? panNo;
+  final String? gst;
+  final String? state;
+  final String? city;
+  final String? pincode;
+  final String? address;
+  final String? gstCertificate;
+  final String? agreement;
+  final String? status;
+  final String? createdAt;
+  final String? updatedAt;
 
   Vendor({
-    required this.id,
-    required this.legalName,
-    required this.tradeName,
-    required this.contactPerson,
-    required this.mobile,
-    required this.email,
-    required this.panNo,
-    required this.gst,
-    required this.state,
-    required this.city,
-    required this.pincode,
-    required this.address,
-    required this.gstCertificate,
-    required this.agreement,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
+    this.id,
+    this.legalName,
+    this.tradeName,
+    this.contactPerson,
+    this.mobile,
+    this.email,
+    this.panNo,
+    this.gst,
+    this.state,
+    this.city,
+    this.pincode,
+    this.address,
+    this.gstCertificate,
+    this.agreement,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Vendor.fromJson(Map<String, dynamic> json) {

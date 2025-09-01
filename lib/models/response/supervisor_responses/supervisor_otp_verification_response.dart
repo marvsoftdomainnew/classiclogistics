@@ -66,11 +66,11 @@ class UserData {
   final int cityId;
   final String pincode;
   final String address;
-  final String? password;
-  final String image;
-  final String adharImage;
-  final String panImage;
-  final String bankImage;
+  final String? password;       // already nullable
+  final String? image;          // make nullable
+  final String? adharImage;     // make nullable
+  final String? panImage;       // make nullable
+  final String? bankImage;      // make nullable
   final String status;
   final String createdAt;
   final String updatedAt;
@@ -92,10 +92,10 @@ class UserData {
     required this.pincode,
     required this.address,
     this.password,
-    required this.image,
-    required this.adharImage,
-    required this.panImage,
-    required this.bankImage,
+    this.image,
+    this.adharImage,
+    this.panImage,
+    this.bankImage,
     required this.status,
     required this.createdAt,
     required this.updatedAt,
@@ -119,10 +119,10 @@ class UserData {
       pincode: json['pincode'],
       address: json['address'],
       password: json['password'],
-      image: json['image'],
-      adharImage: json['adharImage'],
-      panImage: json['panImage'],
-      bankImage: json['bankImage'],
+      image: json['image'],       // nullable
+      adharImage: json['adharImage'], // nullable
+      panImage: json['panImage'],     // nullable
+      bankImage: json['bankImage'],   // nullable
       status: json['status'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],

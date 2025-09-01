@@ -34,23 +34,30 @@ class TripDetailsScreen extends StatelessWidget {
                 children: [
                   _sectionTitle("📦 Order Details"),
                   _infoCard([
-                    _infoRow(Icons.description, "Order Date", trip.order?.date ?? "N/A"),
+                    _infoRow(Icons.description, "Order Date",
+                        trip.order?.date ?? "N/A"),
                     _infoRow(Icons.location_on, "From → To",
                         "${trip.order?.source} → ${trip.order?.destination}"),
+                    _infoRow(Icons.route, "Distance: ", "${trip.order?.distance} KM" ?? "N/A")
                   ]),
-
                   const SizedBox(height: 20),
                   _sectionTitle("📌 Status"),
                   _infoCard([
-                    _infoRow(Icons.info_outline, "Status", trip.order!.status,
-                        color: _getStatusColor(trip.order!.status)),
+                    _infoRow(
+                      Icons.info_outline,
+                      "Status",
+                      trip.order?.status ?? "N/A", // fallback for nullable
+                      color:
+                          _getStatusColor(trip.order?.status), // nullable safe
+                    ),
                   ]),
-
                   const SizedBox(height: 20),
                   _sectionTitle("👨‍✈️ Driver Details"),
                   _infoCard([
-                    _infoRow(Icons.person, "Driver Name", trip.driver?.name ?? "N/A"),
-                    _infoRow(Icons.phone, "Contact", trip.driver?.mobile ?? "N/A"),
+                    _infoRow(Icons.person, "Driver Name",
+                        trip.driver?.name ?? "N/A"),
+                    _infoRow(
+                        Icons.phone, "Contact", trip.driver?.mobile ?? "N/A"),
                     _infoRow(Icons.email, "Email", trip.driver?.email ?? "N/A"),
                   ]),
                 ],
@@ -80,8 +87,7 @@ class TripDetailsScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: const [
-          BoxShadow(
-              color: Colors.black12, blurRadius: 6, offset: Offset(0, 2))
+          BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 2))
         ],
       ),
       child: Column(children: children),
@@ -122,8 +128,9 @@ class TripDetailsScreen extends StatelessWidget {
     );
   }
 
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
+  Color _getStatusColor(String? status) {
+    switch (status?.toLowerCase() ?? '') {
+      // handle null safely
       case 'completed':
         return Colors.green;
       case 'onboarded':

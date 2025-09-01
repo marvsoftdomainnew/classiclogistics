@@ -83,7 +83,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
   Widget _buildWelcomeText() {
     return const Text(
       'Welcome Back!',
-      style: TextStyle(color: AppColors.white, fontSize: 32, fontWeight: FontWeight.bold),
+      style: TextStyle(
+          color: AppColors.white, fontSize: 32, fontWeight: FontWeight.bold),
       textAlign: TextAlign.center,
     );
   }
@@ -112,7 +113,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       ),
     );
   }
@@ -140,7 +142,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Failed to send OTP. Please try again.")),
+            const SnackBar(
+                content: Text("Failed to send OTP. Please try again.")),
           );
         }
       },
@@ -152,7 +155,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
       ),
       child: const Text(
         'Send OTP',
-        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+        style: TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -190,12 +194,19 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))],
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
+          ],
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 30, color: Colors.white),
           const SizedBox(height: 10),
-          Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 16)),
+          Text(label,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16)),
         ]),
       ),
     );
@@ -204,7 +215,10 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
   Widget _buildTermsAndConditions() {
     return Text(
       'By continuing, you agree to our Terms and Conditions',
-      style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7), fontStyle: FontStyle.italic),
+      style: TextStyle(
+          fontSize: 12,
+          color: Colors.white.withOpacity(0.7),
+          fontStyle: FontStyle.italic),
       textAlign: TextAlign.center,
     );
   }

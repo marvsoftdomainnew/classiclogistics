@@ -54,82 +54,84 @@ class _TripListScreenState extends State<TripListScreen> {
         ));
   }
 
-  Widget _buildTripCard(TripData trip) {
-    return InkWell(
-      onTap: () {
-        Get.toNamed(AppRoutes.tripdetails, arguments: {'id': trip.id});
-      },
-      child: Card(
-        margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        elevation: 1,
-        child: Padding(
-          padding: EdgeInsets.all(12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Color(0xFF2D3C63).withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                padding: EdgeInsets.all(10),
-                child: Icon(Icons.local_gas_station,
-                    color: Color(0xFF2D3C63), size: 28),
+Widget _buildTripCard(TripData trip) {
+  final order = trip.order; // local variable
+  return InkWell(
+    onTap: () {
+      Get.toNamed(AppRoutes.tripdetails, arguments: {'id': trip.id});
+    },
+    child: Card(
+      margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      elevation: 1,
+      child: Padding(
+        padding: EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Color(0xFF2D3C63).withOpacity(0.1),
+                shape: BoxShape.circle,
               ),
-              SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "${trip.order?.source} to ${trip.order?.destination}",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF2D3C63),
-                      ),
+              padding: EdgeInsets.all(10),
+              child: Icon(Icons.local_gas_station,
+                  color: Color(0xFF2D3C63), size: 28),
+            ),
+            SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "${order?.source ?? 'N/A'} to ${order?.destination ?? 'N/A'}",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF2D3C63),
                     ),
-                    SizedBox(height: 4),
-                    // 🛠️ Fix this line (was using static `Order.date`)
-                    Text("Date: ${trip.order?.date ?? 'N/A'}",
-                        style:
-                            TextStyle(fontSize: 14, color: Colors.grey[700])),
-                    Text(
-                      "Status: ${trip.order?.status}",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: _getStatusColor(trip.order!.status),
-                        fontWeight: FontWeight.w500,
-                      ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    "Date: ${order?.date ?? 'N/A'}",
+                    style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+                  ),
+                  Text(
+                    "Status: ${order?.status ?? 'N/A'}",
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: _getStatusColor(order?.status),
+                      fontWeight: FontWeight.w500,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 19.0),
-                child: Icon(Icons.arrow_forward_ios,
-                    color: AppColors.appbarcolor, size: 18),
-              ),
-            ],
-          ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 19.0),
+              child: Icon(Icons.arrow_forward_ios,
+                  color: AppColors.appbarcolor, size: 18),
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'completed':
-        return Colors.green;
-      case 'onboarded':
-        return Colors.orange;
-      case 'scheduled':
-        return Colors.blue;
-      case 'cancelled':
-        return Colors.red;
-      default:
-        return Colors.grey;
-    }
+Color _getStatusColor(String? status) {
+  switch (status?.toLowerCase() ?? '') {
+    case 'completed':
+      return Colors.green;
+    case 'onboarded':
+      return Colors.orange;
+    case 'scheduled':
+      return Colors.blue;
+    case 'cancelled':
+      return Colors.red;
+    default:
+      return Colors.grey;
   }
+}
+
 }
