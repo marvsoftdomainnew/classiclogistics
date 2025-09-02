@@ -45,7 +45,7 @@ class _SuperVisorOrderDetailsScreenState
           if (detailController.isLoading.value) {
             return Center(child: CircularProgressIndicator());
           }
-        
+
           if (detailController.errorMessage.isNotEmpty) {
             return Center(
               child: Text(
@@ -54,7 +54,7 @@ class _SuperVisorOrderDetailsScreenState
               ),
             );
           }
-        
+
           final OrderData? order = detailController.orderDetail.value?.data;
           if (order == null) {
             return Center(
@@ -64,7 +64,7 @@ class _SuperVisorOrderDetailsScreenState
               ),
             );
           }
-        
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -89,7 +89,8 @@ class _SuperVisorOrderDetailsScreenState
                 if (order.vendor != null)
                   _infoCard("Vendor Info", [
                     _infoRow("Name", order.vendor?.legalName ?? "N/A"),
-                    _infoRow("Contact Person", order.vendor?.contactPerson ?? "N/A"),
+                    _infoRow(
+                        "Contact Person", order.vendor?.contactPerson ?? "N/A"),
                     _infoRow("Mobile", order.vendor?.mobile ?? "N/A"),
                     _infoRow("Email", order.vendor?.email ?? "N/A"),
                     _infoRow("GST", order.vendor?.gst ?? "N/A"),
@@ -102,7 +103,8 @@ class _SuperVisorOrderDetailsScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _infoRow("Driver Name", v.driverName ?? "N/A"),
-                            _infoRow("Driver Mobile", v.driver?.mobile ?? "N/A"),
+                            _infoRow(
+                                "Driver Mobile", v.driver?.mobile ?? "N/A"),
                             _infoRow("Vehicle No", v.vehicleNo ?? "N/A"),
                             // _infoRow("Fuel Provided", v.givenFuel ?? "N/A"),
                             // Divider(),
@@ -137,49 +139,49 @@ class _SuperVisorOrderDetailsScreenState
     );
   }
 
-Widget _headerSection(OrderData order) {
-  if (order == null) return SizedBox();
+  Widget _headerSection(OrderData? order) {
+    if (order == null) return SizedBox();
 
-  return Card(
-    elevation: 3,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-    shadowColor: Colors.black26,
-    child: Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            "Assigned Order Summary",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          ),
-          ElevatedButton.icon(
-            onPressed: () {
-              if (order != null) {  // Null check
-                Get.to(() => SupervisorCreateOrder(
-                    isEditMode: true,
-                    //  existingOrder: order
-                     ));
-              }
-            },
-            icon: Icon(Icons.edit, size: 18),
-            label: Text("Edit"),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.appbarcolor,
-              foregroundColor: Colors.white,
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(25),
-              ),
-              textStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+    return Card(
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      shadowColor: Colors.black26,
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Assigned Order Summary",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
-          )
-        ],
+            ElevatedButton.icon(
+              onPressed: () {
+                if (order != null) {
+                  // Null check
+                  Get.to(() => SupervisorCreateOrder(
+                      isEditMode: true,
+                      //  existingOrder: order
+                       ));
+                }
+              },
+              icon: Icon(Icons.edit, size: 18),
+              label: Text("Edit"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.appbarcolor,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                textStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+              ),
+            )
+          ],
+        ),
       ),
-    ),
-  );
-}
-
+    );
+  }
 
   Widget _infoCard(String title, List<Widget> children) {
     return Card(
