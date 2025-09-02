@@ -137,7 +137,7 @@ class _SuperVisorOrderDetailsScreenState
     );
   }
 
-Widget _headerSection(OrderData? order) {
+Widget _headerSection(OrderData order) {
   if (order == null) return SizedBox();
 
   return Card(
