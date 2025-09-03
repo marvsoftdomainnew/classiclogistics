@@ -38,8 +38,8 @@ android {
         applicationId = "com.marv.classiclogistics"
         minSdk = flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
-        versionCode 5
-        versionName "1.0.0"
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
     }
 
     signingConfigs {
@@ -65,4 +65,11 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // You may have other dependencies here.
+    // Make sure you have the following line to include Material Components.
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation "com.google.android.material:material:1.11.0"
 }
