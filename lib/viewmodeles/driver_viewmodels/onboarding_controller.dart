@@ -10,7 +10,7 @@ class OnboardingController extends GetxController {
 
   final onboardingData = [
     {
-      "image": "lib/assets/images/1.png",
+      "image": "lib/assets/onboarding 1.jpg",
       "title": "Welcome to Our App",
       "description": "Experience the best way to stay connected."
     },

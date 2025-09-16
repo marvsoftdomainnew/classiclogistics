@@ -12,8 +12,8 @@ import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:classic_logistics/driver_view/driver_auth/driver_login_screen.dart';
 import 'package:classic_logistics/driver_view/driver_dashboard/driver_home_screen.dart';
 import 'package:classic_logistics/driver_view/driver_dashboard/driver_dashboard_screen.dart';
-import 'package:classic_logistics/driver_view/onboarding/onboarding_screen.dart';
-import 'package:classic_logistics/driver_view/splashscreen.dart';
+import 'package:classic_logistics/onboarding%20and%20splash/onboarding_screen.dart';
+import 'package:classic_logistics/onboarding%20and%20splash/splashscreen.dart';
 
 class AppRoutes {
   static const driverLogin = '/driverLogin';
