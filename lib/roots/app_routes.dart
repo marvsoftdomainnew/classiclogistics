@@ -1,9 +1,6 @@
 import 'package:classic_logistics/driver_view/driver_trips/driver_trip_list.dart';
-import 'package:classic_logistics/profileuser/accountpage.dart';
-import 'package:classic_logistics/profileuser/editprofilepage.dart';
-import 'package:classic_logistics/profileuser/privacypolicypage.dart';
+import 'package:classic_logistics/privacypolicypage.dart';
 import 'package:classic_logistics/driver_view/driver_trips/trip_details_page.dart';
-import 'package:classic_logistics/supervisor/supervisor_auth/Supervisor_otp_verification.dart';
 import 'package:classic_logistics/supervisor/supervisor_auth/supervisor_login_screen.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/super_visor_orderdetails_screen.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/supervisor_create_order.dart';
@@ -30,7 +27,6 @@ class AppRoutes {
   static const drivereditprofile = '/driverssseditprofile';
   static const trips = '/trips';
   static const driverfeedback = '/feedback';
-  static const driveraccount = '/accountpage';
   static const privacypolicy = '/privecypolicy';
   static const appversion = '/appversion';
   static const helpandsupport = '/helpandsupport';
@@ -64,24 +60,14 @@ class AppRoutes {
       _buildPage(name: driverDashboard, page: () => DriverDashboardScreen()),
       _buildPage(name: onboarding, page: () => OnboardingScreen()),
       _buildPage(name: tripdetails, page: () => TripDetailsScreen()),
-      _buildPage(name: drivereditprofile, page: () => EditProfilePage()),
-      // _buildPage(name: driverfeedback, page: () => FeedbackPage()),
-      _buildPage(name: driveraccount, page: () => BankAccountPage()),
       _buildPage(name: privacypolicy, page: () => PrivacyPolicyPage()),
-            // _buildPage(name: supervisorDashboard, page: () => SupervisorDashboardRedesigned()),
-
       _buildPage(name: supervisorDashboard, page: () => SupervisorDashboard()),
       _buildPage(name: supervisorlogin, page: () => SupervisorLoginScreen()),
       _buildPage(name: supervisorCreateOrders, page: () => SupervisorCreateOrder()),
-      _buildPage(
-          name: supervisorOrderlist, page: () => SupervisorOrderListScreen()),
-      _buildPage(
-          name: supervisorOrderdetails,
-          page: () => SuperVisorOrderDetailsScreen()),
-          _buildPage(name: supervisorUpdateOrders, page: () => UpdateOrderScreen()),
-
+      _buildPage(name: supervisorOrderlist, page: () => SupervisorOrderListScreen()),
+      _buildPage(name: supervisorOrderdetails, page: () => SuperVisorOrderDetailsScreen()),
+      _buildPage(name: supervisorUpdateOrders, page: () => UpdateOrderScreen()),
       _buildPage(name: trips, page: () => TripListScreen()),
-      // _buildPage(name: helpandsupport, page: () => HelpAndSupportPage()),
     ];
   }
 }

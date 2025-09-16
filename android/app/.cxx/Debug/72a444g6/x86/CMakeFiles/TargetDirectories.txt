@@ -1,2 +1,0 @@
-D:/Aakash Dev/classic-logistics/android/app/.cxx/Debug/72a444g6/x86/CMakeFiles/edit_cache.dir
-D:/Aakash Dev/classic-logistics/android/app/.cxx/Debug/72a444g6/x86/CMakeFiles/rebuild_cache.dir

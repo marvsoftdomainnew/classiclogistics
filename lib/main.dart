@@ -10,23 +10,6 @@ void main() async {
   runApp(MyApp());
 }
 
-// void main() async {
-//   WidgetsFlutterBinding.ensureInitialized();
-//   final prefs = await SharedPreferences.getInstance();
-//   final token = prefs.getString('auth_token');
-//   final seen = prefs.getBool('onboarding_seen') ?? false;
-
-//   String initialRoute;
-//   if (token != null && token.isNotEmpty) {
-//     initialRoute = AppRoutes.driverDashboard;
-//   } else if (seen) {
-//     initialRoute = AppRoutes.driverLogin;
-//   } else {
-//     initialRoute = AppRoutes.onboarding;
-//   }
-
-//   runApp(MyApp(initialRoute));
-// }
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -44,19 +27,6 @@ class MyApp extends StatelessWidget {
               fontFamily: 'Poppins',
             ),
       ),
-      // darkTheme: ThemeData.dark().copyWith(
-      //   primaryColor: DarkColors.primaryColor,
-      //   scaffoldBackgroundColor: DarkColors.black,
-      //   colorScheme: const ColorScheme.dark(
-      //     primary: DarkColors.primaryColor,
-      //     secondary: DarkColors.secondaryColor,
-      //   ),a
-      //   textTheme: const TextTheme(
-      //     bodyLarge: TextStyle(color: DarkColors.textBlack),
-      //     bodyMedium: TextStyle(color: DarkColors.textBlack),
-      //   ),
-      // ),
-      // themeMode: currentTheme,
       initialRoute: AppRoutes.splash,
       getPages: AppRoutes.getRoutes(),
     );

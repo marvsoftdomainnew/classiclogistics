@@ -1,2 +1,0 @@
-D:/Aakash Dev/logistic all pannel/android/app/.cxx/RelWithDebInfo/6k5l2g1h/x86/CMakeFiles/edit_cache.dir
-D:/Aakash Dev/logistic all pannel/android/app/.cxx/RelWithDebInfo/6k5l2g1h/x86/CMakeFiles/rebuild_cache.dir
