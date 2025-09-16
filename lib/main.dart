@@ -1,24 +1,34 @@
-// main.dart
+import 'package:classic_logistics/roots/app_routes.dart';
 import 'package:flutter/material.dart';
-import 'authorization/splashscreen.dart';
+import 'package:get/get.dart';
+// import 'package:get_storage/get_storage.dart';
+import 'constants/app_colors.dart';
+import 'constants/app_strings.dart';
 
-
-
-
-
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashScreen()
+      title: AppStrings.appName,
+      theme: ThemeData.light().copyWith(
+        primaryColor: AppColors.primary,
+        scaffoldBackgroundColor: AppColors.white,
+        colorScheme: const ColorScheme.light(
+          primary: AppColors.primary,
+          secondary: AppColors.secondary,
+        ),
+        textTheme: ThemeData.light().textTheme.apply(
+              fontFamily: 'Poppins',
+            ),
+      ),
+      initialRoute: AppRoutes.splash,
+      getPages: AppRoutes.getRoutes(),
     );
   }
 }
-
-
-
