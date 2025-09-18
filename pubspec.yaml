@@ -35,7 +35,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-
+  in_app_update: ^4.2.5
   pinput: ^5.0.0
   fluttertoast: ^8.2.10
   shared_preferences: ^2.3.5
@@ -82,7 +82,6 @@ flutter:
   assets:
     - lib/assets/images/
     - lib/assets/
-    - lib/assets/gifs/
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 

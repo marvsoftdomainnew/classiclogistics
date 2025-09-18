@@ -4,7 +4,6 @@ import 'package:classic_logistics/functions/driver_functions/driver_login_functi
 import 'package:classic_logistics/viewmodeles/driver_viewmodels/send_otp_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 class DriverLoginScreen extends StatefulWidget {

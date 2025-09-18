@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:classic_logistics/constants/app_colors.dart';
+import '../../viewmodeles/update_manager.dart';
 import 'driver_home_screen.dart';
 
 class DriverDashboardScreen extends StatefulWidget {
@@ -14,6 +15,13 @@ class DriverDashboardScreen extends StatefulWidget {
 class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
   int _selectedIndex = 0;
   DateTime? _lastBackPressed;
+  @override
+  void initState() {
+    super.initState();
+
+    // 👇 In-App Update call
+    Future.microtask(() => UpdateManager.checkForUpdate(context));
+  }
 
   final List<Widget> _widgetOptions = <Widget>[
     DriverHomeScreen(),

@@ -22,9 +22,9 @@ class DriverListController extends GetxController {
       final response = await _repo.fetchDriver();
 
       print("Status: ${response.status}");
-      print("Data Length: ${response.data?.length ?? 0}");
+      print("Data Length: ${response.data.length ?? 0}");
 
-      if (response.status?.toLowerCase() == "success") {
+      if (response.status.toLowerCase() == "success") {
         if (response.data != null && response.data!.isNotEmpty) {
           Driver.value = response.data!;
         } else {

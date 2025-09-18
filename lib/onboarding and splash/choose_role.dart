@@ -120,8 +120,8 @@ class _RoleScreenState extends State<RoleScreen> with TickerProviderStateMixin {
       child: Hero(
         tag: "app_logo",
         child: Container(
-          width: 140,
-          height: 140,
+          width: 150,
+          height: 150,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Colors.white,

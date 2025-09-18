@@ -263,7 +263,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         child: Center(
           child: Text(
-            isLastPage ? "Get Started" : "Continue",
+            isLastPage ? "Get Started" : "Next",
             style: TextStyle(
               fontSize: width * 0.045,
               fontWeight: FontWeight.w700,

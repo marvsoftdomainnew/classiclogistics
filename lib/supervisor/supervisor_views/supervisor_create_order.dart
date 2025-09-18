@@ -264,7 +264,7 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                     final items =
                         driverListController.Driver.map((e) => DropdownItem(
                               key: e.id.toString(),
-                              value: e.name ?? 'Unknown',
+                              value: e.name,
                             )).toList();
                     return CustomDropdown(
                       label: 'Driver *',
@@ -289,7 +289,7 @@ class _CreateOrderScreenState extends State<SupervisorCreateOrder> {
                     final items = vehicleListController.vehicle
                         .map((e) => DropdownItem(
                               key: e.id.toString(),
-                              value: e.vehicleName ?? 'Unknown',
+                              value: e.vehicleName,
                             ))
                         .toList();
                     return CustomDropdown(

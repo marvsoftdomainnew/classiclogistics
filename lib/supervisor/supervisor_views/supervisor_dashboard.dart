@@ -12,6 +12,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:classic_logistics/supervisor/supervisor_views/supervisor_vendorlist.dart';
 
+import '../../viewmodeles/update_manager.dart';
+
 class SupervisorDashboard extends StatefulWidget {
   @override
   State<SupervisorDashboard> createState() => _SupervisorDashboardState();
@@ -37,6 +39,7 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
     ));
 
     _loadSupervisorName();
+    Future.microtask(() => UpdateManager.checkForUpdate(context));
   }
 
   Future<void> _loadSupervisorName() async {
@@ -168,8 +171,8 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  padding: EdgeInsets.only(
-                      top: 30, left: 20, right: 20, bottom: 10),
+                  padding:
+                      EdgeInsets.only(top: 30, left: 20, right: 20, bottom: 10),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius:
@@ -265,8 +268,7 @@ class _SupervisorDashboardState extends State<SupervisorDashboard> {
     );
   }
 
-  Widget _buildStatsCard(
-      String title, int count, IconData icon, Color color) {
+  Widget _buildStatsCard(String title, int count, IconData icon, Color color) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 8.0),
       child: Column(
