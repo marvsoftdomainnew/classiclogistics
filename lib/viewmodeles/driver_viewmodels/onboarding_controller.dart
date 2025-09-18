@@ -10,17 +10,18 @@ class OnboardingController extends GetxController {
 
   final onboardingData = [
     {
-      "image": "lib/assets/onboarding 1.jpg",
+      "image": "lib/assets/images/clt-01.png",
       "title": "Welcome to Our App",
       "description": "Experience the best way to stay connected."
     },
     {
-      "image": "lib/assets/images/2.png",
+      "image": "lib/assets/images/clt-02.png",
       "title": "Seamless Connectivity",
-      "description": "Stay connected with your drivers, fleet, and customers in real-time for smooth logistics operations."
+      "description":
+          "Stay connected with your drivers, fleet, and customers in real-time for smooth logistics operations."
     },
     {
-      "image": "lib/assets/images/4.png",
+      "image": "lib/assets/images/clt-03.png",
       "title": "Start Your Journey",
       "description": "Let's get started and explore amazing features."
     },
@@ -33,7 +34,7 @@ class OnboardingController extends GetxController {
   void skip() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('onboarding_seen', true);
-    Get.offAndToNamed(AppRoutes.driverLogin);
+    Get.offAndToNamed(AppRoutes.roleScreeen);
   }
 
   void next() {

@@ -15,6 +15,8 @@ import 'package:classic_logistics/driver_view/driver_dashboard/driver_dashboard_
 import 'package:classic_logistics/onboarding%20and%20splash/onboarding_screen.dart';
 import 'package:classic_logistics/onboarding%20and%20splash/splashscreen.dart';
 
+import '../onboarding and splash/choose_role.dart';
+
 class AppRoutes {
   static const driverLogin = '/driverLogin';
   static const otpVerification = '/otpVerification';
@@ -23,6 +25,7 @@ class AppRoutes {
   static const driverDashboard = '/driverDashboard';
   static const driverHome = '/driverHome';
   static const onboarding = '/onboarding';
+  static const roleScreeen = '/roleScreeen';
   static const tripdetails = '/tripdetails';
   static const drivereditprofile = '/driverssseditprofile';
   static const trips = '/trips';
@@ -58,14 +61,19 @@ class AppRoutes {
       _buildPage(name: splash, page: () => SplashScreen()),
       _buildPage(name: driverHome, page: () => DriverHomeScreen()),
       _buildPage(name: driverDashboard, page: () => DriverDashboardScreen()),
+      _buildPage(name: roleScreeen, page: () => RoleScreen()),
       _buildPage(name: onboarding, page: () => OnboardingScreen()),
       _buildPage(name: tripdetails, page: () => TripDetailsScreen()),
       _buildPage(name: privacypolicy, page: () => PrivacyPolicyPage()),
       _buildPage(name: supervisorDashboard, page: () => SupervisorDashboard()),
       _buildPage(name: supervisorlogin, page: () => SupervisorLoginScreen()),
-      _buildPage(name: supervisorCreateOrders, page: () => SupervisorCreateOrder()),
-      _buildPage(name: supervisorOrderlist, page: () => SupervisorOrderListScreen()),
-      _buildPage(name: supervisorOrderdetails, page: () => SuperVisorOrderDetailsScreen()),
+      _buildPage(
+          name: supervisorCreateOrders, page: () => SupervisorCreateOrder()),
+      _buildPage(
+          name: supervisorOrderlist, page: () => SupervisorOrderListScreen()),
+      _buildPage(
+          name: supervisorOrderdetails,
+          page: () => SuperVisorOrderDetailsScreen()),
       _buildPage(name: supervisorUpdateOrders, page: () => UpdateOrderScreen()),
       _buildPage(name: trips, page: () => TripListScreen()),
     ];

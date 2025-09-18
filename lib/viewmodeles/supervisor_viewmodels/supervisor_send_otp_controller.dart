@@ -17,14 +17,6 @@ class SupervisorSendOtpController extends GetxController {
     try {
       final request = SupervisorSendOtpRequest(mobile: mobile);
       final SupervisorSendOtpResponse response = await _repository.sendOtp(request);
-
-      if (response.status == true) {
-        SnackbarUtil.showSuccess("OTP Sent", response.message);
-        // Optionally navigate to OTP screen:
-        // Get.toNamed(AppRoutes.otpScreen, arguments: mobile);
-      } else {
-        SnackbarUtil.showError("Failed", response.message);
-      }
     } on DioError catch (dioError) {
       String message = "Something went wrong";
 
@@ -36,7 +28,6 @@ class SupervisorSendOtpController extends GetxController {
       }
 
       errorMessage.value = message;
-      SnackbarUtil.showError("Error", message);
     } catch (e) {
       errorMessage.value = "Unexpected error occurred";
       SnackbarUtil.showError("Error", errorMessage.value);

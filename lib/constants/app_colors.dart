@@ -4,10 +4,12 @@ class AppColors {
   // Common Colors
   static const Color primary = Color(0xFF546ca1);
   static const Color darkPrimary = Color(0xFF495a84);
-  static const Color secondary = Color(0xFF7293bf);
   static const Color lightPrimary = Color(0xFFd2deeb);
   static const Color lighterPrimary = Color(0xFFe5ecf4);
   static const Color lightestPrimary = Color(0xFFf4f7fa);
+  static const Color secondary = Color(0xFF7293bf);
+  static const Color lightSecondary = Color(0xFFa3bce3);
+
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   static const Color appbarcolor = Color(0xFF2D3C63);

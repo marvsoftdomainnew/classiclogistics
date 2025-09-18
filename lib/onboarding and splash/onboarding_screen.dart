@@ -11,82 +11,170 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  final PageController _pageController = PageController();
+  late PageController _pageController;
   int _currentPage = 0;
-
   final OnboardingController controller = Get.put(OnboardingController());
 
- Widget _buildCarousel() {
-  return Stack(
-    children: [
-      // Image carousel
-      PageView.builder(
-        controller: _pageController,
-        itemCount: controller.onboardingData.length,
-        onPageChanged: (index) {
-          setState(() => _currentPage = index);
-        },
-        itemBuilder: (context, index) {
-          return Image.asset(
-            controller.onboardingData[index]["image"]!,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-          );
-        },
-      ),
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
 
-      // Skip button on top-right of the image
-      SafeArea(
-        child: Align(
-          alignment: Alignment.topRight,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 12, right: 16),
-            child: _currentPage == controller.onboardingData.length - 1
-                ? const SizedBox.shrink()
-                : ElevatedButton(
-                    onPressed: controller.skip,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.appbarcolor,
-                      foregroundColor: AppColors.white,
-                      elevation: 3,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      minimumSize: Size(0, 30)
-                    ),
-                    child: Text(
-                      "Skip",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onPageChanged(int index) {
+    setState(() => _currentPage = index);
+  }
+
+  void _nextPage() {
+    if (_currentPage < controller.onboardingData.length - 1) {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      controller.skip();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final isTablet = size.width > 600;
+    final isLandscape = size.width > size.height;
+
+    return Scaffold(
+      body: SafeArea(
+        child: isTablet && isLandscape
+            ? _buildTabletLayout(size)
+            : _buildMobileLayout(size),
+      ),
+    );
+  }
+
+  // ✅ Mobile / portrait layout
+  Widget _buildMobileLayout(Size size) {
+    return Stack(
+      children: [
+        Positioned.fill(child: _buildImageCarousel()),
+
+        // ✅ Skip button hamesha top-right me
+        Positioned(
+          top: 16,
+          right: 16,
+          child: _buildSkipButton(),
+        ),
+
+        // Overlayed content bottom me
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 16),
+              _buildPageIndicators(),
+              const SizedBox(height: 12),
+              _buildContentCard(size.width),
+            ],
           ),
         ),
+      ],
+    );
+  }
+
+  // ✅ Tablet / landscape layout
+  Widget _buildTabletLayout(Size size) {
+    return Row(
+      children: [
+        Expanded(flex: 3, child: _buildImageCarousel()),
+        Expanded(
+          flex: 2,
+          child: Stack(
+            children: [
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _buildPageIndicators(),
+                    const SizedBox(height: 40),
+                    _buildContentCard(size.width * 0.4),
+                  ],
+                ),
+              ),
+              // ✅ Skip button top-right me
+              Positioned(
+                top: 16,
+                right: 16,
+                child: _buildSkipButton(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ✅ Carousel
+  Widget _buildImageCarousel() {
+    return PageView.builder(
+      controller: _pageController,
+      onPageChanged: _onPageChanged,
+      itemCount: controller.onboardingData.length,
+      itemBuilder: (context, index) {
+        return Image.asset(
+          controller.onboardingData[index]["image"]!,
+          fit: BoxFit.cover,
+        );
+      },
+    );
+  }
+
+  // ✅ Skip button (hidden on last page)
+  Widget _buildSkipButton() {
+    if (_currentPage == controller.onboardingData.length - 1) {
+      return const SizedBox.shrink();
+    }
+
+    return TextButton(
+      style: TextButton.styleFrom(
+        backgroundColor: AppColors.appbarcolor,
+        foregroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        minimumSize: const Size(10, 30),
       ),
-    ],
-  );
-}
+      onPressed: controller.skip,
+      child: const Text(
+        "Skip",
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
 
-
-  Widget _buildIndicators(double width) {
+  // ✅ Page indicators
+  Widget _buildPageIndicators() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(
         controller.onboardingData.length,
-        (index) => AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
+        (index) => Container(
           margin: const EdgeInsets.symmetric(horizontal: 4),
           height: 6,
-          width: _currentPage == index ? 28 : 12,
+          width: _currentPage == index ? 24 : 8,
           decoration: BoxDecoration(
             color: _currentPage == index
                 ? AppColors.appbarcolor
-                : Colors.grey.shade400,
+                : Colors.white.withOpacity(0.4),
             borderRadius: BorderRadius.circular(12),
           ),
         ),
@@ -94,24 +182,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildContent(double width, double height) {
+  // ✅ Content card
+  Widget _buildContentCard(double width) {
     final data = controller.onboardingData[_currentPage];
     final isLastPage = _currentPage == controller.onboardingData.length - 1;
 
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.06,
-        vertical: height * 0.03,
-      ),
+      margin: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(24),
+      width: width,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(width * 0.06)),
+        borderRadius: BorderRadius.circular(24),
+        color: Colors.white.withOpacity(0.7),
         boxShadow: [
           BoxShadow(
-            color: Colors.black12,
-            blurRadius: 16,
-            offset: const Offset(0, -6),
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -119,133 +206,72 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Title
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 500),
-            child: Text(
-              data["title"]!,
-              key: ValueKey(data["title"]),
-              style: TextStyle(
-                fontSize: width * 0.055,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-              textAlign: TextAlign.center,
+          Text(
+            data["title"]!,
+            style: TextStyle(
+              fontSize: width * 0.055,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
             ),
+            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
 
           // Description
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 500),
-            child: Text(
-              data["description"]!,
-              key: ValueKey(data["description"]),
-              maxLines: 2,
-              style: TextStyle(
-                fontSize: width * 0.04,
-                color: Colors.black54,
-              ),
-              textAlign: TextAlign.center,
+          Text(
+            data["description"]!,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: width * 0.04,
+              color: Colors.black54,
+              height: 1.5,
             ),
           ),
-          SizedBox(height: height * 0.03),
+          const SizedBox(height: 24),
 
-          // Next / Get Started button
-          SizedBox(
-            width: double.infinity,
-            height: height * 0.065,
-            child: ElevatedButton(
-              onPressed: () {
-                if (isLastPage) {
-                  controller.skip(); // 👉 Navigate when finished
-                } else {
-                  _pageController.nextPage(
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.easeInOut,
-                  );
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(width * 0.04),
-                ),
-                elevation: 0,
-              ),
-              child: Ink(
-                decoration: BoxDecoration(
-                  color: AppColors.appbarcolor,
-                  borderRadius: BorderRadius.circular(width * 0.04),
-                ),
-                child: Center(
-                  child: Text(
-                    isLastPage ? "Get Started" : "Next",
-                    style: TextStyle(
-                      fontSize: width * 0.045,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          // Button
+          _buildActionButton(isLastPage, width),
         ],
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final width = size.width;
-    final height = size.height;
-
-    bool isTablet = width > 600;
-    bool isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    return Scaffold(
-      body: Stack(
-        children: [
-          // Gradient background
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.white, Color(0xFFF5F5F5)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+  // ✅ Gradient action button
+  Widget _buildActionButton(bool isLastPage, double width) {
+    return GestureDetector(
+      onTap: _nextPage,
+      child: Container(
+        width: double.infinity,
+        height: 52,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              AppColors.appbarcolor,
+              AppColors.appbarcolor.withOpacity(0.8)
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.appbarcolor.withOpacity(0.3),
+              blurRadius: 12,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Center(
+          child: Text(
+            isLastPage ? "Get Started" : "Continue",
+            style: TextStyle(
+              fontSize: width * 0.045,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              letterSpacing: 0.5,
             ),
           ),
-
-          isTablet && isLandscape
-              ? Row(
-                  children: [
-                    Expanded(child: _buildCarousel()),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const SizedBox(height: 24),
-                          _buildIndicators(width),
-                          const SizedBox(height: 32),
-                          _buildContent(width / 2, height),
-                        ],
-                      ),
-                    ),
-                  ],
-                )
-              : Column(
-                  children: [
-                    Expanded(flex: 4, child: _buildCarousel()),
-                    const SizedBox(height: 12),
-                    _buildIndicators(width),
-                    const SizedBox(height: 12),
-                    _buildContent(width, height),
-                  ],
-                ),
-        ],
+        ),
       ),
     );
   }

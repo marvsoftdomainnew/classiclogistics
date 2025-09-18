@@ -108,14 +108,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     icon: Icons.verified_user,
                     label: "Status",
                     value: profile.status),
-                _buildDetailCard(
-                    icon: Icons.event_note,
-                    label: "Created At",
-                    value: profile.createdAt),
-                _buildDetailCard(
-                    icon: Icons.update,
-                    label: "Updated At",
-                    value: profile.updatedAt),
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0),
                   child: _buildProfileOption(
