@@ -144,7 +144,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen>
           children: [
             Row(
               children: [
-                GestureDetector(
+                InkWell(
                   onTap: () => Get.back(),
                   child: Container(
                     padding: const EdgeInsets.all(8),
