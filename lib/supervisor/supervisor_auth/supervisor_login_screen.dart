@@ -232,30 +232,17 @@ class _SupervisorLoginScreenState extends State<SupervisorLoginScreen>
     );
   }
 
-  Widget _buildLogo() {
+ Widget _buildLogo() {
     return FadeTransition(
       opacity: _fadeAnimation,
       child: Hero(
-        tag: "supervisor_logo",
-        child: Container(
-          width: 120,
-          height: 120,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Image.asset(
-              "lib/assets/images/logo.png",
-              fit: BoxFit.cover,
-            ),
+        tag: "driver_logo",
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(0),
+          child: Image.asset(
+            "lib/assets/images/classic.png",
+            fit: BoxFit.cover,
+            height: 80,
           ),
         ),
       ),

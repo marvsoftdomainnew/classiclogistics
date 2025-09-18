@@ -56,10 +56,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     icon: Icons.phone, label: "Mobile", value: profile.mobile),
                 _buildDetailCard(
                     icon: Icons.email, label: "Email", value: profile.email),
-                _buildDetailCard(
-                    icon: Icons.verified,
-                    label: "Email Verified",
-                    value: profile.emailVerifiedAt ?? 'Not Verified'),
+                // _buildDetailCard(
+                //     icon: Icons.verified,
+                //     label: "Email Verified",
+                //     value: profile.emailVerifiedAt ?? 'Not Verified'),
                 SizedBox(height: 16),
                 _buildSectionTitle("License Details"),
                 _buildDetailCard(
@@ -88,11 +88,11 @@ class _ProfilePageState extends State<ProfilePage> {
                 _buildSectionTitle("Address Info"),
                 _buildDetailCard(
                     icon: Icons.location_city,
-                    label: "State ID",
+                    label: "State",
                     value: profile.stateId.toString()),
                 _buildDetailCard(
                     icon: Icons.apartment,
-                    label: "City ID",
+                    label: "City",
                     value: profile.cityId.toString()),
                 _buildDetailCard(
                     icon: Icons.pin_drop,
